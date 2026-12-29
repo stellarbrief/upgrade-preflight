@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { ExpectedResult } from '../config/schema.js';
 import { diffRun, diffScenario } from './engine.js';
 import type { ResourceUsage, ScenarioResult } from './types.js';
 
@@ -171,5 +172,52 @@ describe('diffRun', () => {
     const run = diffRun(27, 28, baseline, target, (name) => (name === 'a' ? 1 : 5));
     expect(run.scenarios.find((s) => s.scenario === 'a')?.verdict).toBe('COSTS_CHANGED');
     expect(run.scenarios.find((s) => s.scenario === 'b')?.verdict).toBe('SAME');
+  });
+});
+
+describe('expected results', () => {
+  const failing = (error: string) =>
+    ok({ success: false, returnValue: null, contractError: error, resources: null, minResourceFee: null });
+  const run = (baseline: ScenarioResult, target: ScenarioResult, expected: ExpectedResult) =>
+    diffRun(29, 30, [baseline], [target], () => 5, () => expected);
+
+  it('does not call a failure that happens on both protocols healthy when success was expected', () => {
+    const diff = run(failing('Error(Contract, #100)\nEvent log'), failing('Error(Contract, #100)\nEvent log'), {
+      success: true,
+    });
+    expect(diff.overallVerdict).toBe('UNEXPECTED');
+    expect(diff.scenarios[0]!.reason).toContain('baseline failed (Error(Contract, #100))');
+    expect(diff.scenarios[0]!.reason).not.toContain('Event log');
+  });
+
+  it('keeps SAME when a call that should fail does, with the expected error', () => {
+    const diff = run(failing('Error(Contract, #1000)'), failing('Error(Contract, #1000)'), {
+      success: false,
+      errorContains: '#1000',
+    });
+    expect(diff.overallVerdict).toBe('SAME');
+  });
+
+  it('flags a call that was expected to fail and succeeded', () => {
+    const diff = run(ok(), ok(), { success: false });
+    expect(diff.overallVerdict).toBe('UNEXPECTED');
+    expect(diff.scenarios[0]!.reason).toContain('succeeded, but was expected to fail');
+  });
+
+  it('flags the wrong error', () => {
+    const diff = run(failing('Error(Contract, #2)'), failing('Error(Contract, #2)'), {
+      errorContains: '#1000',
+    });
+    expect(diff.overallVerdict).toBe('UNEXPECTED');
+    expect(diff.scenarios[0]!.reason).toContain('different error');
+  });
+
+  it('leaves BROKE alone, which says more', () => {
+    const diff = run(ok(), failing('trapped'), { success: true });
+    expect(diff.overallVerdict).toBe('BROKE');
+  });
+
+  it('changes nothing when the expectation is met', () => {
+    expect(run(ok(), ok(), { success: true }).overallVerdict).toBe('SAME');
   });
 });

@@ -51,6 +51,9 @@ program
       return entry?.thresholds?.costPercent ?? config.thresholds.costPercent;
     };
 
+    const expectedFor = (scenario: string) =>
+      config.scenarios.find((s: ScenarioEntry) => s.name === scenario)?.expected;
+
     const image: string = options.image ?? DEFAULT_IMAGE;
     let baselineResults: ScenarioResult[];
     let targetResults: ScenarioResult[];
@@ -81,7 +84,14 @@ program
     }
 
     const diff = {
-      ...diffRun(options.from, options.to, baselineResults, targetResults, costThresholdFor),
+      ...diffRun(
+        options.from,
+        options.to,
+        baselineResults,
+        targetResults,
+        costThresholdFor,
+        expectedFor
+      ),
       image,
     };
 
@@ -90,7 +100,7 @@ program
     if (options.markdownOut) await writeFile(options.markdownOut, markdown, 'utf8');
     if (options.jsonOut) await writeFile(options.jsonOut, toJson(diff), 'utf8');
 
-    if (diff.overallVerdict === 'BEHAVIOR_CHANGED' || diff.overallVerdict === 'BROKE') {
+    if (['UNEXPECTED', 'BEHAVIOR_CHANGED', 'BROKE'].includes(diff.overallVerdict)) {
       process.exitCode = 1;
     } else if (diff.overallVerdict === 'ERROR') {
       process.exitCode = 2;

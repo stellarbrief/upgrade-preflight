@@ -3,6 +3,7 @@ import type { RunDiff, ScenarioDiff, Verdict } from '../diff/types.js';
 const VERDICT_EMOJI: Record<Verdict, string> = {
   SAME: '✅',
   COSTS_CHANGED: '⚠️',
+  UNEXPECTED: '❓',
   BEHAVIOR_CHANGED: '🔶',
   BROKE: '❌',
   ERROR: '🛑',
@@ -63,6 +64,8 @@ function nextStepsFor(diff: RunDiff): string {
       return 'No action needed for the scenarios tested. Consider adding more scenarios to widen coverage before the real upgrade vote.';
     case 'COSTS_CHANGED':
       return 'Behavior is unchanged, but resource usage or fees moved beyond the threshold. Review the affected scenarios below and re-check your fee assumptions before the upgrade.';
+    case 'UNEXPECTED':
+      return 'At least one scenario did not do what the config expects, although the two protocols agree. Check the contract or the config: an unchanged failure is still a failure.';
     case 'BEHAVIOR_CHANGED':
       return 'At least one scenario returned a different result or emitted different events on the target protocol. Investigate before the upgrade — this can break callers who depend on the current behavior.';
     case 'BROKE':

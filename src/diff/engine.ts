@@ -1,3 +1,4 @@
+import type { ExpectedResult } from '../config/schema.js';
 import type {
   ResourceDelta,
   ResourceUsage,
@@ -18,10 +19,49 @@ const RESOURCE_METRICS: (keyof ResourceUsage)[] = [
 const VERDICT_SEVERITY: Record<Verdict, number> = {
   SAME: 0,
   COSTS_CHANGED: 1,
-  BEHAVIOR_CHANGED: 2,
-  BROKE: 3,
-  ERROR: 4,
+  UNEXPECTED: 2,
+  BEHAVIOR_CHANGED: 3,
+  BROKE: 4,
+  ERROR: 5,
 };
+
+/** A scenario can be unchanged between two protocols and still be wrong on both. When the config
+ * says what should happen and it did not, a `SAME` or `COSTS_CHANGED` result becomes `UNEXPECTED`.
+ * The other verdicts already fail the run and say more, so they are left alone. */
+export function applyExpectation(
+  diff: ScenarioDiff,
+  expected: ExpectedResult | undefined
+): ScenarioDiff {
+  if (!expected || (diff.verdict !== 'SAME' && diff.verdict !== 'COSTS_CHANGED')) return diff;
+
+  const problems = (['baseline', 'target'] as const).flatMap((side) => {
+    const problem = unmet(diff[side], expected);
+    return problem ? [`${side} ${problem}`] : [];
+  });
+  if (problems.length === 0) return diff;
+
+  return {
+    ...diff,
+    verdict: 'UNEXPECTED',
+    reason: `Not what the config expected: ${problems.join('; ')}.`,
+  };
+}
+
+function unmet(result: ScenarioResult, expected: ExpectedResult): string | null {
+  // Only the first line: the rest of a contract error is an event log.
+  const error = result.contractError?.split('\n')[0] ?? 'no error message';
+  const shouldFail = expected.success === false || expected.errorContains !== undefined;
+
+  if (expected.success === true && !result.success) return `failed (${error})`;
+  if (shouldFail && result.success) return 'succeeded, but was expected to fail';
+  if (
+    expected.errorContains !== undefined &&
+    !(result.contractError ?? '').includes(expected.errorContains)
+  ) {
+    return `failed with a different error (${error})`;
+  }
+  return null;
+}
 
 export function diffScenario(
   baseline: ScenarioResult,
@@ -141,7 +181,8 @@ export function diffRun(
   toProtocol: number,
   baselineResults: ScenarioResult[],
   targetResults: ScenarioResult[],
-  costThresholdPercentFor: (scenario: string) => number
+  costThresholdPercentFor: (scenario: string) => number,
+  expectedFor: (scenario: string) => ExpectedResult | undefined = () => undefined
 ): RunDiff {
   const targetByName = new Map(targetResults.map((r) => [r.scenario, r]));
   const scenarios: ScenarioDiff[] = baselineResults.map((baseline) => {
@@ -167,7 +208,10 @@ export function diffRun(
         costThresholdPercent: costThresholdPercentFor(baseline.scenario),
       };
     }
-    return diffScenario(baseline, target, costThresholdPercentFor(baseline.scenario));
+    return applyExpectation(
+      diffScenario(baseline, target, costThresholdPercentFor(baseline.scenario)),
+      expectedFor(baseline.scenario)
+    );
   });
 
   const overallVerdict = scenarios.reduce<Verdict>(

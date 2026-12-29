@@ -27,7 +27,13 @@ export interface ScenarioResult {
   minResourceFee: string | null;
 }
 
-export type Verdict = 'SAME' | 'COSTS_CHANGED' | 'BEHAVIOR_CHANGED' | 'BROKE' | 'ERROR';
+export type Verdict =
+  | 'SAME'
+  | 'COSTS_CHANGED'
+  | 'UNEXPECTED'
+  | 'BEHAVIOR_CHANGED'
+  | 'BROKE'
+  | 'ERROR';
 
 export interface ResourceDelta {
   metric: keyof ResourceUsage | 'minResourceFee';
