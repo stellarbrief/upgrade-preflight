@@ -30,6 +30,8 @@ export const ScVarArgSchema = z.discriminatedUnion('type', [
   // Resolved at run time to the scenario's own `sourceAccount` public key — the config can't
   // know that address in advance, since a fresh keypair is generated and funded per run.
   z.object({ type: z.literal('source-account') }),
+  // Another account declared in `accounts[]`, resolved to its public key at run time.
+  z.object({ type: z.literal('account'), value: z.string().min(1) }),
 ]);
 
 export type ScVarArg = z.infer<typeof ScVarArgSchema>;
@@ -43,6 +45,8 @@ export type Thresholds = z.infer<typeof ThresholdsSchema>;
 export const ContractEntrySchema = z.object({
   name: z.string().min(1),
   wasm: z.string().min(1),
+  /** Passed to the contract's `__constructor` when it is deployed. */
+  constructorArgs: z.array(ScVarArgSchema).default([]),
 });
 
 export type ContractEntry = z.infer<typeof ContractEntrySchema>;
@@ -87,6 +91,17 @@ export const PreflightConfigSchema = z
       return config.scenarios.every((s) => accountNames.has(s.sourceAccount));
     },
     { message: 'Every scenario.sourceAccount must reference a name declared in accounts[].' }
+  )
+  .refine(
+    (config) => {
+      const accountNames = new Set(config.accounts);
+      const args = [
+        ...config.contracts.flatMap((c) => c.constructorArgs),
+        ...config.scenarios.flatMap((s) => s.args),
+      ];
+      return args.every((arg) => arg.type !== 'account' || accountNames.has(arg.value));
+    },
+    { message: 'Every argument of type "account" must name an account declared in accounts[].' }
   );
 
 export type PreflightConfig = z.infer<typeof PreflightConfigSchema>;

@@ -7,6 +7,7 @@ import {
   hash,
   rpc,
   scValToNative,
+  type xdr,
 } from '@stellar/stellar-sdk';
 
 export interface DeployedContract {
@@ -21,11 +22,12 @@ export async function deployContract(
   server: rpc.Server,
   networkPassphrase: string,
   deployer: Keypair,
-  wasm: Uint8Array
+  wasm: Uint8Array,
+  constructorArgs: xdr.ScVal[] = []
 ): Promise<string> {
   await uploadWasm(server, networkPassphrase, deployer, wasm);
   const wasmHash = hash(wasm);
-  return createContract(server, networkPassphrase, deployer, wasmHash);
+  return createContract(server, networkPassphrase, deployer, wasmHash, constructorArgs);
 }
 
 async function uploadWasm(
@@ -49,7 +51,8 @@ async function createContract(
   server: rpc.Server,
   networkPassphrase: string,
   deployer: Keypair,
-  wasmHash: Uint8Array
+  wasmHash: Uint8Array,
+  constructorArgs: xdr.ScVal[]
 ): Promise<string> {
   const account = await server.getAccount(deployer.publicKey());
   const tx = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase })
@@ -57,6 +60,7 @@ async function createContract(
       Operation.createCustomContract({
         address: new Address(deployer.publicKey()),
         wasmHash,
+        constructorArgs,
       })
     )
     .setTimeout(30)

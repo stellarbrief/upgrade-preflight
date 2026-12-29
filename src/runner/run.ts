@@ -56,17 +56,25 @@ export async function runAgainstProtocol(
     if (!deployerName) throw new Error('config.accounts must declare at least one account.');
     const deployer = accounts.get(deployerName)!.keypair;
 
+    const publicKeys = new Map([...accounts].map(([name, account]) => [name, account.publicKey]));
+
     const contracts = new Map<string, string>();
     for (const contractEntry of config.contracts) {
       const wasm = await readFile(resolveWasmPath(opts.configDir, contractEntry.wasm));
-      const contractId = await deployContract(server, network.networkPassphrase, deployer, wasm);
+      const constructorArgs = contractEntry.constructorArgs.map((arg) =>
+        toScVal(arg, deployer.publicKey(), publicKeys)
+      );
+      const contractId = await deployContract(
+        server,
+        network.networkPassphrase,
+        deployer,
+        wasm,
+        constructorArgs
+      );
       contracts.set(contractEntry.name, contractId);
     }
 
-    const subs = buildSubstitutions(
-      contracts,
-      new Map([...accounts].map(([name, account]) => [name, account.publicKey]))
-    );
+    const subs = buildSubstitutions(contracts, publicKeys);
 
     const results: ScenarioResult[] = [];
     for (const scenario of config.scenarios) {
@@ -100,7 +108,15 @@ async function runScenario(
     const contractId = contracts.get(scenario.contract);
     if (!contractId) throw new Error(`No deployed contract named "${scenario.contract}".`);
 
-    const tx = await buildInvocation(server, networkPassphrase, account.keypair, contractId, scenario);
+    const publicKeys = new Map([...accounts].map(([name, a]) => [name, a.publicKey]));
+    const tx = await buildInvocation(
+      server,
+      networkPassphrase,
+      account.keypair,
+      contractId,
+      scenario,
+      publicKeys
+    );
     const outcome = await simulate(server, tx);
 
     if (scenario.submit && outcome.success) {
@@ -140,10 +156,11 @@ async function buildInvocation(
   networkPassphrase: string,
   source: Keypair,
   contractId: string,
-  scenario: ScenarioEntry
+  scenario: ScenarioEntry,
+  publicKeys: ReadonlyMap<string, string>
 ) {
   const account = await server.getAccount(source.publicKey());
-  const args = scenario.args.map((arg) => toScVal(arg, source.publicKey()));
+  const args = scenario.args.map((arg) => toScVal(arg, source.publicKey(), publicKeys));
   return new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase })
     .addOperation(
       Operation.invokeContractFunction({
