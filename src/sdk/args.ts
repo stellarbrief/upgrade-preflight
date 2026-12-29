@@ -1,4 +1,4 @@
-import { nativeToScVal, type xdr } from '@stellar/stellar-sdk';
+import { nativeToScVal, scvSortedMap, xdr } from '@stellar/stellar-sdk';
 import { DECIMAL_INTEGER_PATTERN, type ScVarArg } from '../config/schema.js';
 
 /** Converts our config's typed arg entries into real `xdr.ScVal`s via the SDK's own
@@ -12,6 +12,9 @@ export function toScVal(
   accountPublicKeys: ReadonlyMap<string, string> = new Map(),
   contractIds: ReadonlyMap<string, string> = new Map()
 ): xdr.ScVal {
+  const encode = (inner: ScVarArg) =>
+    toScVal(inner, sourceAccountPublicKey, accountPublicKeys, contractIds);
+
   switch (arg.type) {
     case 'account': {
       const publicKey = accountPublicKeys.get(arg.value);
@@ -47,6 +50,24 @@ export function toScVal(
       return nativeToScVal(arg.value, { type: 'address' });
     case 'bytes':
       return nativeToScVal(Buffer.from(arg.value, 'hex'), { type: 'bytes' });
+    case 'void':
+      return xdr.ScVal.scvVoid();
+    case 'vec':
+      return xdr.ScVal.scvVec(arg.value.map(encode));
+    // The network refuses a map whose keys are out of order, so both kinds are sorted here.
+    case 'map':
+      return scvSortedMap(
+        arg.value.map(
+          (entry) => new xdr.ScMapEntry({ key: encode(entry.key), val: encode(entry.value) })
+        )
+      );
+    case 'struct':
+      return scvSortedMap(
+        Object.entries(arg.value).map(
+          ([field, value]) =>
+            new xdr.ScMapEntry({ key: xdr.ScVal.scvSymbol(field), val: encode(value) })
+        )
+      );
   }
 }
 

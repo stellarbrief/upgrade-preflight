@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { BASE_FEE, Operation, TransactionBuilder, hash, rpc } from '@stellar/stellar-sdk';
 import type { Keypair } from '@stellar/stellar-sdk';
-import type { PreflightConfig, ScVarArg, ScenarioEntry } from '../config/schema.js';
+import { allArgs, type PreflightConfig, type ScVarArg, type ScenarioEntry } from '../config/schema.js';
 import type { ScenarioResult } from '../diff/types.js';
 import { waitForLedgerProtocol } from '../network/protocol-check.js';
 import { startQuickstart } from '../network/quickstart.js';
@@ -120,7 +120,7 @@ function firstUndeployed(
   args: ScVarArg[],
   undeployed: ReadonlyMap<string, string>
 ): string | undefined {
-  for (const arg of args) {
+  for (const arg of allArgs(args)) {
     if (arg.type === 'contract' && undeployed.has(arg.value)) return arg.value;
   }
   return undefined;
