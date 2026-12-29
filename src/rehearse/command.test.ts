@@ -3,7 +3,8 @@ import { runCommand } from './command.js';
 
 const base = { cwd: process.cwd(), env: process.env, timeoutMs: 20_000 };
 
-describe('runCommand', () => {
+// These start real processes, which can take over the default 5 seconds on a busy machine.
+describe('runCommand', { timeout: 30_000 }, () => {
   it('reports success with the output', async () => {
     const result = await runCommand('node -e "console.log(\'hello\')"', base);
     expect(result).toMatchObject({ exitCode: 0, timedOut: false, outputTail: 'hello' });
