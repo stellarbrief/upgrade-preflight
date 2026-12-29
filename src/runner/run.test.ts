@@ -1,6 +1,7 @@
 import { Account, Keypair, StrKey, rpc, scValToNative } from '@stellar/stellar-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parseConfig } from '../config/loader.js';
+import { createIdentities } from '../sdk/accounts.js';
 import { RejectedByNetworkError, deployContract, submitAndWait } from '../sdk/deploy.js';
 import { runAgainstProtocol } from './run.js';
 
@@ -14,11 +15,12 @@ vi.mock('../network/quickstart.js', () => ({
   }),
 }));
 vi.mock('../network/protocol-check.js', () => ({ waitForLedgerProtocol: async () => {} }));
-vi.mock('../sdk/accounts.js', () => ({
-  createFundedAccount: async () => {
-    const keypair = Keypair.random();
-    return { keypair, publicKey: keypair.publicKey() };
-  },
+vi.mock('../sdk/accounts.js', async (original) => ({
+  ...(await original<typeof import('../sdk/accounts.js')>()),
+  createFundedAccount: async (_url: string, keypair: Keypair) => ({
+    keypair,
+    publicKey: keypair.publicKey(),
+  }),
 }));
 vi.mock('../sdk/simulate.js', () => ({
   simulate: async () => ({
@@ -54,7 +56,9 @@ const run = () =>
     containerName: 'c',
     protocolVersion: 30,
     configDir: process.cwd(),
+    identities,
   });
+const identities = createIdentities(config.accounts);
 
 beforeEach(() => {
   stop.mockClear();
@@ -99,6 +103,7 @@ describe('runAgainstProtocol', () => {
         containerName: 'c',
         protocolVersion: 30,
         configDir: process.cwd(),
+        identities,
       });
 
     it('gives a constructor the address of the contract it names', async () => {
@@ -126,6 +131,18 @@ describe('runAgainstProtocol', () => {
       // The pool was never attempted: there is no address to give it.
       expect(deployContract).toHaveBeenCalledTimes(2);
     });
+  });
+
+  it('uses the same deployer and contract addresses each time it is given the same keypairs', async () => {
+    await run();
+    await run();
+
+    const seen = vi
+      .mocked(deployContract)
+      .mock.calls.map(([, , deployer, , , salt]) => `${deployer.publicKey()} ${Buffer.from(salt).toString('hex')}`);
+    expect(seen.slice(2)).toEqual(seen.slice(0, 2));
+    // Two contracts from one wasm still get different addresses.
+    expect(seen[0]).not.toBe(seen[1]);
   });
 
   it('marks a submitted transaction the ledger refused', async () => {

@@ -31,8 +31,9 @@ A field that is not listed on this page is an error, so a misspelled one is not 
   `constructorArgs` (default `[]`) is passed to the contract's `__constructor` at deploy time,
   written the same way as scenario `args`.
 - `accounts` (optional, default `["default"]`): names for the funded accounts scenarios can use
-  as their source account or pass as arguments. The first one also deploys the contracts. A fresh keypair is generated and funded via friendbot for each name,
-  fresh on every run — configs never contain secret keys.
+  as their source account or pass as arguments. The first one also deploys the contracts. A new
+  keypair is generated for each name on every run, and funded by friendbot on both networks —
+  configs never contain secret keys.
 - `thresholds.costPercent` (optional, default `5`): the global resource-change threshold. A
   scenario's own `thresholds.costPercent` overrides this.
 - `scenarios` (required, at least one): see below.

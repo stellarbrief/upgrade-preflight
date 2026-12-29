@@ -70,7 +70,7 @@ describe('deployContract', () => {
       getAccount: async () => new Account(deployer.publicKey(), '1'),
       simulateTransaction,
     } as unknown as rpc.Server;
-    return deployContract(rpcServer, Networks.STANDALONE, deployer, new Uint8Array([1]));
+    return deployContract(rpcServer, Networks.STANDALONE, deployer, new Uint8Array([1]), [], new Uint8Array(32));
   }
 
   it('reports a wasm the network will not take as refused', async () => {
