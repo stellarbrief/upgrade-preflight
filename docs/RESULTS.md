@@ -5,7 +5,12 @@ Unless a section says otherwise, every figure here comes from a saved report in
 file saying which workflow run, commit and command produced it. All runs used GitHub's Linux
 runners.
 
-All resource figures are `simulateTransaction` estimates, not metered on-ledger costs.
+All resource figures are `simulateTransaction` estimates, not metered on-ledger costs. Stellar RPC
+adds a safety margin to the instruction count: the larger of 4% or 50,000
+([source](https://github.com/stellar/rs-soroban-env/blob/main/soroban-simulation/src/simulation.rs)).
+On a small contract that margin is a big part of the number, so percentages look smaller than the
+real change. For example, `sum-to-1000` below fell 8.9% from protocol 27 to 28 as reported, and
+about 10.4% with the margin taken out.
 
 ## A third-party indexer that broke, 29 → 30
 

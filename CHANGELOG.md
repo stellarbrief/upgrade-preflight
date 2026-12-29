@@ -6,6 +6,7 @@
   behavior changed. Both reports now also include that call's resource figures, which were dropped.
 - The report no longer says "do not upgrade", which a contract developer does not decide, and it
   warns that results based on time or random numbers differ without a protocol change.
+- Documented the margin Stellar RPC adds to instruction counts, and what it does to percentages.
 - The Action can run `rehearse`: set `command: rehearse` with your own `check`, and optionally
   `setup` and `check-timeout`. Workflows that do not set `command` behave as before.
 - The Action uses `actions/setup-node@v7`, which removes a deprecation warning from every run.
