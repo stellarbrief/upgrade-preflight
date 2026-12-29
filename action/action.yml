@@ -58,9 +58,11 @@ runs:
           rehearse) [ -n "${CHECK//[[:space:]]/}" ] || fail "command: rehearse needs a check" ;;
           *) fail "command must be run or rehearse" ;;
         esac
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version: ${{ inputs.node-version }}
+        # Would otherwise look for a lockfile to cache in your repository.
+        package-manager-cache: false
     - name: Build upgrade-preflight
       shell: bash
       # github.action_path points at THIS repo's checkout (the action's own repo, auto-fetched
