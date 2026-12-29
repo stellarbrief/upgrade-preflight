@@ -16,5 +16,5 @@ cp target/wasm32v1-none/release/auth.wasm wasm/auth.wasm
 sha256sum wasm/*.wasm > wasm/CHECKSUMS.txt
 ```
 
-CI does not verify `CHECKSUMS.txt` automatically yet — see `ISSUES_BACKLOG.md` for the issue to
-add that check.
+CI does not verify `CHECKSUMS.txt` automatically yet
+([#7](https://github.com/stellarbrief/upgrade-preflight/issues/7)).

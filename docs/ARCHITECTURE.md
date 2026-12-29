@@ -2,10 +2,10 @@
 
 ## The problem
 
-A Soroban contract developer gets a short Testnet window before each Mainnet protocol upgrade
-vote, but no easy way to answer: "will my contract behave the same, cost the same, or break on
-the new protocol?" Node operators have upgrade tooling built around them; contract developers
-don't have an equivalent.
+Testnet upgrades a short time before Mainnet. In that window a developer needs to know whether
+their contracts behave and cost the same on the new protocol, and whether the software around
+them still works. The [README](../README.md#why-it-exists) has the background and what else
+exists.
 
 ## The approach
 
@@ -13,9 +13,9 @@ don't have an equivalent.
 networks — one on the baseline protocol version, one on the target — using
 [`stellar/quickstart`](https://github.com/stellar/quickstart)'s `--local` mode, then diffs the
 captured results. The networks are real (a real `stellar-core` + `stellar-rpc` stack, nothing
-mocked), but most scenarios are measured with the RPC's `simulateTransaction`, so their costs
-are simulation estimates. Only scenarios marked `submit: true` are actually submitted to the
-network.
+mocked). Return values, events, errors, resources and fees all come from the RPC's
+`simulateTransaction`, so costs are simulation estimates, not metered on-ledger costs. A scenario
+marked `submit: true` is also submitted afterwards, so that later scenarios see its state change.
 
 **Identity normalization.** Each network deploys with freshly generated accounts, so the same
 contract gets a different contract ID on each network, and those IDs are embedded in raw event
@@ -73,7 +73,7 @@ Each scenario gets one of six verdicts, and the overall run takes the worst of a
 | `UNEXPECTED` | The protocols agree, but the scenario did not do what its `expected` setting says, on one or both. |
 | `BEHAVIOR_CHANGED` | Different return value or emitted events, or the two versions failed with different errors. |
 | `BROKE` | Passed on baseline, failed on target. |
-| `ERROR` | The tool itself failed (network never came up, a result went missing) — never a statement about the contract. |
+| `ERROR` | The tool could not get a result for the scenario (a network or tool failure) — never a statement about the contract. |
 
 Two behavior choices worth knowing about, since they're not obvious from the verdict names
 alone:

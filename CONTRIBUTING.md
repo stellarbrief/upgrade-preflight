@@ -8,7 +8,8 @@ cd upgrade-preflight
 npm ci
 ```
 
-Use Node 22, which is what CI uses (`package.json` requires 20.11 or newer). `npm ci` installs
+Use Node 22.12 or newer; CI uses Node 22. (`package.json` still says 20.11, which is too low for
+the Stellar SDK: [#30](https://github.com/stellarbrief/upgrade-preflight/issues/30).) `npm ci` installs
 exactly what `package-lock.json` says. `npm install` can rewrite that file, so do not commit
 changes to `package-lock.json` unless you changed a dependency on purpose.
 

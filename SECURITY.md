@@ -9,9 +9,14 @@ that option isn't available to you.
 
 ## Scope
 
-This project runs local, ephemeral Docker networks and generates throwaway test keypairs; it
-never touches Testnet, Mainnet, or any real account. Relevant concerns include (but aren't
-limited to):
+This project runs local, ephemeral Docker networks and generates throwaway test keypairs. The
+tool itself does not connect to Testnet or Mainnet or use any real account.
+
+`rehearse` runs the setup and check commands you give it, with your user's permissions, and copies
+the last 30 lines each one printed into its report. Only give it commands you trust, and do not
+print secrets in them: the report does not remove them.
+
+Relevant concerns include (but aren't limited to):
 
 - A generated test secret key leaking into logs, reports, or CI output. `src/sdk/accounts.ts`
   never persists secrets, and report renderers never receive a `Keypair`, only public

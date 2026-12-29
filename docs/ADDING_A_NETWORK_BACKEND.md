@@ -11,6 +11,7 @@ image — is a matter of implementing the same small surface:
 export interface QuickstartNetwork {
   containerName: string;
   rpcUrl: string;
+  horizonUrl: string;
   friendbotUrl: string;
   networkPassphrase: string;
   stop(): Promise<void>;
@@ -20,7 +21,8 @@ async function startQuickstart(opts: QuickstartOptions): Promise<QuickstartNetwo
 ```
 
 `src/runner/run.ts` only calls `startQuickstart` and `network.stop()` — it never shells out to
-`docker` itself. To add a backend:
+`docker` itself. (`rehearse` also needs to upgrade a running network, which
+`src/network/upgrade.ts` does through the container.) To add a backend for `run`:
 
 1. Write a new module (e.g. `src/network/my-backend.ts`) exporting a function with the same
    `Promise<QuickstartNetwork>` return shape.
@@ -28,7 +30,7 @@ async function startQuickstart(opts: QuickstartOptions): Promise<QuickstartNetwo
    `startQuickstart` wraps its own health-check wait in a `try`/`catch` that calls
    `stopQuickstart` before rethrowing.
 3. Add a CLI flag or config field to select it (the current CLI hardcodes the quickstart
-   backend; see `ISSUES_BACKLOG.md` for the issue to make this pluggable end-to-end).
+   backend, so this is part of the work).
 4. Write unit tests against a mocked `child_process`/HTTP layer, following the pattern in
    `src/network/quickstart.test.ts` — no real Docker required for the unit suite.
 
