@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 2,
+  "fromProtocol": 29,
+  "toProtocol": 30,
+  "image": "stellar/quickstart:latest",
+  "overallVerdict": "SAME",
+  "scenarios": [
+    {
+      "scenario": "say-hello",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "say-hello",
+        "status": "ok",
+        "success": true,
+        "returnValue": [
+          "Hello",
+          "preflight"
+        ],
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgsEVsAJIToErqtZl+ArKgKBDJ6mbJjy+mtndYSC+n+KsAAAAPAAAABWhlbGxvAAAAAAAADgAAAAlwcmVmbGlnaHQAAAA=",
+          "AAAAAQAAAAAAAAABsEVsAJIToErqtZl+ArKgKBDJ6mbJjy+mtndYSC+n+KsAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAFaGVsbG8AAAAAAAAQAAAAAQAAAAIAAAAOAAAABUhlbGxvAAAAAAAADgAAAAlwcmVmbGlnaHQAAAA="
+        ],
+        "resources": {
+          "instructions": 331176,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6428"
+      },
+      "target": {
+        "scenario": "say-hello",
+        "status": "ok",
+        "success": true,
+        "returnValue": [
+          "Hello",
+          "preflight"
+        ],
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgsEVsAJIToErqtZl+ArKgKBDJ6mbJjy+mtndYSC+n+KsAAAAPAAAABWhlbGxvAAAAAAAADgAAAAlwcmVmbGlnaHQAAAA=",
+          "AAAAAQAAAAAAAAABsEVsAJIToErqtZl+ArKgKBDJ6mbJjy+mtndYSC+n+KsAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAFaGVsbG8AAAAAAAAQAAAAAQAAAAIAAAAOAAAABUhlbGxvAAAAAAAADgAAAAlwcmVmbGlnaHQAAAA="
+        ],
+        "resources": {
+          "instructions": 331176,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6428"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 331176,
+          "target": 331176,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 6428,
+          "target": 6428,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "increment-counter",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "increment-counter",
+        "status": "ok",
+        "success": true,
+        "returnValue": 1,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg/L3FxLuI1+HgzCNTdklGdCOxAXFjQaM3Dqimbwp3reEAAAAPAAAACWluY3JlbWVudAAAAAAAAAE=",
+          "AAAAAQAAAAAAAAAB/L3FxLuI1+HgzCNTdklGdCOxAXFjQaM3Dqimbwp3reEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAJaW5jcmVtZW50AAAAAAAAAwAAAAE="
+        ],
+        "resources": {
+          "instructions": 333954,
+          "diskReadBytes": 0,
+          "writeBytes": 132,
+          "readEntries": 2,
+          "writeEntries": 1
+        },
+        "minResourceFee": "10720"
+      },
+      "target": {
+        "scenario": "increment-counter",
+        "status": "ok",
+        "success": true,
+        "returnValue": 1,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg/L3FxLuI1+HgzCNTdklGdCOxAXFjQaM3Dqimbwp3reEAAAAPAAAACWluY3JlbWVudAAAAAAAAAE=",
+          "AAAAAQAAAAAAAAAB/L3FxLuI1+HgzCNTdklGdCOxAXFjQaM3Dqimbwp3reEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAJaW5jcmVtZW50AAAAAAAAAwAAAAE="
+        ],
+        "resources": {
+          "instructions": 333954,
+          "diskReadBytes": 0,
+          "writeBytes": 132,
+          "readEntries": 2,
+          "writeEntries": 1
+        },
+        "minResourceFee": "10720"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 333954,
+          "target": 333954,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 132,
+          "target": 132,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 1,
+          "target": 1,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 10720,
+          "target": 10720,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "read-counter",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "read-counter",
+        "status": "ok",
+        "success": true,
+        "returnValue": 1,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg/L3FxLuI1+HgzCNTdklGdCOxAXFjQaM3Dqimbwp3reEAAAAPAAAAA2dldAAAAAAB",
+          "AAAAAQAAAAAAAAAB/L3FxLuI1+HgzCNTdklGdCOxAXFjQaM3Dqimbwp3reEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAADZ2V0AAAAAAMAAAAB"
+        ],
+        "resources": {
+          "instructions": 325386,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6262"
+      },
+      "target": {
+        "scenario": "read-counter",
+        "status": "ok",
+        "success": true,
+        "returnValue": 1,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg/L3FxLuI1+HgzCNTdklGdCOxAXFjQaM3Dqimbwp3reEAAAAPAAAAA2dldAAAAAAB",
+          "AAAAAQAAAAAAAAAB/L3FxLuI1+HgzCNTdklGdCOxAXFjQaM3Dqimbwp3reEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAADZ2V0AAAAAAMAAAAB"
+        ],
+        "resources": {
+          "instructions": 325386,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6262"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 325386,
+          "target": 325386,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 6262,
+          "target": 6262,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "sum-to-1000",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "sum-to-1000",
+        "status": "ok",
+        "success": true,
+        "returnValue": "500500n",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg4HcLUs1rAykabdZWgd85zNg3nmfi4njhvmzpy7YAZlwAAAAPAAAABnN1bV90bwAAAAAAAwAAA+g=",
+          "AAAAAQAAAAAAAAAB4HcLUs1rAykabdZWgd85zNg3nmfi4njhvmzpy7YAZlwAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAGc3VtX3RvAAAAAAAFAAAAAAAHoxQ="
+        ],
+        "resources": {
+          "instructions": 306731,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6294"
+      },
+      "target": {
+        "scenario": "sum-to-1000",
+        "status": "ok",
+        "success": true,
+        "returnValue": "500500n",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg4HcLUs1rAykabdZWgd85zNg3nmfi4njhvmzpy7YAZlwAAAAPAAAABnN1bV90bwAAAAAAAwAAA+g=",
+          "AAAAAQAAAAAAAAAB4HcLUs1rAykabdZWgd85zNg3nmfi4njhvmzpy7YAZlwAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAGc3VtX3RvAAAAAAAFAAAAAAAHoxQ="
+        ],
+        "resources": {
+          "instructions": 306731,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6294"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 306731,
+          "target": 306731,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 6294,
+          "target": 6294,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "restricted-call",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "restricted-call",
+        "status": "ok",
+        "success": true,
+        "returnValue": 1,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgx9VQCmj24opBevAjGHOTRZLOzv3nmhOZgdsh8x+tiwYAAAAPAAAACnJlc3RyaWN0ZWQAAAAAABIAAAAAAAAAAC17XHK1KtEOjbcf2CGEkcqiIj+AGJLYu9xapXhatcih",
+          "AAAAAQAAAAAAAAABx9VQCmj24opBevAjGHOTRZLOzv3nmhOZgdsh8x+tiwYAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAKcmVzdHJpY3RlZAAAAAAAAwAAAAE="
+        ],
+        "resources": {
+          "instructions": 319423,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6617"
+      },
+      "target": {
+        "scenario": "restricted-call",
+        "status": "ok",
+        "success": true,
+        "returnValue": 1,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgx9VQCmj24opBevAjGHOTRZLOzv3nmhOZgdsh8x+tiwYAAAAPAAAACnJlc3RyaWN0ZWQAAAAAABIAAAAAAAAAAC17XHK1KtEOjbcf2CGEkcqiIj+AGJLYu9xapXhatcih",
+          "AAAAAQAAAAAAAAABx9VQCmj24opBevAjGHOTRZLOzv3nmhOZgdsh8x+tiwYAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAKcmVzdHJpY3RlZAAAAAAAAwAAAAE="
+        ],
+        "resources": {
+          "instructions": 319423,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6617"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 319423,
+          "target": 319423,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 6617,
+          "target": 6617,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    }
+  ],
+  "coverageNote": "This report covers only the 5 scenario(s) defined in the config. Untested code paths are not covered."
+}
