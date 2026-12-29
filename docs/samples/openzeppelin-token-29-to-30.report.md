@@ -19,6 +19,8 @@ Quickstart image: `stellar/quickstart:latest`
 | bob-burns | ✅ SAME | ok | ok | Same behavior and resource usage within threshold. |
 | alice-sends-more-than-she-has | ✅ SAME | failed | failed | Scenario failed identically on both protocol versions. |
 | total-supply | ✅ SAME | ok | ok | Same behavior and resource usage within threshold. |
+| bob-sends-a-mint-the-owner-signs | ✅ SAME | ok | ok | Same behavior and resource usage within threshold. |
+| mint-without-the-owner-signature | ✅ SAME | failed | failed | Scenario failed identically on both protocol versions. |
 | bob-cannot-pause | ✅ SAME | failed | failed | Scenario failed identically on both protocol versions. |
 | owner-pauses | ✅ SAME | ok | ok | Same behavior and resource usage within threshold. |
 | transfer-while-paused | ✅ SAME | failed | failed | Scenario failed identically on both protocol versions. |
@@ -106,12 +108,12 @@ Quickstart image: `stellar/quickstart:latest`
 
 | Metric | Baseline | Target | Δ |
 | --- | --- | --- | --- |
-| instructions | 864888 | 861728 | -0.4% |
+| instructions | 864888 | 864888 | +0.0% |
 | diskReadBytes | 0 | 0 | +0.0% |
 | writeBytes | 600 | 600 | +0.0% |
 | readEntries | 5 | 5 | +0.0% |
 | writeEntries | 3 | 3 | +0.0% |
-| minResourceFee | 86558 | 86557 | -0.0% |
+| minResourceFee | 86558 | 86558 | +0.0% |
 
 ### owner-mints-to-bob — resource usage
 
@@ -145,6 +147,17 @@ Quickstart image: `stellar/quickstart:latest`
 | readEntries | 3 | 3 | +0.0% |
 | writeEntries | 0 | 0 | +0.0% |
 | minResourceFee | 6546 | 6546 | +0.0% |
+
+### bob-sends-a-mint-the-owner-signs — resource usage
+
+| Metric | Baseline | Target | Δ |
+| --- | --- | --- | --- |
+| instructions | 1563282 | 1563282 | +0.0% |
+| diskReadBytes | 144 | 144 | +0.0% |
+| writeBytes | 332 | 332 | +0.0% |
+| readEntries | 6 | 6 | +0.0% |
+| writeEntries | 3 | 3 | +0.0% |
+| minResourceFee | 14794 | 14794 | +0.0% |
 
 ### owner-pauses — resource usage
 
@@ -185,4 +198,4 @@ No action needed for the scenarios tested. Consider adding more scenarios to wid
 
 ## What this does not prove
 
-This report covers only the 18 scenario(s) defined in the config. Any contract code path not exercised by a scenario is untested and not covered by this verdict.
+This report covers only the 20 scenario(s) defined in the config. Any contract code path not exercised by a scenario is untested and not covered by this verdict.
