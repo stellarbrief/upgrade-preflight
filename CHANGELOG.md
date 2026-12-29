@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Contracts with a `__constructor` can be deployed (`contracts[].constructorArgs`), and an
+  `account` argument type passes another funded account's address.
+- `expected` is now enforced. A scenario both protocols agree on, but which did not do what was
+  expected, gets the new `UNEXPECTED` verdict and exit code `1`. Before, a call that failed the
+  same way on both was reported as `SAME`. The JSON report's `schemaVersion` is now `2`.
+- The Action has `markdown-report` and `json-report` outputs and writes both files.
 - Added `rehearse`: upgrades one running network and runs your own setup and check commands
   across the upgrade. See `docs/REHEARSE.md`.
 - Fixed submitted transactions being waited for after the node answered `TRY_AGAIN_LATER`,

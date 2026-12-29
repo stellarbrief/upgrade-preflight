@@ -62,13 +62,15 @@ own Stellar SDK knowing the newer protocol.
 
 ## Verdicts
 
-Each scenario gets one of five verdicts, and the overall run takes the worst of all of them
-(severity order: `SAME` < `COSTS_CHANGED` < `BEHAVIOR_CHANGED` < `BROKE` < `ERROR`):
+Each scenario gets one of six verdicts, and the overall run takes the worst of all of them
+(severity order: `SAME` < `COSTS_CHANGED` < `UNEXPECTED` < `BEHAVIOR_CHANGED` < `BROKE` <
+`ERROR`):
 
 | Verdict | Meaning |
 | --- | --- |
 | `SAME` | Same behavior, resource usage within threshold (default 5%, overridable per scenario). |
 | `COSTS_CHANGED` | Same behavior, but CPU instructions, ledger I/O, or `minResourceFee` moved beyond the threshold. |
+| `UNEXPECTED` | The protocols agree, but the scenario did not do what its `expected` setting says, on one or both. |
 | `BEHAVIOR_CHANGED` | Different return value or emitted events, or the two versions failed with different errors. |
 | `BROKE` | Passed on baseline, failed on target. |
 | `ERROR` | The tool itself failed (network never came up, a result went missing) — never a statement about the contract. |
@@ -82,9 +84,16 @@ alone:
 - **When both versions fail, matching errors count as `SAME`** — the reasoning is that a
   contract failing identically on both protocols is *consistent* behavior, even though it's a
   failure; only a *change* in behavior (including which error occurs) is reported as
-  `BEHAVIOR_CHANGED`.
+  `BEHAVIOR_CHANGED`. Agreement is not health, though: give a scenario `expected` and a failure
+  you did not intend is reported as `UNEXPECTED` instead. `expected` only turns `SAME` or
+  `COSTS_CHANGED` into `UNEXPECTED`; the other verdicts already fail the run and say more.
 
 ## What this tool does not prove
+
+It does not check authorization. A call is simulated in the RPC server's recording mode, which
+records the signatures a call would need instead of requiring them, so a scenario cannot show
+that a call is refused because its signer is missing. A contract's own permission checks
+(comparing a caller with a stored owner, for example) are ordinary code and are tested.
 
 Every report explicitly states the scenario count and that untested code paths are not
 covered. `upgrade-preflight` can only tell you about the exact function calls you gave it

@@ -14,12 +14,13 @@ This requires a Linux runner with Docker available (GitHub-hosted `ubuntu-latest
 it by default). See [`action/action.yml`](../action/action.yml) for all inputs — it's a thin
 composite wrapper that installs Node, builds the CLI, and runs
 `upgrade-preflight run --from <from> --to <to> --config <config>`, then writes the Markdown
-report to the job summary.
+report to the job summary. Its `markdown-report` and `json-report` outputs are the paths of the
+two report files, for uploading as artifacts; `.github/workflows/real-contract.yml` does that.
 
 ## Exit codes
 
 - `0`: overall verdict `SAME` or `COSTS_CHANGED` — nothing broke.
-- `1`: overall verdict `BEHAVIOR_CHANGED` or `BROKE` — treat this as a CI failure.
+- `1`: overall verdict `UNEXPECTED`, `BEHAVIOR_CHANGED` or `BROKE` — treat this as a CI failure.
 - `2`: overall verdict `ERROR` — the tool itself failed (network never came up, etc.). This is
   NOT a statement about your contract; re-run once the underlying issue (usually Docker/image
   availability) is fixed.
