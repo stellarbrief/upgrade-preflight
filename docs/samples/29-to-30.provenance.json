@@ -1,0 +1,20 @@
+{
+  "kind": "Recorded",
+  "description": "Output of a real cross-version run: two stellar/quickstart networks, protocol 29 and 30, the bundled preflight.config.yml and its four example contracts.",
+  "source": "GitHub Actions workflow \"Real cross-version diff\" (.github/workflows/real-diff.yml)",
+  "runUrl": "https://github.com/stellarbrief/upgrade-preflight/actions/runs/52550465097",
+  "capturedAt": "2026-12-29T15:17:12Z",
+  "commit": "4da87e1",
+  "command": "node dist/cli/index.js run --from 29 --to 30 --image stellar/quickstart:latest --markdown-out report.md --json-out report.json",
+  "image": "stellar/quickstart:latest",
+  "files": [
+    "29-to-30.report.json",
+    "29-to-30.report.md"
+  ],
+  "notes": [
+    "Files are the workflow artifacts copied byte for byte and renamed.",
+    "The protocol 29 resource figures here equal the protocol 29 figures in the 28-to-29 sample, taken on a different image build.",
+    "Costs are RPC simulateTransaction estimates for tiny example contracts, not on-ledger metered costs.",
+    "The image tag moves, so the image behind `latest` is not pinned by this record."
+  ]
+}

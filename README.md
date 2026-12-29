@@ -128,6 +128,14 @@ All verdicts are `SAME` because the changes are under the default 5% threshold; 
 and every other resource are identical. The protocol 28 figures here match the protocol 28
 figures in the 27 → 28 table exactly, even though they came from different image builds.
 
+### Protocol 29 → 30
+
+Taken on 29 December 2026 on `stellar/quickstart:latest`. All five scenarios are `SAME`: return
+values, events and every resource figure are identical, and the protocol 29 figures equal those
+in the 28 → 29 table. The [report](docs/samples/29-to-30.report.md) is saved. These are the same
+tiny contracts; for a token with a constructor, state and refusals, see
+[the OpenZeppelin example](examples/openzeppelin-token/README.md).
+
 ### The quickstart image decides what you can test
 
 The core version inside a `stellar/quickstart` image determines which protocols it can run, and
