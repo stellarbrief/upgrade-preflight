@@ -172,6 +172,18 @@ describe('account arguments', () => {
     expect(scValToNative(value)).toBe(bob);
   });
 
+  it('encodes the address of a named contract', () => {
+    const id = StrKey.encodeContract(Buffer.alloc(32, 9));
+    const value = toScVal({ type: 'contract', value: 'token' }, source, new Map(), new Map([['token', id]]));
+    expect(scValToNative(value)).toBe(id);
+  });
+
+  it('fails clearly for a name with no deployed contract', () => {
+    expect(() => toScVal({ type: 'contract', value: 'token' }, source)).toThrow(
+      /No deployed contract named "token"/
+    );
+  });
+
   it('fails clearly for a name with no funded account', () => {
     expect(() => toScVal({ type: 'account', value: 'eve' }, source)).toThrow(/No funded account named "eve"/);
   });

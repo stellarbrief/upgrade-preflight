@@ -199,6 +199,44 @@ describe('constructor arguments and account arguments', () => {
   });
 });
 
+describe('contract arguments', () => {
+  const contract = (name: string, needs?: string) => ({
+    name,
+    wasm: `./${name}.wasm`,
+    ...(needs ? { constructorArgs: [{ type: 'contract', value: needs }] } : {}),
+  });
+  const scenario = (name: string) => ({
+    name: 's',
+    contract: 'token',
+    function: 'balance',
+    args: [{ type: 'contract', value: name }],
+  });
+
+  it('accepts a constructor naming an earlier contract, and a scenario naming any contract', () => {
+    const config = parseConfig({
+      contracts: [contract('token'), contract('pool', 'token')],
+      scenarios: [scenario('pool')],
+    });
+    expect(config.contracts[1]!.constructorArgs).toHaveLength(1);
+  });
+
+  it.each([
+    ['one listed later', [contract('pool', 'token'), contract('token')]],
+    ['itself', [contract('token', 'token')]],
+    ['one that is not declared', [contract('token'), contract('pool', 'vault')]],
+  ])('rejects a constructor naming %s', (_what, contracts) => {
+    expect(() => parseConfig({ contracts, scenarios: [scenario('token')] })).toThrow(
+      /must name a contract listed before it/
+    );
+  });
+
+  it('rejects a scenario naming a contract that is not declared', () => {
+    expect(() => parseConfig({ contracts: [contract('token')], scenarios: [scenario('vault')] })).toThrow(
+      /must name a contract declared/
+    );
+  });
+});
+
 describe('the bundled third-party token example', () => {
   it('is a valid config', async () => {
     const config = await loadConfig('examples/openzeppelin-token/preflight.config.yml');

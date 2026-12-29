@@ -63,7 +63,7 @@ export async function runAgainstProtocol(
     for (const contractEntry of config.contracts) {
       const wasm = await readFile(resolveWasmPath(opts.configDir, contractEntry.wasm));
       const constructorArgs = contractEntry.constructorArgs.map((arg) =>
-        toScVal(arg, deployer.publicKey(), publicKeys)
+        toScVal(arg, deployer.publicKey(), publicKeys, contracts)
       );
       try {
         const contractId = await deployContract(
@@ -127,7 +127,8 @@ async function runScenario(
       account.keypair,
       contractId,
       scenario,
-      publicKeys
+      publicKeys,
+      contracts
     );
     const outcome = await simulate(server, tx);
 
@@ -179,10 +180,13 @@ async function buildInvocation(
   source: Keypair,
   contractId: string,
   scenario: ScenarioEntry,
-  publicKeys: ReadonlyMap<string, string>
+  publicKeys: ReadonlyMap<string, string>,
+  contracts: ReadonlyMap<string, string>
 ) {
   const account = await server.getAccount(source.publicKey());
-  const args = scenario.args.map((arg) => toScVal(arg, source.publicKey(), publicKeys));
+  const args = scenario.args.map((arg) =>
+    toScVal(arg, source.publicKey(), publicKeys, contracts)
+  );
   return new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase })
     .addOperation(
       Operation.invokeContractFunction({
