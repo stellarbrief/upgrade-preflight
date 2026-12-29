@@ -24,6 +24,8 @@ scenarios:
 
 ## Top-level fields
 
+A field that is not listed on this page is an error, so a misspelled one is not silently ignored.
+
 - `contracts` (required, at least one): `{ name, wasm, constructorArgs? }`. `wasm` is a path
   to a compiled contract, resolved relative to the config file's own directory.
   `constructorArgs` (default `[]`) is passed to the contract's `__constructor` at deploy time,
