@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A scenario can list its `signers`. The network then checks the signatures, so a call that is
+  missing one is reported as failing, and a call that needs a second account can be submitted.
 - Arguments can be lists, maps, structs or an empty option (`vec`, `map`, `struct`, `void`), nested
   to any depth, so contracts that take them can be tested. Enum variants are written as a `vec`.
 - `run` now uses the same accounts and contract addresses on both networks, so a value ordered by

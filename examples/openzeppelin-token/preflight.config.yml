@@ -124,6 +124,27 @@ scenarios:
     sourceAccount: owner
     expected: { success: true }
 
+  # Only the owner may mint. With `signers`, the network checks that the owner really signed.
+  - name: bob-sends-a-mint-the-owner-signs
+    contract: token
+    function: mint
+    sourceAccount: bob
+    args:
+      - { type: account, value: bob }
+      - { type: i128, value: "50" }
+    signers: [owner]
+    submit: true
+    expected: { success: true }
+  - name: mint-without-the-owner-signature
+    contract: token
+    function: mint
+    sourceAccount: bob
+    args:
+      - { type: account, value: bob }
+      - { type: i128, value: "50" }
+    signers: [bob]
+    expected: { errorContains: "Error(Auth, InvalidAction)" }
+
   - name: bob-cannot-pause
     contract: token
     function: pause
