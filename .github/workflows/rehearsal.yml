@@ -1,0 +1,66 @@
+name: Upgrade rehearsal
+
+# Runs `rehearse` end to end with the bundled example: one real stellar/quickstart network,
+# upgraded while it is running. Manual-only because it takes several minutes; trigger from the
+# Actions tab or `gh workflow run`.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: Protocol the network starts on
+        default: '29'
+      to:
+        description: Protocol to upgrade it to
+        default: '30'
+      image:
+        description: stellar/quickstart image reference
+        default: stellar/quickstart:latest
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FROM: ${{ inputs.from }}
+      TO: ${{ inputs.to }}
+      IMAGE: ${{ inputs.image }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: docker pull "$IMAGE"
+      - name: Rehearse the upgrade
+        # Exit 1 (BROKE) is a result worth reporting. Only 2 or higher means the tool could
+        # not give an answer.
+        run: |
+          set +e
+          node dist/cli/index.js rehearse --from "$FROM" --to "$TO" --image "$IMAGE" \
+            --setup "node examples/rehearse/setup.mjs" \
+            --check "node examples/rehearse/check.mjs" \
+            --markdown-out rehearsal.md --json-out rehearsal.json
+          code=$?
+          echo "CLI exited with code $code"
+          if [ "$code" -ge 2 ]; then
+            echo "::error::Exit code $code means the rehearsal gave no answer."
+            exit "$code"
+          fi
+          exit 0
+      - name: Write report to job summary
+        if: always()
+        run: |
+          if [ -f rehearsal.md ]; then
+            cat rehearsal.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rehearsal
+          path: |
+            rehearsal.md
+            rehearsal.json
+          retention-days: 30
