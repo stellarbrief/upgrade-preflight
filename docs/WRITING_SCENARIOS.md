@@ -83,6 +83,24 @@ the updated state) — see the `counter` scenarios in
 [`preflight.config.yml`](../preflight.config.yml) for that pattern. Return values, events and
 resource figures come from the simulation in both cases.
 
+## Calls whose result is never the same twice
+
+The two networks start separately and run at different times. A call that returns or emits the time,
+the ledger number or a random number gives a different answer on each, and is reported as
+`BEHAVIOR_CHANGED` with no protocol change. The report shows both values, so this is usually easy to
+see. Leave such calls out, or test one that uses the value without returning it.
+
+Addresses are not a problem: the accounts and contracts a run creates are replaced with fixed
+stand-ins before comparing. Return values show them by name, such as `<account:alice>`; in events
+they appear as made-up addresses.
+
+## Setting a cost threshold
+
+Instruction counts include a margin added by Stellar RPC, the larger of 4% or 50,000
+([source](https://github.com/stellar/rs-soroban-env/blob/main/soroban-simulation/src/simulation.rs)).
+For a call that uses few instructions the margin hides part of the change, so a real change can stay
+under the default 5%. Use a lower `costPercent` for small calls if that matters to you.
+
 ## Limits
 
 - Only the source account signs. A `submit: true` call that needs another account's signature

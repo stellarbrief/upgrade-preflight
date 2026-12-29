@@ -216,7 +216,10 @@ What a result can tell you:
 
 - **Only the calls or checks you write.** Anything you did not exercise is untested.
 - **Costs are estimates.** Every resource and fee figure comes from `simulateTransaction`, also for
-  calls that are then submitted. They are not metered on-ledger costs.
+  calls that are then submitted. They are not metered on-ledger costs, and instruction counts
+  include [a margin that makes changes in small calls look smaller](docs/WRITING_SCENARIOS.md#setting-a-cost-threshold).
+- **Results that depend on time or randomness look like changes.** The two networks of `run` do not
+  run at the same moment. [How to handle them](docs/WRITING_SCENARIOS.md#calls-whose-result-is-never-the-same-twice).
 - **Local networks are not Testnet or Mainnet.** They start empty, with no existing state or
   traffic. Software versions and network settings are those inside the image you use.
 - **`run` compares two fresh networks.** The older protocol is run by the newer node software, with
