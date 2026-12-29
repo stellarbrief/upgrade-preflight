@@ -55,7 +55,7 @@ These need investigation first, and some may turn out not to be practical.
 | Work | Done when |
 | --- | --- |
 | New network settings during a rehearsal | The upgraded network also gets the new version's resource limits and fees, not only its rules. |
-| Calls that need another account's signature | A scenario can say who signs, and a missing signature is a failure. |
+| Signatures from contract accounts | A scenario can sign for a contract that checks its own signatures, such as a smart wallet. |
 | Saved data of a deployed contract | A deployed contract can be tested with its data, not only its code. |
 | Explain the cost drop from protocol 27 to 28 ([#17](https://github.com/stellarbrief/upgrade-preflight/issues/17)) | The cause is known, or what was ruled out is written down. |
 

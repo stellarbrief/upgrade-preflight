@@ -93,10 +93,12 @@ alone:
 
 ## What this tool does not prove
 
-It does not check authorization. A call is simulated in the RPC server's recording mode, which
-records the signatures a call would need instead of requiring them, so a scenario cannot show
-that a call is refused because its signer is missing. A contract's own permission checks
-(comparing a caller with a stored owner, for example) are ordinary code and are tested.
+It checks authorization only where a scenario asks. A call is simulated in the RPC server's
+recording mode, which records the signatures a call would need and approves them all. For a scenario
+with `signers`, `src/sdk/auth.ts` signs what was recorded with those accounts and the call is
+simulated again in enforce mode, where a missing signature refuses it. Contracts that check their
+own signatures are not covered. A contract's own permission checks (comparing a caller with a stored
+owner, for example) are ordinary code and are tested either way.
 
 Every report explicitly states the scenario count and that untested code paths are not
 covered. `upgrade-preflight` can only tell you about the exact function calls you gave it

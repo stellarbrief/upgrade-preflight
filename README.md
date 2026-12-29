@@ -226,13 +226,13 @@ What a result can tell you:
   the image's settings for that version.
 - **`rehearse` keeps the old settings.** Smart contract resource limits and fee settings are applied
   when the network starts, so new ones are not rehearsed.
-- **Authorization is not checked.** Simulation records the signatures a call would need instead of
-  requiring them, so "this call is refused without a signature" cannot be tested.
+- **Authorization is checked only where you ask.** Simulation approves every signature request
+  unless a scenario says [who signs](docs/WRITING_SCENARIOS.md#checking-who-signs).
 
 What it cannot do yet:
 
 - Arguments that are 256-bit integers, timestamps or durations.
-- Signing by any account except the one that sends the transaction.
+- Signing for a contract that checks its own signatures, such as a smart wallet.
 - Testing a deployed contract with its saved data. Contracts are deployed empty from a `.wasm` file,
   though you can [download a deployed contract's code](docs/WRITING_SCENARIOS.md#testing-a-contract-that-is-already-deployed).
 - Comparing a version with itself

@@ -57,6 +57,8 @@ A field that is not listed on this page is an error, so a misspelled one is not 
   (no state change, no fee spent) — this is enough to compare behavior and cost. Set `true` for
   scenarios whose state-changing effect you specifically want to exercise (e.g. the `counter`
   example's `increment`).
+- `signers` (optional): names from `accounts[]` that sign the call. See
+  [Checking who signs](#checking-who-signs). Left out, authorization is not checked.
 - `expected` (optional): `{ success?, errorContains? }`, what should happen on both protocols.
   `success: true` means the call succeeds, `success: false` that it fails, and `errorContains`
   that it fails with an error containing that text (for example `"Error(Contract, #101)"`). When
@@ -133,6 +135,47 @@ args:
 
 and the runner substitutes the actual funded account's public key at execution time.
 
+## Checking who signs
+
+A contract calls `require_auth` to insist that an account agreed to a call. By default the tool only
+simulates, and simulation approves every such request: a call that nobody signed still succeeds.
+
+Give a scenario `signers` and only those accounts sign. The network then checks the signatures, and
+a call that is missing one fails with `Error(Auth, InvalidAction)`:
+
+```yaml
+scenarios:
+  # bob sends the transaction, the owner agrees to the mint
+  - name: owner-signs
+    contract: token
+    function: mint
+    sourceAccount: bob
+    args:
+      - { type: account, value: bob }
+      - { type: i128, value: "50" }
+    signers: [owner]
+    expected: { success: true }
+  # the same call without the owner
+  - name: owner-does-not-sign
+    contract: token
+    function: mint
+    sourceAccount: bob
+    args:
+      - { type: account, value: bob }
+      - { type: i128, value: "50" }
+    signers: []
+    expected: { errorContains: "Error(Auth, InvalidAction)" }
+```
+
+- **The sender always signs.** The account in `sourceAccount` signs the transaction itself, and that
+  counts for `require_auth`. To check that a call is refused without someone's signature, send it
+  from a different account.
+- **With `submit: true`**, the signatures go with the transaction, so a call that needs a second
+  account can be sent.
+- **Cost figures** then include checking the signatures.
+- **Ordinary accounts only.** A contract that checks its own signatures, such as a smart wallet,
+  cannot sign here, so a call that needs it to is refused.
+
 ## Testing a contract that is already deployed
 
 `run` needs a `.wasm` file. If all you have is the contract's ID, the Stellar CLI downloads the code
@@ -188,7 +231,5 @@ under the default 5%. Use a lower `costPercent` for small calls if that matters 
 
 ## Limits
 
-- Only the source account signs. A `submit: true` call that needs another account's signature
-  cannot be sent.
-- Authorization is not checked: simulation records the signatures a call would need instead of
-  requiring them.
+- Authorization is checked only for scenarios with `signers`, and only ordinary accounts can sign.
+  See [Checking who signs](#checking-who-signs).
