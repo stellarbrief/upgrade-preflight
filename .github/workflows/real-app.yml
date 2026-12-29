@@ -1,0 +1,103 @@
+name: Real app rehearsal
+
+# Runs an indexer from someone else's repository (ASCTP/parabola, MIT) through a live 29 to 30
+# upgrade, at the commit that broke on protocol 30, the same commit with only the Stellar SDK
+# replaced, and the commit that fixed it. The job fails unless each gives the known result, so it
+# also proves that `rehearse` can catch a real break. See examples/parabola-indexer/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: stellar/quickstart image reference
+        default: stellar/quickstart:latest
+  pull_request:
+    paths:
+      - examples/parabola-indexer/**
+      - .github/workflows/real-app.yml
+
+permissions:
+  contents: read
+
+jobs:
+  parabola-indexer:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: broken
+            ref: e4d7f06e252b14062f9c5f1ed86205a06cbe9db3
+            verdict: BROKE
+          - name: broken-with-new-sdk
+            ref: e4d7f06e252b14062f9c5f1ed86205a06cbe9db3
+            sdk: '17.4.0'
+            verdict: PASSED
+          - name: fixed
+            ref: ebfad9fbd146bd2dbf02496147c17762527454fe
+            verdict: PASSED
+    env:
+      IMAGE: ${{ inputs.image || 'stellar/quickstart:latest' }}
+      SDK: ${{ matrix.sdk }}
+      EXPECTED: ${{ matrix.verdict }}
+      PNPM: npx --yes pnpm@10.9.0
+      PARABOLA_DIR: ${{ github.workspace }}/parabola
+      TLS_CERT: ${{ github.workspace }}/relay-cert.pem
+      TLS_KEY: ${{ github.workspace }}/relay-key.pem
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: ASCTP/parabola
+          ref: ${{ matrix.ref }}
+          path: parabola
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build
+      - name: Build the app as its own lockfile says
+        working-directory: parabola
+        run: |
+          $PNPM install --frozen-lockfile --ignore-scripts
+          $PNPM build
+      - name: Replace only the Stellar SDK
+        if: matrix.sdk
+        working-directory: parabola
+        run: $PNPM add -w --ignore-scripts "@stellar/stellar-sdk@$SDK"
+      - name: Show the SDK the app will use
+        run: node -p "require('./parabola/node_modules/@stellar/stellar-sdk/package.json').version" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Make a certificate for the local relay
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost \
+            -addext subjectAltName=DNS:localhost -keyout "$TLS_KEY" -out "$TLS_CERT"
+      - run: docker pull "$IMAGE"
+      - name: Rehearse the upgrade
+        env:
+          NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/relay-cert.pem
+        run: |
+          set +e
+          node dist/cli/index.js rehearse --from 29 --to 30 --image "$IMAGE" \
+            --check "node examples/parabola-indexer/check.mjs" \
+            --markdown-out rehearsal.md --json-out rehearsal.json
+          echo "CLI exited with code $?"
+          cat rehearsal.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the verdict, and its cause
+        run: |
+          verdict=$(jq -r .verdict rehearsal.json)
+          echo "Expected $EXPECTED, got $verdict"
+          [ "$verdict" = "$EXPECTED" ]
+          if [ "$EXPECTED" = BROKE ]; then
+            jq -r .after.outputTail rehearsal.json | grep "unknown StellarValueType member for value 3"
+          fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: parabola-indexer-${{ matrix.name }}
+          path: |
+            rehearsal.md
+            rehearsal.json
+          retention-days: 30
