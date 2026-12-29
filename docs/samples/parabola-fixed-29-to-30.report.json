@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "rehearsal",
+  "fromProtocol": 29,
+  "toProtocol": 30,
+  "image": "stellar/quickstart:latest",
+  "setupCommand": null,
+  "checkCommand": "node examples/parabola-indexer/check.mjs",
+  "before": {
+    "protocol": 29,
+    "ledger": 13,
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 485,
+    "outputTail": "Indexed ledgers 12 to 16 and saved the position."
+  },
+  "after": {
+    "protocol": 30,
+    "ledger": 20,
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 470,
+    "outputTail": "Indexed ledgers 17 to 22 and saved the position."
+  },
+  "verdict": "PASSED",
+  "reason": "The check passed on protocol 29 and again after upgrading to 30."
+}

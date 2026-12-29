@@ -29,6 +29,11 @@ node dist/cli/index.js rehearse --from 29 --to 30 \
 twice. [`check.mjs`](../examples/rehearse/check.mjs) stands in for an app: it confirms the
 counter still holds 2, then reads and decodes a ledger.
 
+## See it catch a real break
+
+[`examples/parabola-indexer`](../examples/parabola-indexer/README.md) rehearses an indexer from
+another project, at the version that stopped working on protocol 30 and at the version that fixed it.
+
 ## What your commands receive
 
 Both commands run in the directory you started the tool from, with these variables set.
@@ -49,6 +54,10 @@ produced by the new protocol.
 
 Point your app at the network through these variables. A check that talks to a public network,
 or to addresses written into its own config, rehearses nothing.
+
+The local network speaks plain `http`. Some apps, and the Stellar SDK unless told `allowHttp`, only
+accept `https`. If yours has no option for it, a small relay in front of the network works; the
+Parabola example has one.
 
 ## Verdicts and exit codes
 

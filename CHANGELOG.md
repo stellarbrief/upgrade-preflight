@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added an example that rehearses a third-party indexer across the protocol 30 upgrade, at the
+  version it broke and the version that fixed it (`examples/parabola-indexer`).
 - A contract that no longer deploys on the target protocol, or a submitted transaction that fails
   only there, is now `BROKE` with a full report. Before, the first ended the run with no report
   and the second was blamed on the tool as `ERROR`. The JSON report marks such a result with
@@ -39,7 +41,7 @@
 
 - Only the calls and checks you write are tested. Costs are RPC simulation estimates.
 - The two-network comparison is not part of automated CI, and `rehearse` runs against a real
-  network only in its manual workflow.
+  network only in workflows started by hand.
 - The GitHub Action has been run from this repository, not from a different one.
 - Authorization is not checked, only the source account signs, and struct, vector, map and enum
   arguments are not supported.

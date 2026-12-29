@@ -1,0 +1,42 @@
+{
+  "kind": "Recorded",
+  "description": "Three real rehearsals of the Stellar indexer from ASCTP/parabola: one stellar/quickstart network each, started on protocol 29 and upgraded to 30 while running.",
+  "source": "GitHub Actions workflow \"Real app rehearsal\" (.github/workflows/real-app.yml)",
+  "runUrl": "https://github.com/stellarbrief/upgrade-preflight/actions/runs/52569542003",
+  "capturedAt": "2026-12-29T17:01:50Z",
+  "commit": "e404a0e",
+  "app": {
+    "repository": "https://github.com/ASCTP/parabola",
+    "license": "MIT",
+    "versions": {
+      "broken": {
+        "commit": "e4d7f06e252b14062f9c5f1ed86205a06cbe9db3",
+        "stellarSdk": "16.2.0"
+      },
+      "broken-with-new-sdk": {
+        "commit": "e4d7f06e252b14062f9c5f1ed86205a06cbe9db3",
+        "stellarSdk": "17.4.0"
+      },
+      "fixed": {
+        "commit": "ebfad9fbd146bd2dbf02496147c17762527454fe",
+        "stellarSdk": "17.4.0"
+      }
+    }
+  },
+  "command": "node dist/cli/index.js rehearse --from 29 --to 30 --image stellar/quickstart:latest --check \"node examples/parabola-indexer/check.mjs\" --markdown-out rehearsal.md --json-out rehearsal.json",
+  "image": "stellar/quickstart:latest",
+  "files": [
+    "parabola-broken-29-to-30.report.json",
+    "parabola-broken-29-to-30.report.md",
+    "parabola-broken-with-new-sdk-29-to-30.report.json",
+    "parabola-broken-with-new-sdk-29-to-30.report.md",
+    "parabola-fixed-29-to-30.report.json",
+    "parabola-fixed-29-to-30.report.md"
+  ],
+  "notes": [
+    "Files are the workflow artifacts copied byte for byte and renamed.",
+    "Parabola's maintainers did not take part and do not endorse this tool.",
+    "The broken version also failed with the same error in two earlier runs, 52568540422 and 52569041600.",
+    "The image tag moves, so the image behind `latest` is not pinned by this record."
+  ]
+}

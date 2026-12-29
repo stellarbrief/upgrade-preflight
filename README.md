@@ -56,9 +56,11 @@ key or funds on any public network.
 indexer reading a ledger, your script calling a contract, with the SDK version you really use. The
 network it talks to already holds your contract and data when the protocol changes under it.
 
-The [recorded rehearsal](docs/samples/rehearsal-29-to-30.report.md) shows why that matters. After
-the upgrade the contract still answered correctly, so testing the contract alone would have passed.
-The check failed because the SDK version it used could not read the new ledger format.
+**It has been shown on a real break.** [Parabola](https://github.com/ASCTP/parabola)'s indexer stopped
+working when protocol 30 arrived. Rehearsed on a local network, the version from before the fix
+passes on 29 and fails on 30 with the same error its maintainers reported, and the fixed version
+passes on both. [See the three reports](docs/RESULTS.md#a-third-party-indexer-that-broke-29--30).
+This was done after the fact, without their involvement.
 
 Other tools answer nearby questions, and some are the better choice:
 
@@ -171,7 +173,9 @@ figures and what each one does not show.
 
 | What was tested | Versions | Result |
 | --- | --- | --- |
-| Rehearsal with an app check using SDK 17.2.1 | 29 → 30 | `BROKE`: the check could not read a ledger |
+| [Parabola's indexer](examples/parabola-indexer/README.md), the version before its fix | 29 → 30 | `BROKE`: it could not read a ledger |
+| The same indexer with a newer Stellar SDK, and its fixed version | 29 → 30 | `PASSED`, both |
+| Rehearsal with our own app check using SDK 17.2.1 | 29 → 30 | `BROKE`: the check could not read a ledger |
 | [OpenZeppelin's pausable token](examples/openzeppelin-token/README.md), 18 calls | 29 → 30 | `SAME` |
 | Four bundled contracts, 5 calls | 29 → 30 | `SAME`, identical figures |
 | Four bundled contracts, 5 calls | 28 → 29 | `SAME`, instructions down about 1.5% |
@@ -186,10 +190,12 @@ re-classifies them in your browser at a threshold you choose, without Docker.
   network driver (with Docker mocked) and the rehearsal (with a fake network).
 - CI runs lint, type check, unit tests, build, and an integration test against one real network on
   every pull request.
-- Three manual workflows run the real thing on GitHub's runners:
+- Four workflows, started by hand, run the real thing on GitHub's runners:
   [two-network comparison](.github/workflows/real-diff.yml),
-  [third-party token](.github/workflows/real-contract.yml) and
-  [rehearsal](.github/workflows/rehearsal.yml).
+  [third-party token](.github/workflows/real-contract.yml),
+  [rehearsal](.github/workflows/rehearsal.yml) and
+  [third-party indexer](.github/workflows/real-app.yml). The last one fails unless the rehearsal
+  catches a break that is known to be there.
 
 Running it for real has found problems that unit tests did not: every scenario looked changed
 because each network gives contracts different IDs; large integers crashed the comparison; and a
@@ -199,7 +205,7 @@ did not notice a call that failed on both versions. Each is fixed.
 
 What has **not** been checked: the two-network comparison is not part of automated CI
 ([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)), `rehearse` runs against a real
-network only in its manual workflow, the Action has not been used from a different repository, and
+network only in those workflows, the Action has not been used from a different repository, and
 running on macOS or Windows has had little testing.
 
 ## Limitations
