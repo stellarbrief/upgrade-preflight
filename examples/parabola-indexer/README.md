@@ -25,6 +25,11 @@ The [**Real app rehearsal**](../../.github/workflows/real-app.yml) workflow runs
 fails unless each gives that result, and unless the broken one fails with the same error the
 maintainers reported.
 
+All three gave that result in
+[run 52569542003](https://github.com/stellarbrief/upgrade-preflight/actions/runs/52569542003) on
+29 December 2026. The [reports](../../docs/RESULTS.md#a-third-party-indexer-that-broke-29--30) are
+saved unedited.
+
 ## What the check does
 
 [`check.mjs`](check.mjs) calls Parabola's `syncStellarBurns` from its own build, unmodified:

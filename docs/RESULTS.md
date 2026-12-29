@@ -6,6 +6,24 @@ runners.
 
 All resource figures are `simulateTransaction` estimates, not metered on-ledger costs.
 
+## A third-party indexer that broke, 29 → 30
+
+[Parabola](https://github.com/ASCTP/parabola) follows USDC transfers on Stellar. Its indexer stopped
+working when protocol 30 arrived, because its Stellar SDK could not read the new ledger header
+([its own report](https://github.com/ASCTP/parabola/issues/44)). Its real code, unmodified, was
+rehearsed on a local network. It saves its position on protocol 29 and resumes on 30.
+
+| Version | Stellar SDK | Protocol 29 | Protocol 30 | Verdict |
+| --- | --- | --- | --- | --- |
+| Just before the fix ([report](samples/parabola-broken-29-to-30.report.md)) | 16.2.0 | indexed | `unknown StellarValueType member for value 3` | `BROKE` |
+| The same commit, only the SDK replaced ([report](samples/parabola-broken-with-new-sdk-29-to-30.report.md)) | 17.4.0 | indexed | resumed and indexed | `PASSED` |
+| With the fix ([report](samples/parabola-fixed-29-to-30.report.md)) | 17.4.0 | indexed | resumed and indexed | `PASSED` |
+
+The error is the one its maintainers reported, and replacing the SDK alone removes it. So this
+rehearsal, run before the upgrade, would have shown the break. It was made afterwards, on a version
+already known to be broken, and its maintainers were not involved.
+[What runs and what it does not cover](../examples/parabola-indexer/README.md).
+
 ## A third-party token, 29 → 30
 
 OpenZeppelin's pausable fungible token (stellar-contracts v0.8.0), 18 calls covering transfers,

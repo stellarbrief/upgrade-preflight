@@ -17,7 +17,8 @@ This part repeats for as long as Stellar upgrades.
   [Results](docs/RESULTS.md).
 - Update the Stellar SDK, and say which versions could and could not read the new ledgers.
 
-Done so far: 27 → 28, 28 → 29 and 29 → 30 comparisons, and a 29 → 30 rehearsal.
+Done so far: 27 → 28, 28 → 29 and 29 → 30 comparisons, and 29 → 30
+rehearsals.
 
 ## Done
 
@@ -25,6 +26,8 @@ Done so far: 27 → 28, 28 → 29 and 29 → 30 comparisons, and a 29 → 30 reh
 - Upgrade one running network under your own check (`rehearse`).
 - Expected results that are enforced, so a call that fails on both versions is noticed.
 - Contracts with constructors, tested on a token this project did not write.
+- A rehearsal of an open-source indexer this project did not write, at the version protocol 30 broke
+  and the version that fixed it.
 - A GitHub Action for `run`, with report files as outputs.
 
 ## Now: make every answer trustworthy
@@ -43,7 +46,6 @@ Done so far: 27 → 28, 28 → 29 and 29 → 30 comparisons, and a 29 → 30 reh
 | --- | --- |
 | `rehearse` in the GitHub Action | A repository can rehearse an upgrade by adding one step with its own setup and check commands. |
 | Use the Action from a different repository | A public run in another repository is linked from [Results](docs/RESULTS.md). |
-| Rehearse with an existing open-source Stellar app | Its own tests run before and after the upgrade, and the report is saved. |
 | Examples in more languages | A check written with the Rust, Go or Python SDK runs in the rehearsal workflow. |
 | More third-party contracts ([#16](https://github.com/stellarbrief/upgrade-preflight/issues/16)) | At least one tested contract calls another contract. |
 

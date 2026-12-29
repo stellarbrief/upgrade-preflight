@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "rehearsal",
+  "fromProtocol": 29,
+  "toProtocol": 30,
+  "image": "stellar/quickstart:latest",
+  "setupCommand": null,
+  "checkCommand": "node examples/parabola-indexer/check.mjs",
+  "before": {
+    "protocol": 29,
+    "ledger": 14,
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 378,
+    "outputTail": "Indexed ledgers 13 to 89 and saved the position."
+  },
+  "after": {
+    "protocol": 30,
+    "ledger": 93,
+    "exitCode": 1,
+    "timedOut": false,
+    "durationMs": 318,
+    "outputTail": "The indexer stopped: XDR Read Error: unknown StellarValueType member for value 3"
+  },
+  "verdict": "BROKE",
+  "reason": "The check passed on protocol 29 and failed (exit code 1) after upgrading to 30."
+}
