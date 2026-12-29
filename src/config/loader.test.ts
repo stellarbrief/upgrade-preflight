@@ -237,6 +237,23 @@ describe('contract arguments', () => {
   });
 });
 
+describe('signers', () => {
+  const withSigners = (signers: unknown) => ({
+    contracts: [{ name: 'auth', wasm: './auth.wasm' }],
+    accounts: ['default', 'bob'],
+    scenarios: [{ name: 's', contract: 'auth', function: 'restricted', signers }],
+  });
+
+  it('accepts declared accounts, or none at all', () => {
+    expect(parseConfig(withSigners(['bob'])).scenarios[0]!.signers).toEqual(['bob']);
+    expect(parseConfig(withSigners([])).scenarios[0]!.signers).toEqual([]);
+  });
+
+  it('rejects an account that is not declared', () => {
+    expect(() => parseConfig(withSigners(['eve']))).toThrow(/signers must be declared/);
+  });
+});
+
 describe('lists, maps and structs', () => {
   const withArg = (arg: unknown) => ({
     contracts: [{ name: 'token', wasm: './token.wasm' }],

@@ -26,7 +26,8 @@ const wasmFilesPresent = existsSync(WASM_DIR) && existsSync(resolve(WASM_DIR, 'h
 
 /** Adds two things a real network refuses: a file that is not wasm, and a call that simulates fine
  * but fails on the ledger because it needs the signature of an account that did not sign. Also a
- * call that is given another contract's address, and one that needs the refused contract's. */
+ * call that is given another contract's address, one that needs the refused contract's, and the
+ * unsigned call again, checked with and without the signature it needs. */
 function withRefusals(config: PreflightConfig): PreflightConfig {
   return parseConfig({
     ...config,
@@ -54,6 +55,21 @@ function withRefusals(config: PreflightConfig): PreflightConfig {
         function: 'restricted',
         args: [{ type: 'contract', value: 'not-a-contract' }],
       },
+      {
+        name: 'no-signature',
+        contract: 'auth',
+        function: 'restricted',
+        args: [{ type: 'account', value: 'absent' }],
+        signers: [],
+      },
+      {
+        name: 'signed-by-the-other-account',
+        contract: 'auth',
+        function: 'restricted',
+        args: [{ type: 'account', value: 'absent' }],
+        signers: ['absent'],
+        submit: true,
+      },
     ],
   });
 }
@@ -76,9 +92,11 @@ describe('runAgainstProtocol (integration)', () => {
       });
 
       const results = allResults.slice(0, config.scenarios.length);
-      const [notAContract, unsigned, takesContract, needsRefused] = allResults.slice(
-        config.scenarios.length
-      );
+      const [notAContract, unsigned, takesContract, needsRefused, noSignature, signed] =
+        allResults.slice(config.scenarios.length);
+      expect(noSignature).toMatchObject({ status: 'ok', success: false });
+      expect(noSignature?.contractError).toContain('Error(Auth, InvalidAction)');
+      expect(signed).toMatchObject({ status: 'ok', success: true });
       expect(takesContract).toMatchObject({ status: 'ok', success: true });
       expect(needsRefused).toMatchObject({ status: 'error', rejected: 'deployment' });
       expect(notAContract).toMatchObject({ status: 'error', rejected: 'deployment' });

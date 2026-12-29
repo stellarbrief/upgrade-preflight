@@ -2,6 +2,8 @@ import { Account, Keypair, StrKey, rpc, scValToNative } from '@stellar/stellar-s
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parseConfig } from '../config/loader.js';
 import { createIdentities } from '../sdk/accounts.js';
+import { signAuthorizations } from '../sdk/auth.js';
+import { simulate } from '../sdk/simulate.js';
 import { RejectedByNetworkError, deployContract, submitAndWait } from '../sdk/deploy.js';
 import { runAgainstProtocol } from './run.js';
 
@@ -22,22 +24,23 @@ vi.mock('../sdk/accounts.js', async (original) => ({
     publicKey: keypair.publicKey(),
   }),
 }));
-vi.mock('../sdk/simulate.js', () => ({
-  simulate: async () => ({
-    success: true,
-    returnValue: 1,
-    contractError: null,
-    events: [],
-    resources: null,
-    minResourceFee: '1',
-  }),
-}));
+vi.mock('../sdk/simulate.js', () => ({ simulate: vi.fn() }));
+vi.mock('../sdk/auth.js', () => ({ signAuthorizations: vi.fn(async () => []) }));
 vi.mock('../sdk/deploy.js', async (original) => ({
   ...(await original<typeof import('../sdk/deploy.js')>()),
   deployContract: vi.fn(),
   submitAndWait: vi.fn(),
 }));
 
+const succeeded = {
+  success: true,
+  returnValue: 1,
+  contractError: null,
+  events: [],
+  resources: null,
+  minResourceFee: '1',
+  auth: [],
+};
 const CONTRACT_ID = StrKey.encodeContract(Buffer.alloc(32, 7));
 const wasm = './examples/wasm/counter.wasm';
 const config = parseConfig({
@@ -64,6 +67,9 @@ beforeEach(() => {
   stop.mockClear();
   vi.mocked(deployContract).mockReset().mockResolvedValue(CONTRACT_ID);
   vi.mocked(submitAndWait).mockReset().mockResolvedValue(undefined);
+  vi.mocked(simulate).mockReset().mockResolvedValue(succeeded);
+  vi.mocked(signAuthorizations).mockClear();
+  vi.spyOn(rpc.Server.prototype, 'getLatestLedger').mockResolvedValue({ sequence: 40 } as never);
   vi.spyOn(rpc.Server.prototype, 'getAccount').mockImplementation(async (id) => new Account(id, '1'));
   vi.spyOn(rpc.Server.prototype, 'prepareTransaction').mockImplementation(async (tx) => tx as never);
 });
@@ -143,6 +149,59 @@ describe('runAgainstProtocol', () => {
     expect(seen.slice(2)).toEqual(seen.slice(0, 2));
     // Two contracts from one wasm still get different addresses.
     expect(seen[0]).not.toBe(seen[1]);
+  });
+
+  describe('signers', () => {
+    const signed = parseConfig({
+      contracts: [{ name: 'auth', wasm }],
+      accounts: ['default', 'bob'],
+      scenarios: [{ name: 's', contract: 'auth', function: 'f', signers: ['bob'], submit: true }],
+    });
+    const runSigned = () =>
+      runAgainstProtocol(signed, {
+        hostPort: 1,
+        containerName: 'c',
+        protocolVersion: 30,
+        configDir: process.cwd(),
+        identities: createIdentities(signed.accounts),
+      });
+    const modes = () => vi.mocked(simulate).mock.calls.map(([, , mode]) => mode);
+
+    it('signs what the call asks for, then has the network check the signatures', async () => {
+      await runSigned();
+
+      expect(modes()).toEqual([undefined, 'enforce']);
+      const [, signers, validUntil] = vi.mocked(signAuthorizations).mock.calls[0]!;
+      expect(signers).toHaveLength(1);
+      expect(validUntil).toBe(140);
+    });
+
+    it('reports a refused signature check as a failed call, and does not submit it', async () => {
+      vi.mocked(simulate)
+        .mockResolvedValueOnce(succeeded)
+        .mockResolvedValueOnce({ ...succeeded, success: false, contractError: 'Error(Auth, InvalidAction)' });
+
+      const [result] = await runSigned();
+
+      expect(result).toMatchObject({ status: 'ok', success: false, contractError: 'Error(Auth, InvalidAction)' });
+      expect(submitAndWait).not.toHaveBeenCalled();
+    });
+
+    it('leaves a call that fails before any signature alone', async () => {
+      vi.mocked(simulate).mockResolvedValue({ ...succeeded, success: false, contractError: 'boom' });
+
+      await runSigned();
+
+      expect(modes()).toEqual([undefined]);
+      expect(signAuthorizations).not.toHaveBeenCalled();
+    });
+
+    it('does not check authorization for a scenario without signers', async () => {
+      await run();
+
+      expect(signAuthorizations).not.toHaveBeenCalled();
+      expect(modes()).toEqual([undefined, undefined]);
+    });
   });
 
   it('marks a submitted transaction the ledger refused', async () => {

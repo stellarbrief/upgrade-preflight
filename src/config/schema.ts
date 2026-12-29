@@ -118,6 +118,8 @@ export const ScenarioEntrySchema = z.strictObject({
   args: z.array(ScVarArgSchema).default([]),
   sourceAccount: z.string().min(1).default('default'),
   submit: z.boolean().default(false),
+  /** Accounts that sign the call's authorizations. Left out, authorization is not checked. */
+  signers: z.array(z.string().min(1)).optional(),
   expected: ExpectedResultSchema.optional(),
   thresholds: ThresholdsSchema.partial().optional(),
 });
@@ -144,6 +146,13 @@ export const PreflightConfigSchema = z
       return config.scenarios.every((s) => accountNames.has(s.sourceAccount));
     },
     { message: 'Every scenario.sourceAccount must reference a name declared in accounts[].' }
+  )
+  .refine(
+    (config) => {
+      const accountNames = new Set(config.accounts);
+      return config.scenarios.every((s) => (s.signers ?? []).every((name) => accountNames.has(name)));
+    },
+    { message: 'Every name in scenario.signers must be declared in accounts[].' }
   )
   .refine(
     (config) => {
