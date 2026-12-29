@@ -8,6 +8,7 @@ import type { ScenarioResult } from '../diff/types.js';
 import { toMarkdown } from '../report/markdown.js';
 import { toJson } from '../report/json.js';
 import { runAgainstProtocol } from '../runner/run.js';
+import { createIdentities } from '../sdk/accounts.js';
 import { isDockerAvailable } from '../network/docker-available.js';
 import { DEFAULT_IMAGE } from '../network/quickstart.js';
 import { writeFile } from 'node:fs/promises';
@@ -55,6 +56,7 @@ program
       config.scenarios.find((s: ScenarioEntry) => s.name === scenario)?.expected;
 
     const image: string = options.image ?? DEFAULT_IMAGE;
+    const identities = createIdentities(config.accounts);
     let baselineResults: ScenarioResult[];
     let targetResults: ScenarioResult[];
     try {
@@ -64,6 +66,7 @@ program
         containerName: `upgrade-preflight-${options.from}`,
         protocolVersion: options.from,
         configDir,
+        identities,
         image,
       });
 
@@ -73,6 +76,7 @@ program
         containerName: `upgrade-preflight-${options.to}`,
         protocolVersion: options.to,
         configDir,
+        identities,
         image,
       });
     } catch (err) {

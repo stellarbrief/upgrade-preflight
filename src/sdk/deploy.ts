@@ -27,11 +27,12 @@ export async function deployContract(
   networkPassphrase: string,
   deployer: Keypair,
   wasm: Uint8Array,
-  constructorArgs: xdr.ScVal[] = []
+  constructorArgs: xdr.ScVal[],
+  salt: Uint8Array
 ): Promise<string> {
   await uploadWasm(server, networkPassphrase, deployer, wasm);
   const wasmHash = hash(wasm);
-  return createContract(server, networkPassphrase, deployer, wasmHash, constructorArgs);
+  return createContract(server, networkPassphrase, deployer, wasmHash, constructorArgs, salt);
 }
 
 async function uploadWasm(
@@ -61,7 +62,8 @@ async function createContract(
   networkPassphrase: string,
   deployer: Keypair,
   wasmHash: Uint8Array,
-  constructorArgs: xdr.ScVal[]
+  constructorArgs: xdr.ScVal[],
+  salt: Uint8Array
 ): Promise<string> {
   const account = await server.getAccount(deployer.publicKey());
   const tx = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase })
@@ -70,6 +72,7 @@ async function createContract(
         address: new Address(deployer.publicKey()),
         wasmHash,
         constructorArgs,
+        salt,
       })
     )
     .setTimeout(30)

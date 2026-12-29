@@ -17,12 +17,15 @@ mocked). Return values, events, errors, resources and fees all come from the RPC
 `simulateTransaction`, so costs are simulation estimates, not metered on-ledger costs. A scenario
 marked `submit: true` is also submitted afterwards, so that later scenarios see its state change.
 
-**Identity normalization.** Each network deploys with freshly generated accounts, so the same
-contract gets a different contract ID on each network, and those IDs are embedded in raw event
-XDR, return values and error text. Comparing them raw reported every scenario as changed. Before
-diffing, `src/sdk/normalize.ts` replaces each network's own contract and account identities with
-placeholders derived from the scenario-level name, so only real differences remain. This was
-found by the first real 27 to 28 run (`src/sdk/normalize.test.ts` uses the captured events).
+**Identities.** `run` makes one set of account keypairs and gives it to both networks, and deploys
+each contract with a salt taken from its place in the config. So an account or contract has the same
+address on both, and anything ordered by address, such as a map keyed by accounts, is ordered the
+same way. The keypairs are new on every run and are never written anywhere.
+
+**Identity normalization.** Before diffing, `src/sdk/normalize.ts` replaces contract and account
+identities in raw event XDR, return values and error text with placeholders derived from the name in
+the config, so reports show names, not one run's random addresses. It was added when the first real
+27 to 28 run reported every scenario as changed (`src/sdk/normalize.test.ts` uses those events).
 
 ## Module map
 

@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { BASE_FEE, Operation, TransactionBuilder, rpc } from '@stellar/stellar-sdk';
+import { BASE_FEE, Operation, TransactionBuilder, hash, rpc } from '@stellar/stellar-sdk';
 import type { Keypair } from '@stellar/stellar-sdk';
 import type { PreflightConfig, ScVarArg, ScenarioEntry } from '../config/schema.js';
 import type { ScenarioResult } from '../diff/types.js';
@@ -22,6 +22,8 @@ export interface RunOptions {
   containerName: string;
   protocolVersion: number;
   configDir: string;
+  /** A keypair for each name in `accounts`. Give both protocols the same ones. */
+  identities: ReadonlyMap<string, Keypair>;
   /** stellar/quickstart image reference; defaults to `stellar/quickstart:latest`. */
   image?: string;
 }
@@ -49,7 +51,9 @@ export async function runAgainstProtocol(
 
     const accounts = new Map<string, FundedAccount>();
     for (const name of config.accounts) {
-      accounts.set(name, await createFundedAccount(network.friendbotUrl));
+      const keypair = opts.identities.get(name);
+      if (!keypair) throw new Error(`No keypair for account "${name}".`);
+      accounts.set(name, await createFundedAccount(network.friendbotUrl, keypair));
     }
 
     const deployerName = config.accounts[0];
@@ -60,7 +64,7 @@ export async function runAgainstProtocol(
 
     const contracts = new Map<string, string>();
     const undeployed = new Map<string, string>();
-    for (const contractEntry of config.contracts) {
+    for (const [index, contractEntry] of config.contracts.entries()) {
       const needed = firstUndeployed(contractEntry.constructorArgs, undeployed);
       if (needed !== undefined) {
         undeployed.set(contractEntry.name, `It ${needsUndeployed(needed, undeployed)}`);
@@ -76,7 +80,9 @@ export async function runAgainstProtocol(
           network.networkPassphrase,
           deployer,
           wasm,
-          constructorArgs
+          constructorArgs,
+          // With the same deployer on both protocols, this gives each contract the same address.
+          hash(Buffer.from(`contract:${index}`))
         );
         contracts.set(contractEntry.name, contractId);
       } catch (err) {

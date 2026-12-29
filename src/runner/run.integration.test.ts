@@ -6,6 +6,7 @@ import { loadConfig, parseConfig } from '../config/loader.js';
 import type { PreflightConfig } from '../config/schema.js';
 import { diffRun } from '../diff/engine.js';
 import { isDockerAvailable } from '../network/docker-available.js';
+import { createIdentities } from '../sdk/accounts.js';
 import { runAgainstProtocol } from './run.js';
 
 // Pinned on purpose. `stellar/quickstart:latest` moves, and the image's core version decides
@@ -64,7 +65,9 @@ describe('runAgainstProtocol (integration)', () => {
       const config = await loadConfig(CONFIG_PATH);
       const configDir = resolve(HERE, '../..');
 
-      const allResults = await runAgainstProtocol(withRefusals(config), {
+      const withExtras = withRefusals(config);
+      const allResults = await runAgainstProtocol(withExtras, {
+        identities: createIdentities(withExtras.accounts),
         hostPort: 8100,
         containerName: 'upgrade-preflight-it',
         protocolVersion: 27,
