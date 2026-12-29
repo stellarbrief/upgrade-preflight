@@ -1,0 +1,170 @@
+# A token from someone else's code: OpenZeppelin stellar-contracts v0.8.0,
+# examples/fungible-pausable (commit ddc327eb92d63709436da3a8455f641c2d5476c5, MIT).
+# See README.md in this folder for how to build token.wasm and what these scenarios cover.
+
+contracts:
+  - name: token
+    wasm: ./token.wasm
+    constructorArgs:
+      - { type: string, value: "Preflight Token" }
+      - { type: string, value: "PFT" }
+      - { type: account, value: owner }
+      - { type: i128, value: "1000000000000000000000000" }
+
+accounts: [owner, alice, bob]
+
+scenarios:
+  - name: name
+    contract: token
+    function: name
+    sourceAccount: owner
+    expected: { success: true }
+  - name: symbol
+    contract: token
+    function: symbol
+    sourceAccount: owner
+    expected: { success: true }
+  - name: decimals
+    contract: token
+    function: decimals
+    sourceAccount: owner
+    expected: { success: true }
+
+  - name: owner-transfers-to-alice
+    contract: token
+    function: transfer
+    sourceAccount: owner
+    args:
+      - { type: account, value: owner }
+      - { type: account, value: alice }
+      - { type: i128, value: "5000" }
+    submit: true
+    expected: { success: true }
+  - name: alice-balance
+    contract: token
+    function: balance
+    sourceAccount: owner
+    args:
+      - { type: account, value: alice }
+    expected: { success: true }
+
+  - name: alice-approves-bob
+    contract: token
+    function: approve
+    sourceAccount: alice
+    args:
+      - { type: account, value: alice }
+      - { type: account, value: bob }
+      - { type: i128, value: "2000" }
+      - { type: u32, value: 100000 }
+    submit: true
+    expected: { success: true }
+  - name: allowance-after-approve
+    contract: token
+    function: allowance
+    sourceAccount: owner
+    args:
+      - { type: account, value: alice }
+      - { type: account, value: bob }
+    expected: { success: true }
+  - name: bob-spends-the-allowance
+    contract: token
+    function: transfer_from
+    sourceAccount: bob
+    args:
+      - { type: account, value: bob }
+      - { type: account, value: alice }
+      - { type: account, value: bob }
+      - { type: i128, value: "1500" }
+    submit: true
+    expected: { success: true }
+  - name: bob-overspends-the-allowance
+    contract: token
+    function: transfer_from
+    sourceAccount: bob
+    args:
+      - { type: account, value: bob }
+      - { type: account, value: alice }
+      - { type: account, value: bob }
+      - { type: i128, value: "1000" }
+    # InsufficientAllowance
+    expected: { errorContains: "Error(Contract, #101)" }
+
+  - name: owner-mints-to-bob
+    contract: token
+    function: mint
+    sourceAccount: owner
+    args:
+      - { type: account, value: bob }
+      - { type: i128, value: "700" }
+    submit: true
+    expected: { success: true }
+  - name: bob-burns
+    contract: token
+    function: burn
+    sourceAccount: bob
+    args:
+      - { type: account, value: bob }
+      - { type: i128, value: "200" }
+    submit: true
+    expected: { success: true }
+  - name: alice-sends-more-than-she-has
+    contract: token
+    function: transfer
+    sourceAccount: alice
+    args:
+      - { type: account, value: alice }
+      - { type: account, value: bob }
+      - { type: i128, value: "999999999" }
+    # InsufficientBalance
+    expected: { errorContains: "Error(Contract, #100)" }
+  - name: total-supply
+    contract: token
+    function: total_supply
+    sourceAccount: owner
+    expected: { success: true }
+
+  - name: bob-cannot-pause
+    contract: token
+    function: pause
+    sourceAccount: bob
+    args:
+      - { type: account, value: bob }
+    # The example's own Unauthorized
+    expected: { errorContains: "Error(Contract, #1)" }
+  - name: owner-pauses
+    contract: token
+    function: pause
+    sourceAccount: owner
+    args:
+      - { type: account, value: owner }
+    submit: true
+    expected: { success: true }
+  - name: transfer-while-paused
+    contract: token
+    function: transfer
+    sourceAccount: owner
+    args:
+      - { type: account, value: owner }
+      - { type: account, value: alice }
+      - { type: i128, value: "1" }
+    # EnforcedPause
+    expected: { errorContains: "Error(Contract, #1000)" }
+  - name: owner-unpauses
+    contract: token
+    function: unpause
+    sourceAccount: owner
+    args:
+      - { type: account, value: owner }
+    submit: true
+    expected: { success: true }
+  - name: transfer-after-unpause
+    contract: token
+    function: transfer
+    sourceAccount: owner
+    args:
+      - { type: account, value: owner }
+      - { type: account, value: alice }
+      - { type: i128, value: "1" }
+    submit: true
+    expected: { success: true }

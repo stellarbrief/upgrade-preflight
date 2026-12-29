@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ConfigError, parseConfig } from './loader.js';
+import { ConfigError, loadConfig, parseConfig } from './loader.js';
 
 const validConfig = {
   contracts: [{ name: 'hello', wasm: './hello.wasm' }],
@@ -120,5 +120,43 @@ describe('parseConfig', () => {
       expect(err).toBeInstanceOf(ConfigError);
       expect((err as Error).message).toContain('contracts');
     }
+  });
+});
+
+describe('constructor arguments and account arguments', () => {
+  const base = {
+    accounts: ['default', 'bob'],
+    contracts: [{ name: 'token', wasm: './token.wasm' }],
+    scenarios: [{ name: 's', contract: 'token', function: 'mint' }],
+  };
+
+  it('accepts both, and defaults constructorArgs to none', () => {
+    expect(parseConfig(base).contracts[0]!.constructorArgs).toEqual([]);
+    const config = parseConfig({
+      ...base,
+      contracts: [
+        { name: 'token', wasm: './token.wasm', constructorArgs: [{ type: 'account', value: 'bob' }] },
+      ],
+      scenarios: [{ ...base.scenarios[0], args: [{ type: 'account', value: 'bob' }] }],
+    });
+    expect(config.contracts[0]!.constructorArgs).toHaveLength(1);
+  });
+
+  it.each([
+    ['a scenario', { scenarios: [{ ...base.scenarios[0], args: [{ type: 'account', value: 'eve' }] }] }],
+    [
+      'a constructor',
+      { contracts: [{ name: 'token', wasm: './t.wasm', constructorArgs: [{ type: 'account', value: 'eve' }] }] },
+    ],
+  ])('rejects an undeclared account in %s', (_where, override) => {
+    expect(() => parseConfig({ ...base, ...override })).toThrow(/must name an account declared/);
+  });
+});
+
+describe('the bundled third-party token example', () => {
+  it('is a valid config', async () => {
+    const config = await loadConfig('examples/openzeppelin-token/preflight.config.yml');
+    expect(config.contracts[0]!.constructorArgs).toHaveLength(4);
+    expect(config.scenarios.every((s) => s.expected)).toBe(true);
   });
 });
