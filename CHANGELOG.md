@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed submitted transactions being waited for after the node answered `TRY_AGAIN_LATER`,
+  which surfaced as `status=NOT_FOUND`. They are now sent again.
 - Added `--image` (CLI), an `image` input (Action and the real-diff workflow), and an `image`
   field in the reports, because `stellar/quickstart:latest` moves and its core version decides
   which protocols can run. Found when `latest` was republished on 2026-10-06 and protocol 27

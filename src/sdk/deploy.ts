@@ -78,18 +78,36 @@ async function createContract(
   return contractId;
 }
 
+/** How often to resend when the node answers TRY_AGAIN_LATER. Together with the delay this stays
+ * inside the 30 second time bound the transactions here are built with. */
+const SEND_ATTEMPTS = 10;
+
 export async function submitAndWait(
   server: rpc.Server,
-  tx: Parameters<rpc.Server['sendTransaction']>[0]
+  tx: Parameters<rpc.Server['sendTransaction']>[0],
+  retryDelayMs = 2_000
 ): Promise<void> {
-  const sendResult = await server.sendTransaction(tx);
+  // TRY_AGAIN_LATER means the node did not take the transaction (a busy or catching-up node).
+  // It was never queued, so polling for it could only ever report NOT_FOUND.
+  let sendResult = await server.sendTransaction(tx);
+  for (let i = 1; sendResult.status === 'TRY_AGAIN_LATER' && i < SEND_ATTEMPTS; i++) {
+    await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    sendResult = await server.sendTransaction(tx);
+  }
   if (sendResult.status === 'ERROR') {
     const detail = sendResult.errorResult ? sendResult.errorResult.toXDR('base64') : 'unknown error';
     throw new Error(`Transaction submission was rejected: ${detail}`);
   }
+  if (sendResult.status === 'TRY_AGAIN_LATER') {
+    throw new Error(
+      `The node answered TRY_AGAIN_LATER ${SEND_ATTEMPTS} times to transaction ${sendResult.hash}.`
+    );
+  }
 
   const result = await server.pollTransaction(sendResult.hash, { attempts: 30 });
   if (result.status !== 'SUCCESS') {
-    throw new Error(`Transaction ${sendResult.hash} did not succeed: status=${result.status}`);
+    throw new Error(
+      `Transaction ${sendResult.hash} did not succeed: sent=${sendResult.status}, status=${result.status}`
+    );
   }
 }
