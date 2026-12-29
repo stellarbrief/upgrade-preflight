@@ -12,7 +12,7 @@ behavior and cost.
 
 [Why it exists](#why-it-exists) · [What makes it different](#what-makes-it-different) ·
 [Who it is for](#who-it-is-for) · [Quickstart](#quickstart) · [Results](docs/RESULTS.md) ·
-[Limitations](#limitations) · [Documentation](#documentation)
+[Limitations](#limitations) · [Roadmap](ROADMAP.md) · [Documentation](#documentation)
 
 ## Why it exists
 
@@ -244,17 +244,13 @@ Rough edges to know about:
 Early: before version 1.0, with one maintainer. Use `main`; the tagged `v0.1.0` is older and has
 no `rehearse`, constructor arguments or `UNEXPECTED`. It is not published to npm.
 
-Next, in the order they would make results more trustworthy:
+The [roadmap](ROADMAP.md) has the order of work and what is not planned. In short:
 
-1. Run the two-network comparison in CI ([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)).
-2. More third-party contracts, including ones that call other contracts
-   ([#16](https://github.com/stellarbrief/upgrade-preflight/issues/16)).
-3. Trace why instruction counts fell from protocol 27 to 28
-   ([#17](https://github.com/stellarbrief/upgrade-preflight/issues/17)).
-4. Struct, vector and map arguments.
-5. Testing the code of a contract that is already deployed.
-
-All open work is in the [issue tracker](https://github.com/stellarbrief/upgrade-preflight/issues).
+- **Every upgrade:** test the new protocol, and publish the reports.
+- **Now:** make every answer trustworthy, starting with the two-network comparison in CI
+  ([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)).
+- **Next:** make `rehearse` easy to use on a real project, starting with the GitHub Action.
+- **Later:** test closer to the real network, with new settings, signatures and deployed contracts.
 
 ## Documentation
 
@@ -266,6 +262,7 @@ All open work is in the [issue tracker](https://github.com/stellarbrief/upgrade-
 | [Results](docs/RESULTS.md) | See what has been measured and how. |
 | [Architecture](docs/ARCHITECTURE.md) | Understand how results are compared. |
 | [Adding a network backend](docs/ADDING_A_NETWORK_BACKEND.md) | Run somewhere other than local Docker. |
+| [Roadmap](ROADMAP.md) | See what comes next, and what is not planned. |
 | [Changelog](CHANGELOG.md) | See what changed. |
 
 ## Contributing, security and license
