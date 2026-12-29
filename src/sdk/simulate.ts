@@ -1,5 +1,5 @@
 import { rpc, scValToNative } from '@stellar/stellar-sdk';
-import type { Transaction } from '@stellar/stellar-sdk';
+import type { Transaction, xdr } from '@stellar/stellar-sdk';
 import type { ResourceUsage } from '../diff/types.js';
 
 export interface SimulationOutcome {
@@ -9,6 +9,8 @@ export interface SimulationOutcome {
   events: string[];
   resources: ResourceUsage | null;
   minResourceFee: string | null;
+  /** The authorizations the call asks for, to be signed. Empty when the call failed. */
+  auth: xdr.SorobanAuthorizationEntry[];
 }
 
 /**
@@ -18,8 +20,19 @@ export interface SimulationOutcome {
  * no `cpuInsns`/`memBytes` field, only `instructions`/`diskReadBytes`/`writeBytes` plus
  * footprint entry counts.
  */
-export async function simulate(server: rpc.Server, tx: Transaction): Promise<SimulationOutcome> {
-  const sim = await server.simulateTransaction(tx);
+export async function simulate(
+  server: rpc.Server,
+  tx: Transaction,
+  /** `record` approves every authorization and lists them; `enforce` verifies signatures. */
+  authMode: 'record' | 'enforce' = 'record'
+): Promise<SimulationOutcome> {
+  // Recording is what the server does for a call that carries no authorizations, so it is only
+  // asked for by name when enforcing.
+  const sim = await server.simulateTransaction(
+    tx,
+    undefined,
+    authMode === 'enforce' ? authMode : undefined
+  );
 
   if (rpc.Api.isSimulationError(sim)) {
     return {
@@ -29,6 +42,7 @@ export async function simulate(server: rpc.Server, tx: Transaction): Promise<Sim
       events: sim.events.map((event) => event.toXDR('base64')),
       resources: null,
       minResourceFee: null,
+      auth: [],
     };
   }
 
@@ -39,6 +53,7 @@ export async function simulate(server: rpc.Server, tx: Transaction): Promise<Sim
     events: sim.events.map((event) => event.toXDR('base64')),
     resources: extractResources(sim),
     minResourceFee: sim.minResourceFee,
+    auth: sim.result?.auth ?? [],
   };
 }
 

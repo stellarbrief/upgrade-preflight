@@ -1,12 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import { BASE_FEE, Operation, TransactionBuilder, hash, rpc } from '@stellar/stellar-sdk';
-import type { Keypair } from '@stellar/stellar-sdk';
+import type { Keypair, xdr } from '@stellar/stellar-sdk';
 import { allArgs, type PreflightConfig, type ScVarArg, type ScenarioEntry } from '../config/schema.js';
 import type { ScenarioResult } from '../diff/types.js';
 import { waitForLedgerProtocol } from '../network/protocol-check.js';
 import { startQuickstart } from '../network/quickstart.js';
 import { createFundedAccount, type FundedAccount } from '../sdk/accounts.js';
 import { toScVal } from '../sdk/args.js';
+import { signAuthorizations } from '../sdk/auth.js';
 import { RejectedByNetworkError, deployContract, submitAndWait } from '../sdk/deploy.js';
 import {
   buildSubstitutions,
@@ -27,6 +28,10 @@ export interface RunOptions {
   /** stellar/quickstart image reference; defaults to `stellar/quickstart:latest`. */
   image?: string;
 }
+
+/** How long a signature made for a scenario stays good. The same on both networks, because the
+ * fee for recording a used signature grows with it. */
+const SIGNATURE_LEDGERS = 100;
 
 /** Runs an entire config (fund accounts, deploy contracts, execute every scenario) against one
  * protocol version on its own local quickstart network, always tearing the network down. */
@@ -152,16 +157,35 @@ async function runScenario(
     if (!contractId) throw new Error(`No deployed contract named "${scenario.contract}".`);
 
     const publicKeys = new Map([...accounts].map(([name, a]) => [name, a.publicKey]));
-    const tx = await buildInvocation(
-      server,
-      networkPassphrase,
-      account.keypair,
-      contractId,
-      scenario,
-      publicKeys,
-      contracts
-    );
-    const outcome = await simulate(server, tx);
+    const invocation = (auth?: xdr.SorobanAuthorizationEntry[]) =>
+      buildInvocation(
+        server,
+        networkPassphrase,
+        account.keypair,
+        contractId,
+        scenario,
+        publicKeys,
+        contracts,
+        auth
+      );
+
+    let tx = await invocation();
+    let outcome = await simulate(server, tx);
+
+    // The first simulation says which signatures the call needs. With `signers`, sign those and
+    // have the network check them.
+    if (scenario.signers && outcome.success) {
+      const signers = scenario.signers.map((name) => accounts.get(name)!.keypair);
+      const { sequence } = await server.getLatestLedger();
+      const auth = await signAuthorizations(
+        outcome.auth,
+        signers,
+        sequence + SIGNATURE_LEDGERS,
+        networkPassphrase
+      );
+      tx = await invocation(auth);
+      outcome = await simulate(server, tx, 'enforce');
+    }
 
     if (scenario.submit && outcome.success) {
       const prepared = await server.prepareTransaction(tx);
@@ -212,7 +236,8 @@ async function buildInvocation(
   contractId: string,
   scenario: ScenarioEntry,
   publicKeys: ReadonlyMap<string, string>,
-  contracts: ReadonlyMap<string, string>
+  contracts: ReadonlyMap<string, string>,
+  auth?: xdr.SorobanAuthorizationEntry[]
 ) {
   const account = await server.getAccount(source.publicKey());
   const args = scenario.args.map((arg) =>
@@ -224,6 +249,7 @@ async function buildInvocation(
         contract: contractId,
         function: scenario.function,
         args,
+        ...(auth ? { auth } : {}),
       })
     )
     .setTimeout(30)
