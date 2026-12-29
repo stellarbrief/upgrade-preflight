@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The Action can run `rehearse`: set `command: rehearse` with your own `check`, and optionally
+  `setup` and `check-timeout`. Workflows that do not set `command` behave as before.
+- Fixed `rehearse` reporting `PASSED` when the check command was blank, for example an unset
+  variable. A blank `--check` or `--setup` is now refused.
 - Added an example that rehearses a third-party indexer across the protocol 30 upgrade, at the
   version it broke and the version that fixed it (`examples/parabola-indexer`).
 - A contract that no longer deploys on the target protocol, or a submitted transaction that fails

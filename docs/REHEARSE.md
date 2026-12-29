@@ -59,6 +59,11 @@ The local network speaks plain `http`. Some apps, and the Stellar SDK unless tol
 accept `https`. If yours has no option for it, a small relay in front of the network works; the
 Parabola example has one.
 
+## In CI
+
+The GitHub Action runs this with `command: rehearse`. See
+[Using it in CI](CI_USAGE.md#rehearse-an-upgrade-with-your-app).
+
 ## Verdicts and exit codes
 
 | Verdict | Exit | Meaning |
@@ -67,7 +72,7 @@ Parabola example has one.
 | `BROKE` | `1` | The check passed before the upgrade and failed or timed out after it. |
 | `ERROR` | `2` | No answer: the network did not start or upgrade, setup failed, or the check already failed before the upgrade. |
 
-An invalid command line or a missing Docker exits `1` before anything is started.
+An invalid command line, a blank command or a missing Docker exits `1` before anything is started.
 
 ## Options
 

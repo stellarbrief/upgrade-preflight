@@ -4,7 +4,7 @@ import { isDockerAvailable } from '../network/docker-available.js';
 import { DEFAULT_IMAGE, stopQuickstart } from '../network/quickstart.js';
 import { rehearse } from '../rehearse/run.js';
 import { toRehearsalJson, toRehearsalMarkdown } from '../report/rehearsal.js';
-import { parseIntOption } from './options.js';
+import { parseCommandOption, parseIntOption } from './options.js';
 
 const CONTAINER_NAME = 'upgrade-preflight-rehearse';
 
@@ -14,8 +14,8 @@ export function registerRehearse(program: Command): void {
     .description('Upgrade one running network and run your own check before and after.')
     .requiredOption('--from <protocol>', 'protocol the network starts on', parseIntOption)
     .requiredOption('--to <protocol>', 'protocol to upgrade it to', parseIntOption)
-    .requiredOption('--check <command>', 'shell command that exits 0 when your app works')
-    .option('--setup <command>', 'shell command run once, before the first check')
+    .requiredOption('--check <command>', 'shell command that exits 0 when your app works', parseCommandOption)
+    .option('--setup <command>', 'shell command run once, before the first check', parseCommandOption)
     .option('--image <ref>', 'stellar/quickstart image to run', DEFAULT_IMAGE)
     .option('--port <port>', 'local port for the network', parseIntOption, 8000)
     .option('--start-timeout <seconds>', 'how long the network may take to start', parseIntOption, 600)
