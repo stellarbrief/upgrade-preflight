@@ -47,7 +47,8 @@ A field that is not listed on this page is an error, so a misspelled one is not 
   `u32`, `i32`, `u64`, `i64`, `u128`, `i128` (the 64/128-bit integer types take `value` as a
   *string*, to avoid JS number precision loss), `bool`, `string`, `symbol`, `address` (a `G...`
   or `C...` strkey), `bytes` (a hex string), `account` (`value` is a name from `accounts[]`,
-  passed as that account's address), and the special `source-account` type described below.
+  passed as that account's address), `contract` (`value` is a name from `contracts[]`, passed as
+  that contract's address), and the special `source-account` type described below.
   Struct, vector, map and enum arguments are not supported.
 - `sourceAccount` (optional, default `"default"`): which named account signs/submits this call.
 - `submit` (optional, default `false`): when `false`, the scenario only *simulates* the call
@@ -60,6 +61,25 @@ A field that is not listed on this page is an error, so a misspelled one is not 
   the two protocols agree but this is not met, the verdict is `UNEXPECTED`. Without it, a call
   that fails the same way on both is `SAME`.
 - `thresholds.costPercent` (optional): overrides the global threshold for this scenario only.
+
+### Giving a contract another contract's address
+
+A vault or a pool is usually told which token to use when it is deployed. Name that contract with
+the `contract` type:
+
+```yaml
+contracts:
+  - name: token
+    wasm: ./token.wasm
+  - name: vault
+    wasm: ./vault.wasm
+    constructorArgs:
+      - { type: contract, value: token }
+```
+
+Contracts are deployed in the order listed, so a constructor can only name a contract listed before
+its own. A scenario argument can name any of them. If the newer protocol refuses to deploy a
+contract, every call that needs it, directly or through another contract, is reported as `BROKE`.
 
 ### The `source-account` arg type
 
