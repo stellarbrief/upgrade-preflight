@@ -24,7 +24,8 @@ const dockerAvailable = await isDockerAvailable();
 const wasmFilesPresent = existsSync(WASM_DIR) && existsSync(resolve(WASM_DIR, 'hello-world.wasm'));
 
 /** Adds two things a real network refuses: a file that is not wasm, and a call that simulates fine
- * but fails on the ledger because it needs the signature of an account that did not sign. */
+ * but fails on the ledger because it needs the signature of an account that did not sign. Also a
+ * call that is given another contract's address, and one that needs the refused contract's. */
 function withRefusals(config: PreflightConfig): PreflightConfig {
   return parseConfig({
     ...config,
@@ -39,6 +40,18 @@ function withRefusals(config: PreflightConfig): PreflightConfig {
         function: 'restricted',
         args: [{ type: 'account', value: 'absent' }],
         submit: true,
+      },
+      {
+        name: 'takes-a-contract',
+        contract: 'auth',
+        function: 'restricted',
+        args: [{ type: 'contract', value: 'counter' }],
+      },
+      {
+        name: 'needs-not-a-contract',
+        contract: 'auth',
+        function: 'restricted',
+        args: [{ type: 'contract', value: 'not-a-contract' }],
       },
     ],
   });
@@ -60,7 +73,11 @@ describe('runAgainstProtocol (integration)', () => {
       });
 
       const results = allResults.slice(0, config.scenarios.length);
-      const [notAContract, unsigned] = allResults.slice(config.scenarios.length);
+      const [notAContract, unsigned, takesContract, needsRefused] = allResults.slice(
+        config.scenarios.length
+      );
+      expect(takesContract).toMatchObject({ status: 'ok', success: true });
+      expect(needsRefused).toMatchObject({ status: 'error', rejected: 'deployment' });
       expect(notAContract).toMatchObject({ status: 'error', rejected: 'deployment' });
       expect(unsigned).toMatchObject({ status: 'error', rejected: 'transaction' });
       expect(unsigned?.toolError).toContain('failed on the ledger');
