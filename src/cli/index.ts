@@ -11,6 +11,8 @@ import { runAgainstProtocol } from '../runner/run.js';
 import { isDockerAvailable } from '../network/docker-available.js';
 import { DEFAULT_IMAGE } from '../network/quickstart.js';
 import { writeFile } from 'node:fs/promises';
+import { parseIntOption } from './options.js';
+import { registerRehearse } from './rehearse.js';
 
 const program = new Command();
 
@@ -115,12 +117,6 @@ program
     console.log('Config is valid.');
   });
 
-function parseIntOption(value: string): number {
-  const parsed = Number.parseInt(value, 10);
-  if (Number.isNaN(parsed)) throw new Error(`Not a valid integer: "${value}"`);
-  return parsed;
-}
-
 function exitOnConfigError(err: unknown): never {
   if (err instanceof ConfigError) {
     console.error(err.message);
@@ -128,5 +124,7 @@ function exitOnConfigError(err: unknown): never {
   }
   throw err;
 }
+
+registerRehearse(program);
 
 program.parseAsync(process.argv);
