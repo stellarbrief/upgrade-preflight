@@ -95,7 +95,8 @@ describe('readyLedger', () => {
       .mockImplementationOnce(dockerPrints(info(30, 100)) as never);
     stubServices([100, 102], [99, 101, 102]);
 
-    await expect(readyLedger(NETWORK, 30, 2, fast)).resolves.toBe(102);
+    // A long deadline: this one is meant to succeed, and a busy machine can take over 200 ms.
+    await expect(readyLedger(NETWORK, 30, 2, { ...fast, timeoutMs: 4_000 })).resolves.toBe(102);
     expect(childProcess.spawn).toHaveBeenCalledTimes(2);
   });
 
