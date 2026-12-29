@@ -46,6 +46,10 @@ It answers two questions, with two commands.
 | `rehearse` | Does my app still work across the upgrade itself? | Starts one local network, runs your setup, then **upgrades that network while it is running** and runs your own check before and after. |
 | `run` | Do my contract calls behave and cost the same on the next protocol? | Starts two fresh local networks, one per version, makes the same calls on both, and compares return values, events, errors, resources and fees. |
 
+`run` handles [contracts that call each other](docs/WRITING_SCENARIOS.md#giving-a-contract-another-contracts-address),
+arguments that are [lists, maps, structs or enums](docs/WRITING_SCENARIOS.md#lists-maps-structs-and-enums),
+and can [check who signed a call](docs/WRITING_SCENARIOS.md#checking-who-signs).
+
 Both use [`stellar/quickstart`](https://github.com/stellar/quickstart): real `stellar-core`,
 Stellar RPC and Horizon, nothing mocked. The tool makes no AI or LLM calls, and needs no account,
 key or funds on any public network.
