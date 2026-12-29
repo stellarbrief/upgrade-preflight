@@ -18,7 +18,7 @@ function decimalIntegerString(type: LargeIntegerType) {
   });
 }
 
-export const ScVarArgSchema = z.discriminatedUnion('type', [
+const ScalarArgSchemas = [
   z.strictObject({ type: z.literal('u32'), value: z.number().int().nonnegative() }),
   z.strictObject({ type: z.literal('i32'), value: z.number().int() }),
   z.strictObject({ type: z.literal('u64'), value: decimalIntegerString('u64') }),
@@ -37,9 +37,57 @@ export const ScVarArgSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('account'), value: z.string().min(1) }),
   // A contract declared in `contracts[]`, resolved to the address it is deployed at.
   z.strictObject({ type: z.literal('contract'), value: z.string().min(1) }),
-]);
+  // An `Option` that holds nothing.
+  z.strictObject({ type: z.literal('void') }),
+] as const;
 
-export type ScVarArg = z.infer<typeof ScVarArgSchema>;
+/** A struct field is a Soroban symbol, which is what these characters and this length allow. */
+const FIELD_NAME_PATTERN = /^[a-zA-Z0-9_]{1,32}$/;
+
+type ScalarArg = z.infer<(typeof ScalarArgSchemas)[number]>;
+
+export type ScVarArg =
+  | ScalarArg
+  | { type: 'vec'; value: ScVarArg[] }
+  | { type: 'map'; value: { key: ScVarArg; value: ScVarArg }[] }
+  | { type: 'struct'; value: Record<string, ScVarArg> };
+
+// `lazy` because lists, maps and structs hold arguments themselves.
+export const ScVarArgSchema: z.ZodType<ScVarArg> = z.lazy(() =>
+  z.discriminatedUnion('type', [
+    ...ScalarArgSchemas,
+    z.strictObject({ type: z.literal('vec'), value: z.array(ScVarArgSchema) }),
+    z.strictObject({
+      type: z.literal('map'),
+      value: z
+        .array(z.strictObject({ key: ScVarArgSchema, value: ScVarArgSchema }))
+        .refine(
+          (entries) => new Set(entries.map((e) => JSON.stringify(e.key))).size === entries.length,
+          { message: 'A map cannot have the same key twice.' }
+        ),
+    }),
+    z.strictObject({
+      type: z.literal('struct'),
+      value: z
+        .record(z.string(), ScVarArgSchema)
+        .refine((fields) => Object.keys(fields).every((name) => FIELD_NAME_PATTERN.test(name)), {
+          message: 'A struct field name is 1 to 32 letters, digits or _.',
+        }),
+    }),
+  ])
+);
+
+/** These arguments and everything inside them, however deeply nested. */
+export function allArgs(args: readonly ScVarArg[]): ScVarArg[] {
+  return args.flatMap((arg) => [arg, ...allArgs(childArgs(arg))]);
+}
+
+function childArgs(arg: ScVarArg): ScVarArg[] {
+  if (arg.type === 'vec') return arg.value;
+  if (arg.type === 'map') return arg.value.flatMap((entry) => [entry.key, entry.value]);
+  if (arg.type === 'struct') return Object.values(arg.value);
+  return [];
+}
 
 export const ThresholdsSchema = z.strictObject({
   costPercent: z.number().positive().default(5),
@@ -104,7 +152,7 @@ export const PreflightConfigSchema = z
         ...config.contracts.flatMap((c) => c.constructorArgs),
         ...config.scenarios.flatMap((s) => s.args),
       ];
-      return args.every((arg) => arg.type !== 'account' || accountNames.has(arg.value));
+      return allArgs(args).every((arg) => arg.type !== 'account' || accountNames.has(arg.value));
     },
     { message: 'Every argument of type "account" must name an account declared in accounts[].' }
   )
@@ -113,7 +161,7 @@ export const PreflightConfigSchema = z
   .refine(
     (config) =>
       config.contracts.every((contract, index) =>
-        contract.constructorArgs.every(
+        allArgs(contract.constructorArgs).every(
           (arg) =>
             arg.type !== 'contract' ||
             config.contracts.slice(0, index).some((earlier) => earlier.name === arg.value)
@@ -125,7 +173,7 @@ export const PreflightConfigSchema = z
     (config) => {
       const contractNames = new Set(config.contracts.map((c) => c.name));
       return config.scenarios.every((s) =>
-        s.args.every((arg) => arg.type !== 'contract' || contractNames.has(arg.value))
+        allArgs(s.args).every((arg) => arg.type !== 'contract' || contractNames.has(arg.value))
       );
     },
     { message: 'Every argument of type "contract" must name a contract declared in contracts[].' }

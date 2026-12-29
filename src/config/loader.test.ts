@@ -237,6 +237,40 @@ describe('contract arguments', () => {
   });
 });
 
+describe('lists, maps and structs', () => {
+  const withArg = (arg: unknown) => ({
+    contracts: [{ name: 'token', wasm: './token.wasm' }],
+    scenarios: [{ name: 's', contract: 'token', function: 'f', args: [arg] }],
+  });
+  const nested = (inner: unknown) => ({
+    type: 'vec',
+    value: [{ type: 'struct', value: { field: { type: 'map', value: [{ key: inner, value: { type: 'void' } }] } } }],
+  });
+
+  it('accepts them inside one another', () => {
+    const config = parseConfig(withArg(nested({ type: 'u32', value: 1 })));
+    expect(config.scenarios[0]!.args[0]!.type).toBe('vec');
+  });
+
+  it.each([
+    ['an undeclared account', { type: 'account', value: 'eve' }, /must name an account declared/],
+    ['an undeclared contract', { type: 'contract', value: 'pool' }, /must name a contract declared/],
+    ['a misspelled key', { type: 'u32', vale: 1 }, /Invalid preflight config/],
+  ])('checks %s however deep it is', (_what, inner, message) => {
+    expect(() => parseConfig(withArg(nested(inner)))).toThrow(message);
+  });
+
+  it('rejects the same map key twice', () => {
+    const entry = { key: { type: 'u32', value: 1 }, value: { type: 'u32', value: 2 } };
+    expect(() => parseConfig(withArg({ type: 'map', value: [entry, entry] }))).toThrow(/same key twice/);
+  });
+
+  it('rejects a struct field name the network could not hold', () => {
+    const value = { 'not a symbol': { type: 'u32', value: 1 } };
+    expect(() => parseConfig(withArg({ type: 'struct', value }))).toThrow(/A struct field name is 1 to 32 letters/);
+  });
+});
+
 describe('the bundled third-party token example', () => {
   it('is a valid config', async () => {
     const config = await loadConfig('examples/openzeppelin-token/preflight.config.yml');

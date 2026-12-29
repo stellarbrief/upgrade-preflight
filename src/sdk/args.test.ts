@@ -163,6 +163,63 @@ describe('toScVal', () => {
   });
 });
 
+describe('lists, maps and structs', () => {
+  const source = Keypair.random().publicKey();
+  const u32 = (value: number) => ({ type: 'u32' as const, value });
+  const symbol = (value: string) => ({ type: 'symbol' as const, value });
+
+  it('encodes a list in the order given', () => {
+    const value = toScVal({ type: 'vec', value: [u32(2), u32(1)] }, source);
+    expect(value.type).toBe('scvVec');
+    expect(scValToNative(value)).toEqual([2, 1]);
+  });
+
+  it('writes an enum variant as a list that starts with its name', () => {
+    const value = toScVal({ type: 'vec', value: [symbol('Delegated'), { type: 'source-account' }] }, source);
+    expect(scValToNative(value)).toEqual(['Delegated', source]);
+  });
+
+  it('sorts struct fields, which the network requires', () => {
+    const value = toScVal({ type: 'struct', value: { b: u32(2), a: u32(1) } }, source);
+    expect(Object.keys(scValToNative(value) as object)).toEqual(['a', 'b']);
+  });
+
+  it('sorts account keys by address, not by the order or names in the config', () => {
+    const accounts = new Map(['alice', 'bob', 'carol'].map((n) => [n, Keypair.random().publicKey()]));
+    const value = toScVal(
+      {
+        type: 'map',
+        value: [...accounts.keys()].map((name) => ({
+          key: { type: 'account' as const, value: name },
+          value: u32(1),
+        })),
+      },
+      source,
+      accounts
+    );
+
+    const byAddress = [...accounts.values()].sort((a, b) =>
+      Buffer.compare(StrKey.decodeEd25519PublicKey(a), StrKey.decodeEd25519PublicKey(b))
+    );
+    expect(Object.keys(scValToNative(value) as object)).toEqual(byAddress);
+  });
+
+  it('resolves names however deeply they are nested', () => {
+    const id = StrKey.encodeContract(Buffer.alloc(32, 9));
+    const value = toScVal(
+      { type: 'vec', value: [{ type: 'struct', value: { token: { type: 'contract', value: 'token' } } }] },
+      source,
+      new Map(),
+      new Map([['token', id]])
+    );
+    expect(scValToNative(value)).toEqual([{ token: id }]);
+  });
+
+  it('encodes an empty option', () => {
+    expect(toScVal({ type: 'void' }, source).type).toBe('scvVoid');
+  });
+});
+
 describe('account arguments', () => {
   const source = Keypair.random().publicKey();
   const bob = Keypair.random().publicKey();
