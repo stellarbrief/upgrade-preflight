@@ -79,7 +79,7 @@ Other tools answer nearby questions, and some are the better choice:
 - **You write or maintain a Soroban contract**, and want to know before a vote whether your calls
   still do what you expect and what they will cost. Use `run`.
 - **You maintain a repository** and want a repeatable check in CI. Use the
-  [GitHub Action](docs/CI_USAGE.md), which runs `run`.
+  [GitHub Action](docs/CI_USAGE.md), which runs either command.
 
 It is not for validator operators: [upgrade-drill](https://github.com/stellarbrief/upgrade-drill)
 is for rehearsing the vote itself. It is not a security audit.
@@ -255,7 +255,8 @@ The [roadmap](ROADMAP.md) has the order of work and what is not planned. In shor
 - **Every upgrade:** test the new protocol, and publish the reports.
 - **Now:** make every answer trustworthy, starting with the two-network comparison in CI
   ([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)).
-- **Next:** make `rehearse` easy to use on a real project, starting with the GitHub Action.
+- **Next:** make `rehearse` easy to use on a real project, starting with a run from another
+  repository.
 - **Later:** test closer to the real network, with new settings, signatures and deployed contracts.
 
 ## Documentation

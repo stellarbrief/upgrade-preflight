@@ -1,6 +1,10 @@
 name: 'Upgrade Preflight'
-description: 'Diffs Soroban contract behavior across two Stellar protocol versions on local networks.'
+description: 'Checks whether your app and Soroban contracts survive a Stellar protocol upgrade, on real local networks.'
 inputs:
+  command:
+    description: '"run" compares contract calls on two protocol versions. "rehearse" upgrades one running network and runs your own check before and after.'
+    required: false
+    default: 'run'
   from:
     description: 'Baseline protocol version'
     required: true
@@ -8,27 +12,52 @@ inputs:
     description: 'Target protocol version'
     required: true
   config:
-    description: 'Path to preflight.config.yml'
+    description: 'For run: path to preflight.config.yml'
     required: false
     default: 'preflight.config.yml'
+  check:
+    description: 'For rehearse, required: shell command that exits 0 when your app works. Runs before and after the upgrade.'
+    required: false
+    default: ''
+  setup:
+    description: 'For rehearse: shell command run once, before the first check'
+    required: false
+    default: ''
+  check-timeout:
+    description: 'For rehearse: time limit in seconds for the setup and for each check'
+    required: false
+    default: '300'
   image:
     description: 'stellar/quickstart image to run. Empty uses stellar/quickstart:latest, which moves, and the core version inside an image decides which protocols it can run, so pin a tag for reproducible results.'
     required: false
     default: ''
   node-version:
-    description: 'Node.js version to run the CLI with'
+    description: 'Node.js version to run the CLI with, 22.12 or newer. It stays selected for your commands and for later steps.'
     required: false
     default: '22'
 outputs:
   markdown-report:
     description: 'Path of the Markdown report on the runner'
-    value: ${{ steps.run.outputs.markdown-report }}
+    value: ${{ steps.run.outputs.markdown-report || steps.rehearse.outputs.markdown-report }}
   json-report:
     description: 'Path of the JSON report on the runner'
-    value: ${{ steps.run.outputs.json-report }}
+    value: ${{ steps.run.outputs.json-report || steps.rehearse.outputs.json-report }}
 runs:
   using: 'composite'
   steps:
+    - name: Check the inputs
+      shell: bash
+      env:
+        COMMAND: ${{ inputs.command }}
+        CHECK: ${{ inputs.check }}
+        SETUP: ${{ inputs.setup }}
+      run: |
+        fail() { echo "::error title=Upgrade Preflight::$1"; exit 1; }
+        case "$COMMAND" in
+          run) [ -z "$CHECK$SETUP" ] || fail "check and setup need command: rehearse" ;;
+          rehearse) [ -n "${CHECK//[[:space:]]/}" ] || fail "command: rehearse needs a check" ;;
+          *) fail "command must be run or rehearse" ;;
+        esac
     - uses: actions/setup-node@v4
       with:
         node-version: ${{ inputs.node-version }}
@@ -42,6 +71,7 @@ runs:
         npm run build
     - name: Run upgrade-preflight
       id: run
+      if: inputs.command == 'run'
       shell: bash
       working-directory: ${{ github.workspace }}
       env:
@@ -63,6 +93,36 @@ runs:
           "${IMAGE_ARGS[@]}" \
           --markdown-out "$REPORT_PATH" \
           --json-out "$JSON_PATH"
+        EXIT_CODE=$?
+        if [ -f "$REPORT_PATH" ]; then
+          cat "$REPORT_PATH" >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit $EXIT_CODE
+    - name: Rehearse the upgrade
+      id: rehearse
+      if: inputs.command == 'rehearse'
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      # Your commands inherit this environment, so the names are prefixed to not replace yours.
+      env:
+        UPGRADE_PREFLIGHT_ACTION_DIR: ${{ github.action_path }}
+        UPGRADE_PREFLIGHT_FROM: ${{ inputs.from }}
+        UPGRADE_PREFLIGHT_TO: ${{ inputs.to }}
+        UPGRADE_PREFLIGHT_CHECK: ${{ inputs.check }}
+        UPGRADE_PREFLIGHT_SETUP: ${{ inputs.setup }}
+        UPGRADE_PREFLIGHT_CHECK_TIMEOUT: ${{ inputs.check-timeout }}
+        UPGRADE_PREFLIGHT_IMAGE: ${{ inputs.image }}
+      run: |
+        set +e
+        REPORT_PATH="$RUNNER_TEMP/upgrade-preflight-report.md"
+        JSON_PATH="$RUNNER_TEMP/upgrade-preflight-report.json"
+        echo "markdown-report=$REPORT_PATH" >> "$GITHUB_OUTPUT"
+        echo "json-report=$JSON_PATH" >> "$GITHUB_OUTPUT"
+        ARGS=(--from "$UPGRADE_PREFLIGHT_FROM" --to "$UPGRADE_PREFLIGHT_TO" --check "$UPGRADE_PREFLIGHT_CHECK" --check-timeout "$UPGRADE_PREFLIGHT_CHECK_TIMEOUT")
+        if [ -n "$UPGRADE_PREFLIGHT_SETUP" ]; then ARGS+=(--setup "$UPGRADE_PREFLIGHT_SETUP"); fi
+        if [ -n "$UPGRADE_PREFLIGHT_IMAGE" ]; then ARGS+=(--image "$UPGRADE_PREFLIGHT_IMAGE"); fi
+        node "$UPGRADE_PREFLIGHT_ACTION_DIR/../dist/cli/index.js" rehearse "${ARGS[@]}" \
+          --markdown-out "$REPORT_PATH" --json-out "$JSON_PATH"
         EXIT_CODE=$?
         if [ -f "$REPORT_PATH" ]; then
           cat "$REPORT_PATH" >> "$GITHUB_STEP_SUMMARY"

@@ -1,23 +1,50 @@
 # Using upgrade-preflight in CI
 
-## As a GitHub Action
+The GitHub Action needs a Linux runner with Docker; GitHub's `ubuntu-latest` has it. It installs
+Node, builds the tool, runs it, and writes the report to the job summary. The `markdown-report` and
+`json-report` outputs are the paths of the two report files, for uploading as artifacts.
+[`action/action.yml`](../action/action.yml) lists every input.
+
+## Rehearse an upgrade with your app
+
+Build your app in earlier steps, then give the Action the command that checks it:
+
+```yaml
+- uses: actions/checkout@v7
+- run: npm ci
+- uses: stellarbrief/upgrade-preflight/action@main
+  with:
+    command: rehearse
+    from: '29'
+    to: '30'
+    setup: npm run deploy:local   # optional, runs once
+    check: npm test               # runs before and after the upgrade
+```
+
+Your commands start in the root of your repository, and get the network's address from
+[these variables](REHEARSE.md#what-your-commands-receive). Each has 300 seconds, or
+`check-timeout`.
+
+The Action selects Node 22 for the rest of the job, including your commands. Set `node-version` to
+use another version, 22.12 or newer.
+
+## Compare contract calls
 
 ```yaml
 - uses: stellarbrief/upgrade-preflight/action@main
   with:
-    config: preflight.config.yml
     from: '29'
     to: '30'
+    config: preflight.config.yml
 ```
 
-This requires a Linux runner with Docker available (GitHub-hosted `ubuntu-latest` runners have
-it by default). See [`action/action.yml`](../action/action.yml) for all inputs — it's a thin
-composite wrapper that installs Node, builds the CLI, and runs
-`upgrade-preflight run --from <from> --to <to> --config <config>`, then writes the Markdown
-report to the job summary. Its `markdown-report` and `json-report` outputs are the paths of the
-two report files, for uploading as artifacts; `.github/workflows/real-contract.yml` does that.
+This is `command: run`, the default.
 
 ## Exit codes
+
+The step fails on any code except `0`. These are for `run`;
+[`rehearse` has its own verdicts](REHEARSE.md#verdicts-and-exit-codes) with the same meaning for
+each code.
 
 - `0`: overall verdict `SAME` or `COSTS_CHANGED` — nothing broke.
 - `1`: overall verdict `UNEXPECTED`, `BEHAVIOR_CHANGED` or `BROKE` — treat this as a CI failure.

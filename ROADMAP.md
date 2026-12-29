@@ -28,7 +28,7 @@ rehearsals.
 - Contracts with constructors, tested on a token this project did not write.
 - A rehearsal of an open-source indexer this project did not write, at the version protocol 30 broke
   and the version that fixed it.
-- A GitHub Action for `run`, with report files as outputs.
+- A GitHub Action for `run` and `rehearse`, with report files as outputs.
 
 ## Now: make every answer trustworthy
 
@@ -44,7 +44,6 @@ rehearsals.
 
 | Work | Done when |
 | --- | --- |
-| `rehearse` in the GitHub Action | A repository can rehearse an upgrade by adding one step with its own setup and check commands. |
 | Use the Action from a different repository | A public run in another repository is linked from [Results](docs/RESULTS.md). |
 | Examples in more languages | A check written with the Rust, Go or Python SDK runs in the rehearsal workflow. |
 | More third-party contracts ([#16](https://github.com/stellarbrief/upgrade-preflight/issues/16)) | At least one tested contract calls another contract. |
