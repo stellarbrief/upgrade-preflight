@@ -1,0 +1,19 @@
+{
+  "kind": "Recorded",
+  "description": "Output of a real rehearsal: one stellar/quickstart network started on protocol 29 and upgraded to 30 while running, with the bundled example (examples/rehearse).",
+  "source": "GitHub Actions workflow \"Upgrade rehearsal\" (.github/workflows/rehearsal.yml)",
+  "runUrl": "https://github.com/stellarbrief/upgrade-preflight/actions/runs/52539233018",
+  "capturedAt": "2026-12-29T14:18:17Z",
+  "commit": "d20b97a",
+  "command": "node dist/cli/index.js rehearse --from 29 --to 30 --image stellar/quickstart:latest --setup \"node examples/rehearse/setup.mjs\" --check \"node examples/rehearse/check.mjs\" --markdown-out rehearsal.md --json-out rehearsal.json",
+  "image": "stellar/quickstart:latest",
+  "files": [
+    "rehearsal-29-to-30.report.json",
+    "rehearsal-29-to-30.report.md"
+  ],
+  "notes": [
+    "Files are the workflow artifacts copied byte for byte and renamed.",
+    "BROKE here means the example check, which used @stellar/stellar-sdk 17.2.1 (the version locked at that commit), could not decode a protocol 30 ledger. The contract's data was intact.",
+    "The image tag moves, so the image behind `latest` is not pinned by this record."
+  ]
+}

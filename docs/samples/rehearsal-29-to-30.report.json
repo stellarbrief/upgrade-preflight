@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "rehearsal",
+  "fromProtocol": 29,
+  "toProtocol": 30,
+  "image": "stellar/quickstart:latest",
+  "setupCommand": "node examples/rehearse/setup.mjs",
+  "checkCommand": "node examples/rehearse/check.mjs",
+  "before": {
+    "protocol": 29,
+    "ledger": 24,
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1589,
+    "outputTail": "Contract data is intact: the counter holds 2.\nRead and decoded ledger 24."
+  },
+  "after": {
+    "protocol": 30,
+    "ledger": 31,
+    "exitCode": 1,
+    "timedOut": false,
+    "durationMs": 1808,
+    "outputTail": "Contract data is intact: the counter holds 2.\nfile:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:485\n      throw new XdrError(`${path}: unknown enum value ${value}`);\n            ^\n\nXdrError: LedgerCloseMeta.v2.v2.ledgerHeader.header.scpValue.ext.v: unknown enum value 3\n    at EnumType._read (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:485:13)\n    at UnionType._read (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:861:42)\n    at StructType._read (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:748:29)\n    at StructType._read (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:748:29)\n    at StructType._read (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:748:29)\n    at StructType._read (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:748:29)\n    at readUnionArm (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:932:35)\n    at UnionType._read (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:872:14)\n    at UnionType.decode (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/js-xdr/dist/js-xdr.mjs:306:24)\n    at LedgerCloseMetaBase.fromXdr (file:///home/runner/work/upgrade-preflight/upgrade-preflight/node_modules/@stellar/stellar-sdk/lib/esm/xdr/values/xdr-value.js:50:43)\n\nNode.js v22.24.0"
+  },
+  "verdict": "BROKE",
+  "reason": "The check passed on protocol 29 and failed (exit code 1) after upgrading to 30."
+}
