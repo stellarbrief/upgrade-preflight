@@ -2,7 +2,7 @@
   "name": "upgrade-preflight",
   "version": "0.1.0",
   "private": false,
-  "description": "CLI + GitHub Action that diffs Soroban contract behavior across two Stellar protocol versions on local networks.",
+  "description": "CLI + GitHub Action that tests your app and your Soroban contracts across a Stellar protocol upgrade, on local networks.",
   "type": "module",
   "license": "MIT",
   "bin": {
