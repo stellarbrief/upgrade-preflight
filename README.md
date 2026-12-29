@@ -25,6 +25,26 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for exactly what each verdict
 non-obvious rules (an exactly-at-threshold cost change is `SAME`; two versions failing
 identically is `SAME`, not `BROKE`).
 
+## Rehearse an upgrade on a running network
+
+`run` compares two fresh networks. `rehearse` keeps one network, with your accounts, contracts
+and data on it, upgrades it while it is running, and runs your own check before and after:
+
+```bash
+node dist/cli/index.js rehearse --from 29 --to 30 \
+  --setup "node examples/rehearse/setup.mjs" \
+  --check "node examples/rehearse/check.mjs"
+```
+
+The check can be any command in any language, so it can exercise the software around your
+contract too: an indexer, a backend, a script. See [`docs/REHEARSE.md`](docs/REHEARSE.md).
+
+In a local run from 29 to 30 with the bundled example, the contract kept its data, but the check
+could no longer read a ledger after the upgrade: `@stellar/stellar-sdk` 17.2.1, the version locked
+in this repository, fails with `unknown enum value 3`. The contract call still worked, so a test
+of the contract alone would not have shown it. The same check, changed only to use 17.5.0,
+passed both before and after.
+
 ## Quickstart
 
 Requires [Docker](https://docs.docker.com/get-docker/).
@@ -42,6 +62,8 @@ This runs the bundled `preflight.config.yml` and its four example contracts (see
 
 ## What has and hasn't been verified
 
+- `rehearse` is covered by unit tests with a fake network. CI does not run it against a real one;
+  the manual **Upgrade rehearsal** workflow (`.github/workflows/rehearsal.yml`) does.
 - The diff engine (verdict rules, thresholds, bigint-safe comparison) is unit-tested.
 - The automated CI integration test boots **one** `stellar/quickstart` network at protocol 27
   (on a pinned image tag, see below), deploys the example contracts, runs every scenario, and

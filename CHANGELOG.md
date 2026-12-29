@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `rehearse`: upgrades one running network and runs your own setup and check commands
+  across the upgrade. See `docs/REHEARSE.md`.
 - Fixed submitted transactions being waited for after the node answered `TRY_AGAIN_LATER`,
   which surfaced as `status=NOT_FOUND`. They are now sent again.
 - Added `--image` (CLI), an `image` input (Action and the real-diff workflow), and an `image`

@@ -28,14 +28,16 @@ found by the first real 27 to 28 run (`src/sdk/normalize.test.ts` uses the captu
 
 ```
 src/config/    preflight.config.yml schema (zod) + YAML loader
-src/network/   the stellar/quickstart Docker driver: start, health-check, stop
+src/network/   the stellar/quickstart Docker driver: start, health-check, stop, and upgrading a
+               running network (upgrade.ts)
 src/sdk/       thin wrappers around @stellar/stellar-sdk: account funding, arg encoding,
                contract deployment, transaction simulation + resource extraction
 src/runner/    orchestrates one full run against one protocol version: fund accounts,
                deploy contracts, execute every scenario, tear the network down in a `finally`
                block (a killed process can still leave its container running)
 src/diff/      pure functions: given two ScenarioResult sets, produce verdicts and deltas
-src/report/    Markdown + JSON renderers over a RunDiff
+src/rehearse/  runs a user's command before and after upgrading one running network
+src/report/    Markdown + JSON renderers over a RunDiff or a Rehearsal
 src/cli/       the `upgrade-preflight` command line entry point
 action/        a composite GitHub Action wrapping the CLI
 ```
@@ -45,6 +47,18 @@ operate purely on the `ScenarioResult`/`RunDiff` data shapes in `src/diff/types.
 deliberate: it's what makes the diff logic exhaustively unit-testable without Docker (see
 `src/diff/engine.test.ts`), and it's the boundary a contributor adding a new network backend
 (see [ADDING_A_NETWORK_BACKEND.md](ADDING_A_NETWORK_BACKEND.md)) needs to produce results for.
+
+## Two ways to ask the question
+
+`run` compares two separate fresh networks, one per protocol, and diffs what each scenario
+returns and costs. `rehearse` keeps one network and upgrades it while it is running, then asks
+whether the user's own check still passes. The first measures differences between protocols; the
+second finds what stops working across the change itself, including in software that is not a
+contract. See [REHEARSE.md](REHEARSE.md).
+
+`rehearse` reads the ledger's protocol from `stellar-core` and the latest ledger number from RPC
+and Horizon as plain JSON. It decodes no ledger XDR itself, so it does not depend on this tool's
+own Stellar SDK knowing the newer protocol.
 
 ## Verdicts
 
