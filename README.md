@@ -79,7 +79,8 @@ Other tools answer nearby questions, and some are the better choice:
 - **You write or maintain a Soroban contract**, and want to know before a vote whether your calls
   still do what you expect and what they will cost. Use `run`.
 - **You maintain a repository** and want a repeatable check in CI. Use the
-  [GitHub Action](docs/CI_USAGE.md), which runs either command.
+  [GitHub Action](docs/CI_USAGE.md), which runs either command, and copy the
+  [example repository](https://github.com/stellarbrief/upgrade-preflight-example).
 
 It is not for validator operators: [upgrade-drill](https://github.com/stellarbrief/upgrade-drill)
 is for rehearsing the vote itself. It is not a security audit.
@@ -175,6 +176,7 @@ figures and what each one does not show.
 | --- | --- | --- |
 | [Parabola's indexer](examples/parabola-indexer/README.md), the version before its fix | 29 → 30 | `BROKE`: it could not read a ledger |
 | The same indexer with a newer Stellar SDK, and its fixed version | 29 → 30 | `PASSED`, both |
+| [A small Go app](https://github.com/stellarbrief/upgrade-preflight-example) using the Action from its own repository | 29 → 30 | `PASSED`, and `BROKE` with an older Go SDK |
 | Rehearsal with our own app check using SDK 17.2.1 | 29 → 30 | `BROKE`: the check could not read a ledger |
 | [OpenZeppelin's pausable token](examples/openzeppelin-token/README.md), 18 calls | 29 → 30 | `SAME` |
 | Four bundled contracts, 5 calls | 29 → 30 | `SAME`, identical figures |
@@ -205,8 +207,8 @@ did not notice a call that failed on both versions. Each is fixed.
 
 What has **not** been checked: the two-network comparison is not part of automated CI
 ([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)), `rehearse` runs against a real
-network only in those workflows, the Action has not been used from a different repository, and
-running on macOS or Windows has had little testing.
+network only in those workflows and in the example repository, and running on macOS or Windows has
+had little testing.
 
 ## Limitations
 
@@ -255,8 +257,8 @@ The [roadmap](ROADMAP.md) has the order of work and what is not planned. In shor
 - **Every upgrade:** test the new protocol, and publish the reports.
 - **Now:** make every answer trustworthy, starting with the two-network comparison in CI
   ([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)).
-- **Next:** make `rehearse` easy to use on a real project, starting with a run from another
-  repository.
+- **Next:** make `rehearse` easy to use on a real project, with examples in more languages and
+  more third-party contracts.
 - **Later:** test closer to the real network, with new settings, signatures and deployed contracts.
 
 ## Documentation

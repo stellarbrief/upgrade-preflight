@@ -5,6 +5,10 @@ Node, builds the tool, runs it, and writes the report to the job summary. The `m
 `json-report` outputs are the paths of the two report files, for uploading as artifacts.
 [`action/action.yml`](../action/action.yml) lists every input.
 
+For a complete repository to copy, see
+[upgrade-preflight-example](https://github.com/stellarbrief/upgrade-preflight-example): a small Go app
+that uses both commands.
+
 ## Rehearse an upgrade with your app
 
 Build your app in earlier steps, then give the Action the command that checks it:

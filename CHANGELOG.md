@@ -47,7 +47,7 @@
 - Only the calls and checks you write are tested. Costs are RPC simulation estimates.
 - The two-network comparison is not part of automated CI, and `rehearse` runs against a real
   network only in workflows started by hand.
-- The GitHub Action has been run from this repository, not from a different one.
+- The GitHub Action has been used from one other repository, which belongs to this project.
 - Authorization is not checked, only the source account signs, and struct, vector, map and enum
   arguments are not supported.
 - A contract that is already deployed cannot be tested with its state.
