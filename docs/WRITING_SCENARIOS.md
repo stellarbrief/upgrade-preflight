@@ -24,10 +24,12 @@ scenarios:
 
 ## Top-level fields
 
-- `contracts` (required, at least one): `{ name, wasm }`. `wasm` is a path to a compiled
-  contract, resolved relative to the config file's own directory.
+- `contracts` (required, at least one): `{ name, wasm, constructorArgs? }`. `wasm` is a path
+  to a compiled contract, resolved relative to the config file's own directory.
+  `constructorArgs` (default `[]`) is passed to the contract's `__constructor` at deploy time,
+  written the same way as scenario `args`.
 - `accounts` (optional, default `["default"]`): names for the funded accounts scenarios can use
-  as their source account. A fresh keypair is generated and funded via friendbot for each name,
+  as their source account or pass as arguments. The first one also deploys the contracts. A fresh keypair is generated and funded via friendbot for each name,
   fresh on every run — configs never contain secret keys.
 - `thresholds.costPercent` (optional, default `5`): the global resource-change threshold. A
   scenario's own `thresholds.costPercent` overrides this.
@@ -42,15 +44,19 @@ scenarios:
   `{ type, value }` (or just `{ type: source-account }`, see below). Supported types:
   `u32`, `i32`, `u64`, `i64`, `u128`, `i128` (the 64/128-bit integer types take `value` as a
   *string*, to avoid JS number precision loss), `bool`, `string`, `symbol`, `address` (a `G...`
-  or `C...` strkey), `bytes` (a hex string), and the special `source-account` type described
-  below.
+  or `C...` strkey), `bytes` (a hex string), `account` (`value` is a name from `accounts[]`,
+  passed as that account's address), and the special `source-account` type described below.
+  Struct, vector, map and enum arguments are not supported.
 - `sourceAccount` (optional, default `"default"`): which named account signs/submits this call.
 - `submit` (optional, default `false`): when `false`, the scenario only *simulates* the call
   (no state change, no fee spent) — this is enough to compare behavior and cost. Set `true` for
   scenarios whose state-changing effect you specifically want to exercise (e.g. the `counter`
   example's `increment`).
-- `expected` (optional, currently informational — not yet enforced by the diff engine, see
-  `ISSUES_BACKLOG.md`): `{ success?, errorContains? }`.
+- `expected` (optional): `{ success?, errorContains? }`, what should happen on both protocols.
+  `success: true` means the call succeeds, `success: false` that it fails, and `errorContains`
+  that it fails with an error containing that text (for example `"Error(Contract, #101)"`). When
+  the two protocols agree but this is not met, the verdict is `UNEXPECTED`. Without it, a call
+  that fails the same way on both is `SAME`.
 - `thresholds.costPercent` (optional): overrides the global threshold for this scenario only.
 
 ### The `source-account` arg type

@@ -17,9 +17,10 @@ recorded 27 to 28 and 28 to 29 reports and re-runs this tool's diff engine on th
 2. `upgrade-preflight run --from 27 --to 28` boots two real, local
    [`stellar/quickstart`](https://github.com/stellar/quickstart) networks — one per protocol
    version — deploys your contracts, and runs every scenario against both.
-3. It diffs the results and reports one of five verdicts per scenario (and overall):
-   `SAME`, `COSTS_CHANGED`, `BEHAVIOR_CHANGED`, `BROKE`, or `ERROR` (a tool/network failure,
-   never a statement about your contract).
+3. It diffs the results and reports one of six verdicts per scenario (and overall):
+   `SAME`, `COSTS_CHANGED`, `UNEXPECTED` (both versions agree, but not with what your scenario
+   says should happen), `BEHAVIOR_CHANGED`, `BROKE`, or `ERROR` (a tool/network failure, never a
+   statement about your contract).
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for exactly what each verdict means and two
 non-obvious rules (an exactly-at-threshold cost change is `SAME`; two versions failing
