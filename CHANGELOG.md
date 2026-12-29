@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A setting the config does not know is now an error that names it. Before, a misspelled one such as
+  `expect` for `expected` was ignored, so the rule it described was never checked.
 - A call that failed on the baseline and succeeds on the target was reported as "succeeded on
   both versions". It now says what happened.
 - Rewrote the README around who the tool is for and its limits, moved the measured results to

@@ -123,6 +123,52 @@ describe('parseConfig', () => {
   });
 });
 
+describe('misspelled settings', () => {
+  const scenario = validConfig.scenarios[0]!;
+  const contract = validConfig.contracts[0]!;
+
+  it.each([
+    ['at the top level', { ...validConfig, threshold: { costPercent: 1 } }, '(root)', 'threshold'],
+    [
+      'in a contract',
+      { ...validConfig, contracts: [{ ...contract, constructorArg: [] }] },
+      'contracts.0',
+      'constructorArg',
+    ],
+    [
+      'in a scenario',
+      { ...validConfig, scenarios: [{ ...scenario, expect: { success: true } }] },
+      'scenarios.0',
+      'expect',
+    ],
+    [
+      'in expected',
+      { ...validConfig, scenarios: [{ ...scenario, expected: { sucess: true } }] },
+      'scenarios.0.expected',
+      'sucess',
+    ],
+    [
+      'in thresholds',
+      { ...validConfig, scenarios: [{ ...scenario, thresholds: { costPercentage: 1 } }] },
+      'scenarios.0.thresholds',
+      'costPercentage',
+    ],
+    [
+      'in an argument',
+      { ...validConfig, scenarios: [{ ...scenario, args: [{ type: 'u32', value: 1, val: 2 }] }] },
+      'scenarios.0.args.0',
+      'val',
+    ],
+  ])('are rejected %s, naming the key and where it is', (_where, config, path, key) => {
+    expect(() => parseConfig(config)).toThrow(ConfigError);
+    expect(() => parseConfig(config)).toThrow(`- ${path}: Unrecognized key: "${key}"`);
+  });
+
+  it('does not reject the config of the repository itself', async () => {
+    await expect(loadConfig('preflight.config.yml')).resolves.toBeDefined();
+  });
+});
+
 describe('constructor arguments and account arguments', () => {
   const base = {
     accounts: ['default', 'bob'],
