@@ -4,6 +4,7 @@
 
 - The Action can run `rehearse`: set `command: rehearse` with your own `check`, and optionally
   `setup` and `check-timeout`. Workflows that do not set `command` behave as before.
+- The Action uses `actions/setup-node@v7`, which removes a deprecation warning from every run.
 - Fixed `rehearse` reporting `PASSED` when the check command was blank, for example an unset
   variable. A blank `--check` or `--setup` is now refused.
 - Added an example that rehearses a third-party indexer across the protocol 30 upgrade, at the
