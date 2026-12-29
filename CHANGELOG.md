@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Updated `@stellar/stellar-sdk` to 17.5.0, so the bundled rehearsal check can read protocol 30
+  ledgers, and overrode the SDK's pinned `axios` 1.20.0 with 1.22.0 for its two security
+  advisories.
 - Contracts with a `__constructor` can be deployed (`contracts[].constructorArgs`), and an
   `account` argument type passes another funded account's address.
 - `expected` is now enforced. A scenario both protocols agree on, but which did not do what was
@@ -18,7 +21,8 @@
   stopped running on it.
 - The CI integration test now pins a quickstart tag.
 - Fixed the Action aborting before writing the report to the job summary on a non-zero verdict
-  exit code. The Action is still not verified end to end.
+  exit code.
+- The Action has now been run end to end on GitHub's Linux runners.
 - Added a real protocol 28 to 29 sample (`docs/samples/`).
 
 ## 0.1.0
