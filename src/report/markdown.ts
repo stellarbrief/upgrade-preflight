@@ -71,7 +71,7 @@ function nextStepsFor(diff: RunDiff): string {
     case 'BROKE':
       return 'At least one scenario that passed on the current protocol fails on the target protocol. Do not upgrade until this is understood and fixed or explicitly accepted.';
     case 'ERROR':
-      return 'The tool could not complete one or more scenarios (network or tooling failure, not a contract behavior result). Re-run once the underlying issue is fixed — a network error here does not tell you anything about your contract.';
+      return 'At least one scenario has no result to compare, so this says nothing about how the upgrade affects it. The notes say why: the network did not answer, or it refused the call on the baseline protocol too. Fix that and run again.';
   }
 }
 

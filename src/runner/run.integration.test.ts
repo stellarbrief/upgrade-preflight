@@ -2,7 +2,8 @@ import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { loadConfig } from '../config/loader.js';
+import { loadConfig, parseConfig } from '../config/loader.js';
+import type { PreflightConfig } from '../config/schema.js';
 import { diffRun } from '../diff/engine.js';
 import { isDockerAvailable } from '../network/docker-available.js';
 import { runAgainstProtocol } from './run.js';
@@ -22,6 +23,27 @@ const WASM_DIR = resolve(HERE, '../../examples/wasm');
 const dockerAvailable = await isDockerAvailable();
 const wasmFilesPresent = existsSync(WASM_DIR) && existsSync(resolve(WASM_DIR, 'hello-world.wasm'));
 
+/** Adds two things a real network refuses: a file that is not wasm, and a call that simulates fine
+ * but fails on the ledger because it needs the signature of an account that did not sign. */
+function withRefusals(config: PreflightConfig): PreflightConfig {
+  return parseConfig({
+    ...config,
+    accounts: [...config.accounts, 'absent'],
+    contracts: [...config.contracts, { name: 'not-a-contract', wasm: './package.json' }],
+    scenarios: [
+      ...config.scenarios,
+      { name: 'not-a-contract', contract: 'not-a-contract', function: 'get' },
+      {
+        name: 'unsigned',
+        contract: 'auth',
+        function: 'restricted',
+        args: [{ type: 'account', value: 'absent' }],
+        submit: true,
+      },
+    ],
+  });
+}
+
 describe('runAgainstProtocol (integration)', () => {
   it.skipIf(!dockerAvailable || !wasmFilesPresent)(
     'runs every example scenario against a real local network and produces resource data',
@@ -29,13 +51,19 @@ describe('runAgainstProtocol (integration)', () => {
       const config = await loadConfig(CONFIG_PATH);
       const configDir = resolve(HERE, '../..');
 
-      const results = await runAgainstProtocol(config, {
+      const allResults = await runAgainstProtocol(withRefusals(config), {
         hostPort: 8100,
         containerName: 'upgrade-preflight-it',
         protocolVersion: 27,
         configDir,
         image: QUICKSTART_IMAGE,
       });
+
+      const results = allResults.slice(0, config.scenarios.length);
+      const [notAContract, unsigned] = allResults.slice(config.scenarios.length);
+      expect(notAContract).toMatchObject({ status: 'error', rejected: 'deployment' });
+      expect(unsigned).toMatchObject({ status: 'error', rejected: 'transaction' });
+      expect(unsigned?.toolError).toContain('failed on the ledger');
 
       expect(results).toHaveLength(config.scenarios.length);
       for (const result of results) {

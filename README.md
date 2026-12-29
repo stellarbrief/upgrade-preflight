@@ -159,7 +159,7 @@ are in [Writing scenarios](docs/WRITING_SCENARIOS.md).
 | `UNEXPECTED` | The two versions agree, but not with what your `expected` says. | Yes |
 | `BEHAVIOR_CHANGED` | A different return value, event or error, or a call that now succeeds. | Yes |
 | `BROKE` | Worked on the old version, fails on the new one. | Yes |
-| `ERROR` | The tool could not get an answer. It says nothing about your contract. | Yes |
+| `ERROR` | The tool could not get an answer. It says nothing about the upgrade. | Yes |
 
 `rehearse` reports `PASSED`, `BROKE` or `ERROR`. A call that fails the same way on both versions is
 `SAME` unless you say what you expected, so give every scenario an `expected`.

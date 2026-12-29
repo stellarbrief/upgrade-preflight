@@ -74,13 +74,27 @@ export function diffScenario(
     );
   }
 
+  if (brokeByRejection(baseline, target)) {
+    return {
+      scenario: baseline.scenario,
+      verdict: 'BROKE',
+      reason: `Worked on the baseline protocol, but the target protocol refused it: ${
+        target.toolError?.split('\n')[0] ?? 'no reason given'
+      }`,
+      baseline,
+      target,
+      resourceDeltas: [],
+      costThresholdPercent,
+    };
+  }
+
   if (baseline.status === 'error' || target.status === 'error') {
     const side = baseline.status === 'error' ? 'baseline' : 'target';
     const message = baseline.status === 'error' ? baseline.toolError : target.toolError;
     return {
       scenario: baseline.scenario,
       verdict: 'ERROR',
-      reason: `Tool or network failure on the ${side} run: ${message ?? 'unknown error'}`,
+      reason: `No result from the ${side} run: ${message ?? 'unknown error'}`,
       baseline,
       target,
       resourceDeltas: [],
@@ -188,6 +202,14 @@ export function diffScenario(
     resourceDeltas,
     costThresholdPercent,
   };
+}
+
+/** Only when the baseline worked can a refusal on the target be blamed on the protocol. A refusal
+ * on the baseline, or on both, leaves nothing to compare and stays an `ERROR`. A contract that no
+ * longer deploys breaks every scenario on it, including those meant to fail. */
+function brokeByRejection(baseline: ScenarioResult, target: ScenarioResult): boolean {
+  if (baseline.status !== 'ok') return false;
+  return target.rejected === 'deployment' || (target.rejected === 'transaction' && baseline.success);
 }
 
 export function diffRun(
