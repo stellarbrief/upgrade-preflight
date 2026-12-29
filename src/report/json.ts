@@ -1,7 +1,8 @@
 import type { RunDiff } from '../diff/types.js';
 
 export interface JsonReport {
-  schemaVersion: 1;
+  /** 2 added the `UNEXPECTED` verdict. */
+  schemaVersion: 2;
   fromProtocol: number;
   toProtocol: number;
   /** The quickstart image both networks ran; absent in reports from before it was recorded. */
@@ -13,7 +14,7 @@ export interface JsonReport {
 
 export function toJsonReport(diff: RunDiff): JsonReport {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     fromProtocol: diff.fromProtocol,
     toProtocol: diff.toProtocol,
     ...(diff.image ? { image: diff.image } : {}),
