@@ -46,11 +46,11 @@ node dist/cli/index.js rehearse --from 29 --to 30 \
 The check can be any command in any language, so it can exercise the software around your
 contract too: an indexer, a backend, a script. See [`docs/REHEARSE.md`](docs/REHEARSE.md).
 
-In a local run from 29 to 30 with the bundled example, the contract kept its data, but the check
-could no longer read a ledger after the upgrade: `@stellar/stellar-sdk` 17.2.1, the version locked
-in this repository, fails with `unknown enum value 3`. The contract call still worked, so a test
-of the contract alone would not have shown it. The same check, changed only to use 17.5.0,
-passed both before and after.
+In a [recorded run](docs/samples/rehearsal-29-to-30.report.md) from 29 to 30 with the bundled
+example, made when this repository still used `@stellar/stellar-sdk` 17.2.1, the contract kept its
+data but the check could no longer read a ledger after the upgrade (`unknown enum value 3`). The
+contract call still worked, so a test of the contract alone would not have shown it. With 17.5.0,
+which the repository uses now, the same check passes before and after.
 
 ## Quickstart
 
@@ -61,17 +61,19 @@ git clone https://github.com/stellarbrief/upgrade-preflight.git
 cd upgrade-preflight
 npm install
 npm run build
-node dist/cli/index.js run --from 27 --to 28
+node dist/cli/index.js run --from 29 --to 30
 ```
 
 This runs the bundled `preflight.config.yml` and its four example contracts (see
-[`examples/`](examples/)) against protocol 27 and 28.
+[`examples/`](examples/)) against protocol 29 and 30.
 
 ## What has and hasn't been verified
 
 - `rehearse` is covered by unit tests with a fake network. CI does not run it against a real one;
   the manual **Upgrade rehearsal** workflow (`.github/workflows/rehearsal.yml`) does.
 - The diff engine (verdict rules, thresholds, bigint-safe comparison) is unit-tested.
+- The GitHub Action was run on 29 December 2026, both from this repository's checkout and as
+  `stellarbrief/upgrade-preflight/action@main`. It has not been run from a different repository.
 - The automated CI integration test boots **one** `stellar/quickstart` network at protocol 27
   (on a pinned image tag, see below), deploys the example contracts, runs every scenario, and
   checks resource data comes back. It does not compare two protocol versions.

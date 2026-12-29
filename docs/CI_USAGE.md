@@ -6,8 +6,8 @@
 - uses: stellarbrief/upgrade-preflight/action@main
   with:
     config: preflight.config.yml
-    from: '27'
-    to: '28'
+    from: '29'
+    to: '30'
 ```
 
 This requires a Linux runner with Docker available (GitHub-hosted `ubuntu-latest` runners have
