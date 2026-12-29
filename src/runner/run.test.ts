@@ -1,4 +1,4 @@
-import { Account, Keypair, StrKey, rpc } from '@stellar/stellar-sdk';
+import { Account, Keypair, StrKey, rpc, scValToNative } from '@stellar/stellar-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parseConfig } from '../config/loader.js';
 import { RejectedByNetworkError, deployContract, submitAndWait } from '../sdk/deploy.js';
@@ -73,6 +73,59 @@ describe('runAgainstProtocol', () => {
     expect(first).toMatchObject({ status: 'error', rejected: 'deployment' });
     expect(first?.toolError).toBe('Contract "first" could not be deployed. HostError');
     expect(second).toMatchObject({ status: 'ok', success: true });
+  });
+
+  describe('contract arguments', () => {
+    const linked = parseConfig({
+      contracts: [
+        { name: 'token', wasm },
+        { name: 'pool', wasm, constructorArgs: [{ type: 'contract', value: 'token' }] },
+        { name: 'other', wasm },
+      ],
+      scenarios: [
+        { name: 'on-pool', contract: 'pool', function: 'get' },
+        {
+          name: 'passes-token',
+          contract: 'other',
+          function: 'get',
+          args: [{ type: 'contract', value: 'token' }],
+        },
+        { name: 'unrelated', contract: 'other', function: 'get' },
+      ],
+    });
+    const runLinked = () =>
+      runAgainstProtocol(linked, {
+        hostPort: 1,
+        containerName: 'c',
+        protocolVersion: 30,
+        configDir: process.cwd(),
+      });
+
+    it('gives a constructor the address of the contract it names', async () => {
+      await runLinked();
+
+      const [, , , , poolArgs] = vi.mocked(deployContract).mock.calls[1]!;
+      expect(poolArgs!.map((arg) => scValToNative(arg))).toEqual([CONTRACT_ID]);
+    });
+
+    it('marks everything that needs a refused contract, and nothing else', async () => {
+      vi.mocked(deployContract).mockRejectedValueOnce(new RejectedByNetworkError('HostError'));
+
+      const [onPool, passesToken, unrelated] = await runLinked();
+
+      expect(onPool).toMatchObject({
+        rejected: 'deployment',
+        toolError:
+          'Contract "pool" could not be deployed. It needs contract "token", which could not be deployed. HostError',
+      });
+      expect(passesToken).toMatchObject({
+        rejected: 'deployment',
+        toolError: 'The call needs contract "token", which could not be deployed. HostError',
+      });
+      expect(unrelated).toMatchObject({ status: 'ok' });
+      // The pool was never attempted: there is no address to give it.
+      expect(deployContract).toHaveBeenCalledTimes(2);
+    });
   });
 
   it('marks a submitted transaction the ledger refused', async () => {

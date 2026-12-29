@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { BASE_FEE, Operation, TransactionBuilder, rpc } from '@stellar/stellar-sdk';
 import type { Keypair } from '@stellar/stellar-sdk';
-import type { PreflightConfig, ScenarioEntry } from '../config/schema.js';
+import type { PreflightConfig, ScVarArg, ScenarioEntry } from '../config/schema.js';
 import type { ScenarioResult } from '../diff/types.js';
 import { waitForLedgerProtocol } from '../network/protocol-check.js';
 import { startQuickstart } from '../network/quickstart.js';
@@ -61,6 +61,11 @@ export async function runAgainstProtocol(
     const contracts = new Map<string, string>();
     const undeployed = new Map<string, string>();
     for (const contractEntry of config.contracts) {
+      const needed = firstUndeployed(contractEntry.constructorArgs, undeployed);
+      if (needed !== undefined) {
+        undeployed.set(contractEntry.name, `It ${needsUndeployed(needed, undeployed)}`);
+        continue;
+      }
       const wasm = await readFile(resolveWasmPath(opts.configDir, contractEntry.wasm));
       const constructorArgs = contractEntry.constructorArgs.map((arg) =>
         toScVal(arg, deployer.publicKey(), publicKeys, contracts)
@@ -85,8 +90,12 @@ export async function runAgainstProtocol(
     const results: ScenarioResult[] = [];
     for (const scenario of config.scenarios) {
       const refusal = undeployed.get(scenario.contract);
-      if (refusal !== undefined) {
-        const message = `Contract "${scenario.contract}" could not be deployed. ${refusal}`;
+      const needed = firstUndeployed(scenario.args, undeployed);
+      if (refusal !== undefined || needed !== undefined) {
+        const message =
+          refusal !== undefined
+            ? `Contract "${scenario.contract}" could not be deployed. ${refusal}`
+            : `The call ${needsUndeployed(needed!, undeployed)}`;
         results.push(errorResult(scenario.name, message, 'deployment'));
         continue;
       }
@@ -98,6 +107,22 @@ export async function runAgainstProtocol(
   } finally {
     await network.stop();
   }
+}
+
+/** The first contract these arguments ask for that could not be deployed, if any. */
+function firstUndeployed(
+  args: ScVarArg[],
+  undeployed: ReadonlyMap<string, string>
+): string | undefined {
+  for (const arg of args) {
+    if (arg.type === 'contract' && undeployed.has(arg.value)) return arg.value;
+  }
+  return undefined;
+}
+
+/** Reads after "Contract X could not be deployed." or "The call", and keeps the network's reason. */
+function needsUndeployed(name: string, undeployed: ReadonlyMap<string, string>): string {
+  return `needs contract "${name}", which could not be deployed. ${undeployed.get(name)}`;
 }
 
 function resolveWasmPath(configDir: string, wasmPath: string): string {
