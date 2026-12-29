@@ -1,6 +1,7 @@
 # Results from real runs
 
-Every figure here comes from a saved report in [`samples/`](samples/), unedited, with a provenance
+Unless a section says otherwise, every figure here comes from a saved report in
+[`samples/`](samples/), unedited, with a provenance
 file saying which workflow run, commit and command produced it. All runs used GitHub's Linux
 runners.
 
@@ -73,6 +74,22 @@ The contract call kept working, so a test of the contract alone would have passe
 which the repository uses now, the same check passes on both
 ([run 52549271881](https://github.com/stellarbrief/upgrade-preflight/actions/runs/52549271881);
 GitHub keeps that run's files for 30 days).
+
+## The Action, from a separate repository
+
+[upgrade-preflight-example](https://github.com/stellarbrief/upgrade-preflight-example) is a small Go app
+that uses the Action the way any other repository would. It belongs to this project, so it shows
+that the Action works elsewhere, not that someone else uses it.
+
+| Job in [run 52574155668](https://github.com/stellarbrief/upgrade-preflight-example/actions/runs/52574155668) | 29 → 30 |
+| --- | --- |
+| The app, with Stellar's Go SDK 0.9.0 | `PASSED` |
+| The same app, with Go SDK 0.7.3 | `BROKE`: it could not decode a ledger, and the Action failed the step |
+| Two calls to a counter contract | `SAME` |
+
+The ledger format change was not only a JavaScript problem: Go SDK 0.7.3 cannot read protocol 30
+ledgers either, and 0.8.0 is the first version that defines the new format. Only 0.7.3 and 0.9.0
+were run. These reports are in the run's summary, not saved in `samples/`.
 
 ## The image decides what you can test
 
