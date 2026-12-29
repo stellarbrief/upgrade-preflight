@@ -231,7 +231,7 @@ What a result can tell you:
 
 What it cannot do yet:
 
-- Arguments that are structs, vectors, maps or enums.
+- Arguments that are 256-bit integers, timestamps or durations.
 - Signing by any account except the one that sends the transaction.
 - Testing a contract that is already deployed, with its state. Contracts are deployed fresh from a
   `.wasm` file.

@@ -49,8 +49,9 @@ A field that is not listed on this page is an error, so a misspelled one is not 
   *string*, to avoid JS number precision loss), `bool`, `string`, `symbol`, `address` (a `G...`
   or `C...` strkey), `bytes` (a hex string), `account` (`value` is a name from `accounts[]`,
   passed as that account's address), `contract` (`value` is a name from `contracts[]`, passed as
-  that contract's address), and the special `source-account` type described below.
-  Struct, vector, map and enum arguments are not supported.
+  that contract's address), `vec`, `map`, `struct` and `void` (see
+  [Lists, maps, structs and enums](#lists-maps-structs-and-enums)), and the special
+  `source-account` type described below.
 - `sourceAccount` (optional, default `"default"`): which named account signs/submits this call.
 - `submit` (optional, default `false`): when `false`, the scenario only *simulates* the call
   (no state change, no fee spent) — this is enough to compare behavior and cost. Set `true` for
@@ -81,6 +82,43 @@ contracts:
 Contracts are deployed in the order listed, so a constructor can only name a contract listed before
 its own. A scenario argument can name any of them. If the newer protocol refuses to deploy a
 contract, every call that needs it, directly or through another contract, is reported as `BROKE`.
+
+### Lists, maps, structs and enums
+
+These hold other arguments, to any depth, so `account` and `contract` work inside them.
+
+```yaml
+args:
+  # Vec<u32>
+  - type: vec
+    value:
+      - { type: u32, value: 1 }
+      - { type: u32, value: 2 }
+  # Map<Address, i128>
+  - type: map
+    value:
+      - key: { type: account, value: alice }
+        value: { type: i128, value: "100" }
+  # a struct with named fields
+  - type: struct
+    value:
+      threshold: { type: u32, value: 2 }
+```
+
+Map entries and struct fields can be written in any order; they are sorted as the network requires.
+
+The other Rust types are written with these:
+
+| Rust | Write it as |
+| --- | --- |
+| Tuple, or a struct without field names | `vec` |
+| Enum variant, such as `Signer::Delegated(address)` | `vec` whose first item is the variant's name as a `symbol`, followed by its values |
+| Enum variant without values, such as `Kind::Default` | `vec` holding only the name |
+| Enum with number values (`#[repr(u32)]`) | `u32` |
+| `Option<T>` | the value itself, or `{ type: void }` for none |
+
+A call that does not match the contract's types fails the same way on both protocols. Set
+`expected: { success: true }` so that is reported as `UNEXPECTED`, not `SAME`.
 
 ### The `source-account` arg type
 
