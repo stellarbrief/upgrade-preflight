@@ -105,6 +105,18 @@ describe('diffScenario', () => {
     expect(result.verdict).toBe('BEHAVIOR_CHANGED');
   });
 
+  it('still reports the costs of a call whose behavior changed', () => {
+    const target = ok({ returnValue: 2, resources: baseResources({ instructions: 1100 }) });
+    const result = diffScenario(ok({ returnValue: 1 }), target, 5);
+    expect(result.verdict).toBe('BEHAVIOR_CHANGED');
+    expect(result.resourceDeltas).toContainEqual({
+      metric: 'instructions',
+      baseline: 1000,
+      target: 1100,
+      percentChange: 10,
+    });
+  });
+
   it('returns BEHAVIOR_CHANGED when emitted events differ', () => {
     const result = diffScenario(ok({ events: ['a'] }), ok({ events: ['b'] }), 5);
     expect(result.verdict).toBe('BEHAVIOR_CHANGED');

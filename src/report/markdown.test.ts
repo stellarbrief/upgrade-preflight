@@ -44,6 +44,20 @@ describe('toMarkdown', () => {
     expect(markdown).toContain('| b |');
   });
 
+  it('shows the old and new return value and the costs of a call whose behavior changed', () => {
+    const run = diffRun(27, 28, [ok('a')], [{ ...ok('a'), returnValue: 2 }], () => 5);
+    const markdown = toMarkdown(run);
+    expect(markdown).toContain('### a — what changed\n\nReturn value:\n\n```diff\n- 1\n+ 2\n```');
+    expect(markdown).toContain('### a — resource usage');
+  });
+
+  it('does not tell a developer to hold back an upgrade they do not control', () => {
+    const failed = { ...ok('a'), success: false, contractError: 'trapped' };
+    const markdown = toMarkdown(diffRun(27, 28, [ok('a')], [failed], () => 5));
+    expect(markdown).toContain('before the upgrade date');
+    expect(markdown).not.toMatch(/do not upgrade/i);
+  });
+
   it('never claims success beyond what was tested', () => {
     const run = diffRun(27, 28, [ok('a')], [ok('a')], () => 5);
     const markdown = toMarkdown(run);
