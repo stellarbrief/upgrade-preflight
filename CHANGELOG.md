@@ -29,6 +29,19 @@
 - The Action has now been run end to end on GitHub's Linux runners.
 - Added a real protocol 28 to 29 sample (`docs/samples/`).
 
+### Known limitations
+
+- Only the calls and checks you write are tested. Costs are RPC simulation estimates.
+- The two-network comparison is not part of automated CI, and `rehearse` runs against a real
+  network only in its manual workflow.
+- The GitHub Action has been run from this repository, not from a different one.
+- Authorization is not checked, only the source account signs, and struct, vector, map and enum
+  arguments are not supported.
+- A contract that is already deployed cannot be tested with its state.
+- The drop in instruction counts from protocol 27 to 28 has not been traced to a cause.
+
+The [README](README.md#limitations) has the full list.
+
 ## 0.1.0
 
 First tagged version.
