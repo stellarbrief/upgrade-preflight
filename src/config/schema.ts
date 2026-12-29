@@ -35,6 +35,8 @@ export const ScVarArgSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('source-account') }),
   // Another account declared in `accounts[]`, resolved to its public key at run time.
   z.strictObject({ type: z.literal('account'), value: z.string().min(1) }),
+  // A contract declared in `contracts[]`, resolved to the address it is deployed at.
+  z.strictObject({ type: z.literal('contract'), value: z.string().min(1) }),
 ]);
 
 export type ScVarArg = z.infer<typeof ScVarArgSchema>;
@@ -105,6 +107,28 @@ export const PreflightConfigSchema = z
       return args.every((arg) => arg.type !== 'account' || accountNames.has(arg.value));
     },
     { message: 'Every argument of type "account" must name an account declared in accounts[].' }
+  )
+  // Contracts are deployed in the order listed, so a constructor can only be given the address of
+  // one that already exists.
+  .refine(
+    (config) =>
+      config.contracts.every((contract, index) =>
+        contract.constructorArgs.every(
+          (arg) =>
+            arg.type !== 'contract' ||
+            config.contracts.slice(0, index).some((earlier) => earlier.name === arg.value)
+        )
+      ),
+    { message: 'A constructor argument of type "contract" must name a contract listed before it.' }
+  )
+  .refine(
+    (config) => {
+      const contractNames = new Set(config.contracts.map((c) => c.name));
+      return config.scenarios.every((s) =>
+        s.args.every((arg) => arg.type !== 'contract' || contractNames.has(arg.value))
+      );
+    },
+    { message: 'Every argument of type "contract" must name a contract declared in contracts[].' }
   );
 
 export type PreflightConfig = z.infer<typeof PreflightConfigSchema>;

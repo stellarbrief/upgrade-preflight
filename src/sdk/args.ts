@@ -4,18 +4,24 @@ import { DECIMAL_INTEGER_PATTERN, type ScVarArg } from '../config/schema.js';
 /** Converts our config's typed arg entries into real `xdr.ScVal`s via the SDK's own
  * `nativeToScVal` helper, rather than hand-building ScVal XDR ourselves. `bytes` values are
  * given as hex strings in config (documented in docs/WRITING_SCENARIOS.md). `sourceAccountPublicKey`
- * resolves the `source-account` sentinel arg, and `accountPublicKeys` the `account` args — see
- * schema.ts. */
+ * resolves the `source-account` sentinel arg, `accountPublicKeys` the `account` args and
+ * `contractIds` the `contract` args — see schema.ts. */
 export function toScVal(
   arg: ScVarArg,
   sourceAccountPublicKey: string,
-  accountPublicKeys: ReadonlyMap<string, string> = new Map()
+  accountPublicKeys: ReadonlyMap<string, string> = new Map(),
+  contractIds: ReadonlyMap<string, string> = new Map()
 ): xdr.ScVal {
   switch (arg.type) {
     case 'account': {
       const publicKey = accountPublicKeys.get(arg.value);
       if (!publicKey) throw new Error(`No funded account named "${arg.value}".`);
       return nativeToScVal(publicKey, { type: 'address' });
+    }
+    case 'contract': {
+      const contractId = contractIds.get(arg.value);
+      if (!contractId) throw new Error(`No deployed contract named "${arg.value}".`);
+      return nativeToScVal(contractId, { type: 'address' });
     }
     case 'source-account':
       return nativeToScVal(sourceAccountPublicKey, { type: 'address' });
