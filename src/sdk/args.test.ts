@@ -1,4 +1,4 @@
-import { Address, scValToNative, StrKey } from '@stellar/stellar-sdk';
+import { Address, Keypair, scValToNative, StrKey } from '@stellar/stellar-sdk';
 import { describe, expect, it } from 'vitest';
 import { toScVal } from './args.js';
 
@@ -160,5 +160,19 @@ describe('toScVal', () => {
     ])('rejects %s with a readable error', (_label, value) => {
       expect(() => toScVal({ type: 'address', value }, DUMMY_ADDRESS)).toThrow(/Unsupported address type/);
     });
+  });
+});
+
+describe('account arguments', () => {
+  const source = Keypair.random().publicKey();
+  const bob = Keypair.random().publicKey();
+
+  it('encodes the named account address', () => {
+    const value = toScVal({ type: 'account', value: 'bob' }, source, new Map([['bob', bob]]));
+    expect(scValToNative(value)).toBe(bob);
+  });
+
+  it('fails clearly for a name with no funded account', () => {
+    expect(() => toScVal({ type: 'account', value: 'eve' }, source)).toThrow(/No funded account named "eve"/);
   });
 });
