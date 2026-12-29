@@ -128,6 +128,20 @@ export function diffScenario(
     };
   }
 
+  if (!baseline.success) {
+    return {
+      scenario: baseline.scenario,
+      verdict: 'BEHAVIOR_CHANGED',
+      reason: `Scenario failed on the baseline protocol but succeeded on the target protocol. Baseline error: "${
+        baseline.contractError?.split('\n')[0] ?? 'no error message returned'
+      }".`,
+      baseline,
+      target,
+      resourceDeltas: [],
+      costThresholdPercent,
+    };
+  }
+
   // Both succeeded.
   const returnValueChanged = !deepEqualJson(baseline.returnValue, target.returnValue);
   const eventsChanged = !arraysEqual(baseline.events, target.events);

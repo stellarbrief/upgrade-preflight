@@ -221,3 +221,15 @@ describe('expected results', () => {
     expect(run(ok(), ok(), { success: true }).overallVerdict).toBe('SAME');
   });
 });
+
+describe('a scenario that starts working on the target protocol', () => {
+  it('is BEHAVIOR_CHANGED and does not claim it succeeded on both', () => {
+    const baseline = ok({ success: false, returnValue: null, contractError: 'trapped\nEvent log', resources: null, minResourceFee: null });
+    for (const target of [ok(), ok({ returnValue: null })]) {
+      const result = diffScenario(baseline, target, 5);
+      expect(result.verdict).toBe('BEHAVIOR_CHANGED');
+      expect(result.reason).toContain('failed on the baseline protocol but succeeded on the target');
+      expect(result.reason).not.toContain('both');
+    }
+  });
+});
