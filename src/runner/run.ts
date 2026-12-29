@@ -7,7 +7,7 @@ import { waitForLedgerProtocol } from '../network/protocol-check.js';
 import { startQuickstart } from '../network/quickstart.js';
 import { createFundedAccount, type FundedAccount } from '../sdk/accounts.js';
 import { toScVal } from '../sdk/args.js';
-import { deployContract, submitAndWait } from '../sdk/deploy.js';
+import { RejectedByNetworkError, deployContract, submitAndWait } from '../sdk/deploy.js';
 import {
   buildSubstitutions,
   normalizeEventXdr,
@@ -59,25 +59,37 @@ export async function runAgainstProtocol(
     const publicKeys = new Map([...accounts].map(([name, account]) => [name, account.publicKey]));
 
     const contracts = new Map<string, string>();
+    const undeployed = new Map<string, string>();
     for (const contractEntry of config.contracts) {
       const wasm = await readFile(resolveWasmPath(opts.configDir, contractEntry.wasm));
       const constructorArgs = contractEntry.constructorArgs.map((arg) =>
         toScVal(arg, deployer.publicKey(), publicKeys)
       );
-      const contractId = await deployContract(
-        server,
-        network.networkPassphrase,
-        deployer,
-        wasm,
-        constructorArgs
-      );
-      contracts.set(contractEntry.name, contractId);
+      try {
+        const contractId = await deployContract(
+          server,
+          network.networkPassphrase,
+          deployer,
+          wasm,
+          constructorArgs
+        );
+        contracts.set(contractEntry.name, contractId);
+      } catch (err) {
+        if (!(err instanceof RejectedByNetworkError)) throw err;
+        undeployed.set(contractEntry.name, err.message);
+      }
     }
 
     const subs = buildSubstitutions(contracts, publicKeys);
 
     const results: ScenarioResult[] = [];
     for (const scenario of config.scenarios) {
+      const refusal = undeployed.get(scenario.contract);
+      if (refusal !== undefined) {
+        const message = `Contract "${scenario.contract}" could not be deployed. ${refusal}`;
+        results.push(errorResult(scenario.name, message, 'deployment'));
+        continue;
+      }
       results.push(
         await runScenario(server, network.networkPassphrase, scenario, accounts, contracts, subs)
       );
@@ -137,18 +149,28 @@ async function runScenario(
       minResourceFee: outcome.minResourceFee,
     };
   } catch (err) {
-    return {
-      scenario: scenario.name,
-      status: 'error',
-      toolError: (err as Error).message,
-      success: false,
-      returnValue: null,
-      contractError: null,
-      events: [],
-      resources: null,
-      minResourceFee: null,
-    };
+    const rejected = err instanceof RejectedByNetworkError ? 'transaction' : undefined;
+    return errorResult(scenario.name, (err as Error).message, rejected);
   }
+}
+
+function errorResult(
+  scenario: string,
+  toolError: string,
+  rejected?: ScenarioResult['rejected']
+): ScenarioResult {
+  return {
+    scenario,
+    status: 'error',
+    toolError,
+    ...(rejected ? { rejected } : {}),
+    success: false,
+    returnValue: null,
+    contractError: null,
+    events: [],
+    resources: null,
+    minResourceFee: null,
+  };
 }
 
 async function buildInvocation(

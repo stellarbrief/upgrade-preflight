@@ -15,6 +15,10 @@ export interface DeployedContract {
   contractId: string;
 }
 
+/** The network answered, and the answer was no. Every other error from this module means there was
+ * no usable answer, which says nothing about the contract. */
+export class RejectedByNetworkError extends Error {}
+
 /** Uploads a wasm blob, then deploys it as a new contract instance, using
  * `server.prepareTransaction` (which assembles footprint + resource fee from simulation) for
  * both steps, then waits for each submission to actually finalize. */
@@ -42,6 +46,11 @@ async function uploadWasm(
     .setTimeout(30)
     .build();
 
+  const sim = await server.simulateTransaction(tx);
+  if (rpc.Api.isSimulationError(sim)) {
+    throw new RejectedByNetworkError(`Contract upload simulation failed: ${sim.error}`);
+  }
+
   const prepared = await server.prepareTransaction(tx);
   prepared.sign(deployer);
   await submitAndWait(server, prepared);
@@ -68,7 +77,7 @@ async function createContract(
 
   const sim = await server.simulateTransaction(tx);
   if (rpc.Api.isSimulationError(sim)) {
-    throw new Error(`Contract deployment simulation failed: ${sim.error}`);
+    throw new RejectedByNetworkError(`Contract deployment simulation failed: ${sim.error}`);
   }
   if (!sim.result) {
     throw new Error('Contract deployment simulation returned no result.');
@@ -109,7 +118,12 @@ export async function submitAndWait(
   }
 
   const result = await server.pollTransaction(sendResult.hash, { attempts: 30 });
-  if (result.status !== 'SUCCESS') {
+  if (result.status === rpc.Api.GetTransactionStatus.FAILED) {
+    throw new RejectedByNetworkError(
+      `Transaction ${sendResult.hash} failed on the ledger: ${JSON.stringify(result.resultXdr.result)}`
+    );
+  }
+  if (result.status !== rpc.Api.GetTransactionStatus.SUCCESS) {
     throw new Error(
       `Transaction ${sendResult.hash} did not succeed: sent=${sendResult.status}, status=${result.status}`
     );

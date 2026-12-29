@@ -54,6 +54,33 @@ describe('diffScenario', () => {
     expect(result.verdict).toBe('ERROR');
   });
 
+  describe('when the network refused something', () => {
+    const refused = (rejected: ScenarioResult['rejected']) =>
+      ok({ status: 'error', toolError: 'refused\nevent log', rejected, success: false });
+    const expectedFailure = ok({ success: false, contractError: 'Error(Contract, #1)' });
+
+    it.each(['deployment', 'transaction'] as const)(
+      'is BROKE for a %s refused only on the target, with a one-line reason',
+      (kind) => {
+        const result = diffScenario(ok(), refused(kind), 5);
+        expect(result.verdict).toBe('BROKE');
+        expect(result.reason).toMatch(/target protocol refused it: refused$/);
+      }
+    );
+
+    it('is BROKE for a call meant to fail when its contract no longer deploys', () => {
+      expect(diffScenario(expectedFailure, refused('deployment'), 5).verdict).toBe('BROKE');
+    });
+
+    it.each([
+      ['the baseline refused it', refused('deployment'), ok()],
+      ['both refused it', refused('transaction'), refused('transaction')],
+      ['the baseline call had already failed', expectedFailure, refused('transaction')],
+    ])('stays ERROR when %s', (_when, baseline, target) => {
+      expect(diffScenario(baseline, target, 5).verdict).toBe('ERROR');
+    });
+  });
+
   it('returns BROKE when a scenario passed on baseline but failed on target', () => {
     const target = ok({ success: false, returnValue: null, contractError: 'trapped', resources: null, minResourceFee: null });
     const result = diffScenario(ok(), target, 5);

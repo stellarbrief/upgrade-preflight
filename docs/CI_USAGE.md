@@ -22,10 +22,12 @@ two report files, for uploading as artifacts; `.github/workflows/real-contract.y
 - `0`: overall verdict `SAME` or `COSTS_CHANGED` — nothing broke.
 - `1`: overall verdict `UNEXPECTED`, `BEHAVIOR_CHANGED` or `BROKE` — treat this as a CI failure.
   Also used, with no report, when the config is invalid or Docker is not available.
-- `2`: the tool itself failed. Either a scenario has the verdict `ERROR`, or a network never
-  started and there is no report. This is NOT a statement about your contract.
+- `2`: there is no answer. Either a scenario has the verdict `ERROR`, or a network never started
+  and there is no report. This is NOT a statement about what the upgrade does to your contract.
 
 ## Choosing the quickstart image
+
+If every contract is refused on one protocol, suspect the image before your contracts.
 
 The `image` input (CLI: `--image`) selects the `stellar/quickstart` image. It defaults to
 `stellar/quickstart:latest`, which moves, and the core version inside an image decides which

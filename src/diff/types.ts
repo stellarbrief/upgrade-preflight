@@ -18,6 +18,9 @@ export interface ScenarioResult {
   status: 'ok' | 'error';
   /** Present only when status === 'error'. */
   toolError?: string;
+  /** Set when status is 'error' because the network itself refused something, rather than not
+   * answering: the contract could not be deployed, or the submitted transaction failed. */
+  rejected?: 'deployment' | 'transaction';
   /** Whether the contract call itself succeeded (no error) — meaningless when status is 'error'. */
   success: boolean;
   returnValue: unknown;

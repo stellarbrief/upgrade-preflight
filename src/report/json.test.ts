@@ -23,7 +23,7 @@ describe('toJsonReport', () => {
     const parsed = JSON.parse(JSON.stringify(report));
     expect(parsed.scenarios).toHaveLength(1);
     expect(parsed.overallVerdict).toBe('SAME');
-    expect(parsed.schemaVersion).toBe(2);
+    expect(parsed.schemaVersion).toBe(3);
   });
 
   it('records the quickstart image only when one is known', () => {

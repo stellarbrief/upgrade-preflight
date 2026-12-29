@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A contract that no longer deploys on the target protocol, or a submitted transaction that fails
+  only there, is now `BROKE` with a full report. Before, the first ended the run with no report
+  and the second was blamed on the tool as `ERROR`. The JSON report marks such a result with
+  `rejected`, and its `schemaVersion` is now `3`.
 - A setting the config does not know is now an error that names it. Before, a misspelled one such as
   `expect` for `expected` was ignored, so the rule it described was never checked.
 - A call that failed on the baseline and succeeds on the target was reported as "succeeded on

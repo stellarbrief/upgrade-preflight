@@ -72,8 +72,8 @@ Each scenario gets one of six verdicts, and the overall run takes the worst of a
 | `COSTS_CHANGED` | Same behavior, but CPU instructions, ledger I/O, or `minResourceFee` moved beyond the threshold. |
 | `UNEXPECTED` | The protocols agree, but the scenario did not do what its `expected` setting says, on one or both. |
 | `BEHAVIOR_CHANGED` | Different return value or emitted events, or the two versions failed with different errors. |
-| `BROKE` | Passed on baseline, failed on target. |
-| `ERROR` | The tool could not get a result for the scenario (a network or tool failure) — never a statement about the contract. |
+| `BROKE` | Passed on baseline, failed on target. This includes a contract the target protocol will not deploy and a submitted transaction that fails only there. |
+| `ERROR` | There is no result to compare: the network did not answer, or the baseline refused the deployment or transaction too. It says nothing about the effect of the upgrade. |
 
 Two behavior choices worth knowing about, since they're not obvious from the verdict names
 alone:

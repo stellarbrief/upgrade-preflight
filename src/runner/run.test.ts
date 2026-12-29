@@ -1,0 +1,101 @@
+import { Account, Keypair, StrKey, rpc } from '@stellar/stellar-sdk';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { parseConfig } from '../config/loader.js';
+import { RejectedByNetworkError, deployContract, submitAndWait } from '../sdk/deploy.js';
+import { runAgainstProtocol } from './run.js';
+
+const stop = vi.hoisted(() => vi.fn(async () => {}));
+
+vi.mock('../network/quickstart.js', () => ({
+  startQuickstart: async () => ({
+    rpcUrl: 'http://localhost:1/rpc',
+    networkPassphrase: 'test',
+    stop,
+  }),
+}));
+vi.mock('../network/protocol-check.js', () => ({ waitForLedgerProtocol: async () => {} }));
+vi.mock('../sdk/accounts.js', () => ({
+  createFundedAccount: async () => {
+    const keypair = Keypair.random();
+    return { keypair, publicKey: keypair.publicKey() };
+  },
+}));
+vi.mock('../sdk/simulate.js', () => ({
+  simulate: async () => ({
+    success: true,
+    returnValue: 1,
+    contractError: null,
+    events: [],
+    resources: null,
+    minResourceFee: '1',
+  }),
+}));
+vi.mock('../sdk/deploy.js', async (original) => ({
+  ...(await original<typeof import('../sdk/deploy.js')>()),
+  deployContract: vi.fn(),
+  submitAndWait: vi.fn(),
+}));
+
+const CONTRACT_ID = StrKey.encodeContract(Buffer.alloc(32, 7));
+const wasm = './examples/wasm/counter.wasm';
+const config = parseConfig({
+  contracts: [
+    { name: 'first', wasm },
+    { name: 'second', wasm },
+  ],
+  scenarios: [
+    { name: 'on-first', contract: 'first', function: 'get' },
+    { name: 'on-second', contract: 'second', function: 'increment', submit: true },
+  ],
+});
+const run = () =>
+  runAgainstProtocol(config, {
+    hostPort: 1,
+    containerName: 'c',
+    protocolVersion: 30,
+    configDir: process.cwd(),
+  });
+
+beforeEach(() => {
+  stop.mockClear();
+  vi.mocked(deployContract).mockReset().mockResolvedValue(CONTRACT_ID);
+  vi.mocked(submitAndWait).mockReset().mockResolvedValue(undefined);
+  vi.spyOn(rpc.Server.prototype, 'getAccount').mockImplementation(async (id) => new Account(id, '1'));
+  vi.spyOn(rpc.Server.prototype, 'prepareTransaction').mockImplementation(async (tx) => tx as never);
+});
+
+describe('runAgainstProtocol', () => {
+  it('marks only the scenarios of a contract the network would not deploy', async () => {
+    vi.mocked(deployContract).mockRejectedValueOnce(new RejectedByNetworkError('HostError'));
+
+    const [first, second] = await run();
+
+    expect(first).toMatchObject({ status: 'error', rejected: 'deployment' });
+    expect(first?.toolError).toBe('Contract "first" could not be deployed. HostError');
+    expect(second).toMatchObject({ status: 'ok', success: true });
+  });
+
+  it('marks a submitted transaction the ledger refused', async () => {
+    vi.mocked(submitAndWait).mockRejectedValueOnce(new RejectedByNetworkError('trapped'));
+
+    const [, second] = await run();
+
+    expect(second).toMatchObject({ status: 'error', rejected: 'transaction', toolError: 'trapped' });
+  });
+
+  it('does not call a transaction that got no answer refused', async () => {
+    vi.mocked(submitAndWait).mockRejectedValueOnce(new Error('status=NOT_FOUND'));
+
+    const [, second] = await run();
+
+    expect(second?.status).toBe('error');
+    expect(second).not.toHaveProperty('rejected');
+  });
+
+  it('still stops, and removes the network, when deploying gets no answer', async () => {
+    vi.mocked(deployContract).mockRejectedValueOnce(new Error('fetch failed'));
+
+    await expect(run()).rejects.toThrow('fetch failed');
+    expect(stop).toHaveBeenCalledOnce();
+  });
+});
