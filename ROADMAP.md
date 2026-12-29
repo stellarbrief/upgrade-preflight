@@ -55,7 +55,6 @@ These need investigation first, and some may turn out not to be practical.
 | Work | Done when |
 | --- | --- |
 | New network settings during a rehearsal | The upgraded network also gets the new version's resource limits and fees, not only its rules. |
-| Struct, vector, map and enum arguments | A contract that takes them can be tested with `run`. |
 | Calls that need another account's signature | A scenario can say who signs, and a missing signature is a failure. |
 | Contracts that are already deployed | The code of a deployed contract can be fetched and tested. Copying its data is a separate question. |
 | Explain the cost drop from protocol 27 to 28 ([#17](https://github.com/stellarbrief/upgrade-preflight/issues/17)) | The cause is known, or what was ruled out is written down. |
