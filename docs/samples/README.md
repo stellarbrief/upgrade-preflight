@@ -22,7 +22,8 @@ Each sample has a provenance file. If you add a sample, add its provenance with 
 files exactly as the tool produced them. A number shown anywhere in this project's docs should
 come from a file here or be labeled as an example.
 
-To reproduce, see the README's quickstart. The rehearsal sample came from
+To reproduce, see the README's quickstart; [RESULTS.md](../RESULTS.md) explains what each result
+shows. The rehearsal sample came from
 `.github/workflows/rehearsal.yml`; the `run` samples came from
 `.github/workflows/real-diff.yml` (trigger it from the Actions tab with the two protocol
 versions as inputs).

@@ -8,7 +8,7 @@ A `preflight.config.yml` declares which contracts to deploy and which function c
 ```yaml
 contracts:
   - name: hello-world
-    wasm: ./examples/target/wasm32v1-none/release/hello_world.wasm
+    wasm: ./examples/wasm/hello-world.wasm
 
 accounts:
   - default
@@ -77,5 +77,13 @@ and the runner substitutes the actual funded account's public key at execution t
 Simulation (`submit: false`) is cheaper and sufficient for comparing return values, events, and
 resource costs — this covers most scenarios. Use `submit: true` only when you need to observe
 an actual, finalized state change (for example, to then run a second scenario that reads back
-the updated state) — see `examples/preflight.config.yml`'s `counter` scenarios for exactly that
-pattern.
+the updated state) — see the `counter` scenarios in
+[`preflight.config.yml`](../preflight.config.yml) for that pattern. Return values, events and
+resource figures come from the simulation in both cases.
+
+## Limits
+
+- Only the source account signs. A `submit: true` call that needs another account's signature
+  cannot be sent.
+- Authorization is not checked: simulation records the signatures a call would need instead of
+  requiring them.

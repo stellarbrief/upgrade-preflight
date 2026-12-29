@@ -1,5 +1,10 @@
 # PLAN: upgrade-preflight
 
+> **Historical.** This is the plan written before the first build, kept as a record of what was
+> checked and how. Several statements were true then and are not now: Docker runs are no longer
+> untested, the CLI and verdicts have grown, and the example versions are old. For the current
+> state read the [README](README.md) and [results](docs/RESULTS.md).
+
 ## Goal
 
 A CLI + GitHub Action that tells Soroban contract developers whether their contracts
@@ -155,5 +160,5 @@ skips whenever Docker is unavailable, which was the case for the entire local bu
 - Do not invent flags, endpoints or response fields — see "Verified facts" and "Unverified
   assumptions" above.
 - Never print secret keys in logs or reports — only test/local keys are ever generated, and the
-  report renderer strips any `S...` secret-looking string defensively as a second layer.
-- Not pushing anything — the user pushes this repo themselves.
+  report renderers are never given one. (An earlier version of this line said the renderer also
+  strips secret-looking strings. It does not.)

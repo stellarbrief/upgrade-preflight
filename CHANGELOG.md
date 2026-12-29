@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A call that failed on the baseline and succeeds on the target was reported as "succeeded on
+  both versions". It now says what happened.
+- Rewrote the README around who the tool is for and its limits, moved the measured results to
+  `docs/RESULTS.md`, and corrected statements in the other documents.
 - Updated `@stellar/stellar-sdk` to 17.5.0, so the bundled rehearsal check can read protocol 30
   ledgers, and overrode the SDK's pinned `axios` 1.20.0 with 1.22.0 for its two security
   advisories.

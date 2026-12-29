@@ -1,41 +1,94 @@
 # Upgrade Preflight
 
-A CLI + GitHub Action that tells Soroban developers whether their smart contracts behave the
-same, cost the same, or break after a Stellar protocol upgrade — by actually running both
-protocol versions on real local networks and diffing the results. Node operators have upgrade
-tooling built around them; contract developers get a short Testnet window before each Mainnet
-vote and no easy way to answer "will my contract break or get more expensive on the new
-protocol?" This does that check, deterministically, with no AI/LLM involved anywhere.
+[![CI](https://github.com/stellarbrief/upgrade-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/stellarbrief/upgrade-preflight/actions/workflows/ci.yml)
 
-**See a real result without Docker:** the
-[Upgrade Preflight playground](https://stellarbrief.github.io/playground/preflight/) shows the real
-recorded 27 to 28 and 28 to 29 reports and re-runs this tool's diff engine on them in your browser.
+**Test your Soroban contracts, and the software around them, against a Stellar protocol upgrade
+before it reaches you.**
 
-## How it works
+Upgrade Preflight is a command-line tool and GitHub Action. It starts real Stellar networks on
+your own machine or CI runner, at the protocol versions you choose, and reports what differs.
 
-1. You describe a set of contract-call scenarios in `preflight.config.yml`.
-2. `upgrade-preflight run --from 27 --to 28` boots two real, local
-   [`stellar/quickstart`](https://github.com/stellar/quickstart) networks — one per protocol
-   version — deploys your contracts, and runs every scenario against both.
-3. It diffs the results and reports one of six verdicts per scenario (and overall):
-   `SAME`, `COSTS_CHANGED`, `UNEXPECTED` (both versions agree, but not with what your scenario
-   says should happen), `BEHAVIOR_CHANGED`, `BROKE`, or `ERROR` (a tool/network failure, never a
-   statement about your contract).
+[Why it exists](#why-it-exists) · [Who it is for](#who-it-is-for) · [Quickstart](#quickstart) ·
+[Results](docs/RESULTS.md) · [Limitations](#limitations) · [Documentation](#documentation)
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for exactly what each verdict means and two
-non-obvious rules (an exactly-at-threshold cost change is `SAME`; two versions failing
-identically is `SAME`, not `BROKE`).
+## Why it exists
 
-## On a contract we did not write
+Stellar changes its protocol several times a year. Mainnet took new protocols in January, May,
+July and September 2026, and moved to Protocol 30 in November
+([Stellar's upgrades page](https://stellar.org/protocol-upgrades)). Testnet goes first, and the
+gap is short: for Protocol 30 the two votes were set twenty days apart.
 
-[OpenZeppelin's pausable token on protocol 29 and 30](examples/openzeppelin-token/README.md):
-18 scenarios, the same behaviour on both, with the recorded report, how to repeat it and what it
-does not cover.
+An upgrade can affect you in two different ways.
 
-## Rehearse an upgrade on a running network
+**A contract behaves or costs differently.** The same call can use more or fewer resources, and so
+cost a different fee. In [recorded runs](docs/RESULTS.md) of small example contracts, instruction
+counts fell by 6% to 9% from protocol 27 to 28, with the same behavior.
 
-`run` compares two fresh networks. `rehearse` keeps one network, with your accounts, contracts
-and data on it, upgrades it while it is running, and runs your own check before and after:
+**The software around the contract stops working.** Your contract can be fine while your backend,
+indexer or script fails. Protocol 30 changed the format of the ledger header, and older SDK
+versions cannot read it. That has been reported publicly, for example in
+[arbiter-backend](https://github.com/Arbiter-xyz/arbiter-backend/issues/620),
+[parabola](https://github.com/ASCTP/parabola/issues/44) and
+[orbital_stellar](https://github.com/orbital-stellar/orbital_stellar/issues/1393). (These are
+reports of the error, not users of this tool.) This repository hit it too: see
+[the recorded rehearsal](docs/samples/rehearsal-29-to-30.report.md), where the contract's data is
+intact after the upgrade and the check still fails.
+
+## What it does
+
+It answers two questions, with two commands.
+
+| Command | Question | How it answers |
+| --- | --- | --- |
+| `run` | Do my contract calls behave and cost the same on the next protocol? | Starts two fresh local networks, one per version, makes the same calls on both, and compares return values, events, errors, resources and fees. |
+| `rehearse` | Does my app still work across the upgrade itself? | Starts one local network, runs your setup, then **upgrades that network while it is running** and runs your own check before and after. |
+
+Both use [`stellar/quickstart`](https://github.com/stellar/quickstart): real `stellar-core`,
+Stellar RPC and Horizon, nothing mocked. The tool makes no AI or LLM calls, and needs no account,
+key or funds on any public network.
+
+## Who it is for
+
+- **You write or maintain a Soroban contract**, and want to know before a vote whether your calls
+  still do what you expect and what they will cost. Use `run`.
+- **You run software that talks to Stellar** (a backend, indexer, wallet, bot or script), and want
+  to know that it survives the upgrade. Use `rehearse`; your check can be written in any language.
+- **You maintain a repository** and want a repeatable check in CI. Use the
+  [GitHub Action](docs/CI_USAGE.md), which runs `run`.
+
+It is not for validator operators: [upgrade-drill](https://github.com/stellarbrief/upgrade-drill)
+is for rehearsing the vote itself. It is not a security audit.
+
+## What already exists
+
+Use these too; they answer different questions.
+
+- **Your contract's unit tests and
+  [test snapshots](https://developers.stellar.org/docs/build/guides/testing/differential-tests-with-test-snapshots)**
+  catch changes in behavior inside the Rust SDK's test environment. They do not run against a
+  network with `stellar-core` and RPC at a protocol you pick.
+- **Testnet** upgrades before Mainnet and is the closest thing to the real event. It is on one
+  version at a time, and on the network's schedule rather than yours.
+- **[Protocol Canary](https://github.com/StellarCanary/Protocol-Canary)** checks XDR, RPC and
+  simulation compatibility with its own set of fixtures. Upgrade Preflight runs your contracts and
+  your commands.
+
+## Quickstart
+
+You need [Docker](https://docs.docker.com/get-docker/), Node.js 22.12 or newer, and git.
+
+```bash
+git clone https://github.com/stellarbrief/upgrade-preflight.git
+cd upgrade-preflight
+npm ci
+npm run build
+node dist/cli/index.js run --from 29 --to 30
+```
+
+This compares the four bundled example contracts on protocol 29 and 30. The first run downloads
+the network image. A network can take several minutes to start on a slow machine.
+
+To rehearse the upgrade on one running network:
 
 ```bash
 node dist/cli/index.js rehearse --from 29 --to 30 \
@@ -43,136 +96,156 @@ node dist/cli/index.js rehearse --from 29 --to 30 \
   --check "node examples/rehearse/check.mjs"
 ```
 
-The check can be any command in any language, so it can exercise the software around your
-contract too: an indexer, a backend, a script. See [`docs/REHEARSE.md`](docs/REHEARSE.md).
+### With your own contract
 
-In a [recorded run](docs/samples/rehearsal-29-to-30.report.md) from 29 to 30 with the bundled
-example, made when this repository still used `@stellar/stellar-sdk` 17.2.1, the contract kept its
-data but the check could no longer read a ledger after the upgrade (`unknown enum value 3`). The
-contract call still worked, so a test of the contract alone would not have shown it. With 17.5.0,
-which the repository uses now, the same check passes before and after.
+Put this in `preflight.config.yml`, next to your compiled `.wasm`:
 
-## Quickstart
+```yaml
+contracts:
+  - name: token
+    wasm: ./token.wasm
+    constructorArgs:
+      - { type: account, value: owner }
 
-Requires [Docker](https://docs.docker.com/get-docker/).
+accounts: [owner, alice]
 
-```bash
-git clone https://github.com/stellarbrief/upgrade-preflight.git
-cd upgrade-preflight
-npm install
-npm run build
-node dist/cli/index.js run --from 29 --to 30
+scenarios:
+  - name: owner-sends-to-alice
+    contract: token
+    function: transfer
+    sourceAccount: owner
+    args:
+      - { type: account, value: owner }
+      - { type: account, value: alice }
+      - { type: i128, value: "100" }
+    submit: true
+    expected: { success: true }
 ```
 
-This runs the bundled `preflight.config.yml` and its four example contracts (see
-[`examples/`](examples/)) against protocol 29 and 30.
+Change the constructor and function arguments to match your contract, then run
+`node dist/cli/index.js run --from 29 --to 30 --config path/to/preflight.config.yml`. All fields
+are in [Writing scenarios](docs/WRITING_SCENARIOS.md).
 
-## What has and hasn't been verified
+## Reading the result
 
-- `rehearse` is covered by unit tests with a fake network. CI does not run it against a real one;
-  the manual **Upgrade rehearsal** workflow (`.github/workflows/rehearsal.yml`) does.
-- The diff engine (verdict rules, thresholds, bigint-safe comparison) is unit-tested.
-- The GitHub Action was run on 29 December 2026, both from this repository's checkout and as
-  `stellarbrief/upgrade-preflight/action@main`. It has not been run from a different repository.
-- The automated CI integration test boots **one** `stellar/quickstart` network at protocol 27
-  (on a pinned image tag, see below), deploys the example contracts, runs every scenario, and
-  checks resource data comes back. It does not compare two protocol versions.
-- The full two-network comparison (`run --from X --to Y`) is exercised by the manual
-  **Real cross-version diff** workflow (`.github/workflows/real-diff.yml`), which uploads the
-  Markdown and JSON reports as artifacts. Before each report the tool checks that the RPC's
-  `getNetwork().protocolVersion` (documented as the protocol of the latest ledger) matches the
-  requested protocol, and fails if it doesn't.
-
-### A real captured result: protocol 27 → 28
-
-From the workflow's runs on the bundled `preflight.config.yml` and its four example contracts.
-Two independent runs produced identical numbers. The full report and where it came from are in
-[`docs/samples/`](docs/samples/).
-
-| Scenario | Verdict | Instructions (27 → 28) |
+| Verdict | Meaning | Fails CI |
 | --- | --- | --- |
-| say-hello | COSTS_CHANGED | 360010 → 336076 (-6.6%) |
-| increment-counter | COSTS_CHANGED | 368190 → 338842 (-8.0%) |
-| read-counter | COSTS_CHANGED | 362598 → 331274 (-8.6%) |
-| sum-to-1000 | COSTS_CHANGED | 342106 → 311611 (-8.9%) |
-| restricted-call | COSTS_CHANGED | 344204 → 324317 (-5.8%) |
+| `SAME` | Same behavior; resources and fee within the threshold (5% unless you set one). | No |
+| `COSTS_CHANGED` | Same behavior; resources or fee moved more than the threshold. | No |
+| `UNEXPECTED` | The two versions agree, but not with what your `expected` says. | Yes |
+| `BEHAVIOR_CHANGED` | A different return value, event or error, or a call that now succeeds. | Yes |
+| `BROKE` | Worked on the old version, fails on the new one. | Yes |
+| `ERROR` | The tool could not get an answer. It says nothing about your contract. | Yes |
 
-Return values, emitted events, disk reads, writes and footprint entries were identical across
-both protocols; the minimum resource fee moved by 0.1% to 0.2%.
+`rehearse` reports `PASSED`, `BROKE` or `ERROR`. A call that fails the same way on both versions is
+`SAME` unless you say what you expected, so give every scenario an `expected`.
 
-What this does and doesn't show:
+## Results
 
-- These are tiny example contracts, and the figures are `simulateTransaction` estimates from the
-  RPC, not on-ledger metered costs. Don't extrapolate them to real contracts.
-- The drop is roughly constant across very different scenarios, which suggests a change in
-  fixed per-call overhead rather than in contract logic. That is an interpretation; this project
-  has not traced it to a specific protocol change.
-- The automated CI integration test still boots a single network. The two-network path runs only
-  in the manual workflow above.
+Real runs, saved unedited with their provenance. The [full results](docs/RESULTS.md) have the
+figures and what each one does not show.
 
-### A second real result: protocol 28 → 29
-
-Taken the day after protocol 29's stellar-core release, on the then-current
-`stellar/quickstart:latest`. Two runs were identical. Details are in
-[`docs/samples/`](docs/samples/).
-
-| Scenario | Verdict | Instructions (28 → 29) |
+| What was tested | Versions | Result |
 | --- | --- | --- |
-| say-hello | SAME | 336076 → 331176 (-1.5%) |
-| increment-counter | SAME | 338842 → 333954 (-1.4%) |
-| read-counter | SAME | 331274 → 325386 (-1.8%) |
-| sum-to-1000 | SAME | 311611 → 306731 (-1.6%) |
-| restricted-call | SAME | 324317 → 319423 (-1.5%) |
+| [OpenZeppelin's pausable token](examples/openzeppelin-token/README.md), 18 calls | 29 → 30 | `SAME` |
+| Four bundled contracts, 5 calls | 29 → 30 | `SAME`, identical figures |
+| Four bundled contracts, 5 calls | 28 → 29 | `SAME`, instructions down about 1.5% |
+| Four bundled contracts, 5 calls | 27 → 28 | `COSTS_CHANGED`, instructions down 6% to 9% |
+| Rehearsal with an app check using SDK 17.2.1 | 29 → 30 | `BROKE`: the check could not read a ledger |
 
-All verdicts are `SAME` because the changes are under the default 5% threshold; behavior, events
-and every other resource are identical. The protocol 28 figures here match the protocol 28
-figures in the 27 → 28 table exactly, even though they came from different image builds.
+The [playground](https://stellarbrief.github.io/playground/preflight/) shows recorded reports and
+re-classifies them in your browser at a threshold you choose, without Docker.
 
-### Protocol 29 → 30
+## How we check the tool itself
 
-Taken on 29 December 2026 on `stellar/quickstart:latest`. All five scenarios are `SAME`: return
-values, events and every resource figure are identical, and the protocol 29 figures equal those
-in the 28 → 29 table. The [report](docs/samples/29-to-30.report.md) is saved. These are the same
-tiny contracts; for a token with a constructor, state and refusals, see
-[the OpenZeppelin example](examples/openzeppelin-token/README.md).
+- More than 150 unit tests cover the comparison rules, reports, config, argument encoding, the
+  network driver (with Docker mocked) and the rehearsal (with a fake network).
+- CI runs lint, type check, unit tests, build, and an integration test against one real network on
+  every pull request.
+- Three manual workflows run the real thing on GitHub's runners:
+  [two-network comparison](.github/workflows/real-diff.yml),
+  [third-party token](.github/workflows/real-contract.yml) and
+  [rehearsal](.github/workflows/rehearsal.yml).
 
-### The quickstart image decides what you can test
+Running it for real has found problems that unit tests did not: every scenario looked changed
+because each network gives contracts different IDs; large integers crashed the comparison; and a
+transaction the node asked to have resent was waited for instead, then reported as missing. Trying
+it on a token we did not write showed that it could not deploy a contract with a constructor, and
+did not notice a call that failed on both versions. Each is fixed.
 
-The core version inside a `stellar/quickstart` image determines which protocols it can run, and
-`latest` moves. On 2026-10-06 `latest` was republished; after that, protocol 27 stopped running
-on it (the first contract upload failed with a host error), while 28 and 29 ran fine. The
-27 → 28 result above was taken on the image that `latest` pointed to before that
-(`v672-b1475.1-latest`). The cause inside the image has not been investigated.
+What has **not** been checked: the two-network comparison is not part of automated CI
+([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)), `rehearse` runs against a real
+network only in its manual workflow, the Action has not been used from a different repository, and
+running on macOS or Windows has had little testing.
 
-- Pass `--image <ref>` (CLI) or the `image` input (Action and workflow) to choose the image. The
-  report records it.
-- The CI integration test pins a tag so it doesn't break when `latest` moves.
-- For reproducible results, pin a tag from Docker Hub's list; for a new protocol, use a newer one.
+## Limitations
 
-## How verdicts work, and their limits
+What a result can tell you:
 
-Every report states exactly how many scenarios ran and includes an explicit "untested code
-paths are not covered" disclaimer — `upgrade-preflight` only tells you about the specific
-contract calls you gave it scenarios for. See
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#what-this-tool-does-not-prove).
+- **Only the calls or checks you write.** Anything you did not exercise is untested.
+- **Costs are estimates.** Every resource and fee figure comes from `simulateTransaction`, also for
+  calls that are then submitted. They are not metered on-ledger costs.
+- **Local networks are not Testnet or Mainnet.** They start empty, with no existing state or
+  traffic. Software versions and network settings are those inside the image you use.
+- **`run` compares two fresh networks.** The older protocol is run by the newer node software, with
+  the image's settings for that version.
+- **`rehearse` keeps the old settings.** Smart contract resource limits and fee settings are applied
+  when the network starts, so new ones are not rehearsed.
+- **Authorization is not checked.** Simulation records the signatures a call would need instead of
+  requiring them, so "this call is refused without a signature" cannot be tested.
 
-## Writing your own scenarios
+What it cannot do yet:
 
-See [`docs/WRITING_SCENARIOS.md`](docs/WRITING_SCENARIOS.md).
+- Arguments that are structs, vectors, maps or enums.
+- Signing by any account except the one that sends the transaction.
+- Testing a contract that is already deployed, with its state. Contracts are deployed fresh from a
+  `.wasm` file.
+- Comparing a version with itself
+  ([#20](https://github.com/stellarbrief/upgrade-preflight/issues/20)), choosing ports for `run`
+  ([#36](https://github.com/stellarbrief/upgrade-preflight/issues/36)), or a timeout per scenario
+  ([#10](https://github.com/stellarbrief/upgrade-preflight/issues/10)).
 
-## Using it in CI
+Rough edges to know about:
 
-See [`docs/CI_USAGE.md`](docs/CI_USAGE.md) for the GitHub Action and exit codes.
+- Interrupting `run` can leave its containers running
+  ([#14](https://github.com/stellarbrief/upgrade-preflight/issues/14)).
+- `validate` checks the shape of a config, not that the `.wasm` files exist
+  ([#22](https://github.com/stellarbrief/upgrade-preflight/issues/22)), and an invalid hex `bytes`
+  value is changed silently ([#27](https://github.com/stellarbrief/upgrade-preflight/issues/27)).
+- `stellar/quickstart:latest` changes over time. On 2026-10-06 it stopped running protocol 27.
+  Pin a tag with `--image` when you need a result you can repeat.
 
-## Roadmap
+## Status and what comes next
 
-See [`ISSUES_BACKLOG.md`](ISSUES_BACKLOG.md) for scoped, ready-to-pick-up issues, and
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the fuller design writeup.
+Early: before version 1.0, with one maintainer. Use `main`; the tagged `v0.1.0` is older and has
+no `rehearse`, constructor arguments or `UNEXPECTED`. It is not published to npm.
 
-## Contributing
+Next, in the order they would make results more trustworthy:
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, the PR flow, and how issues are rated.
+1. Run the two-network comparison in CI ([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)).
+2. More third-party contracts, including ones that call other contracts
+   ([#16](https://github.com/stellarbrief/upgrade-preflight/issues/16)).
+3. Trace why instruction counts fell from protocol 27 to 28
+   ([#17](https://github.com/stellarbrief/upgrade-preflight/issues/17)).
+4. Struct, vector and map arguments.
+5. Testing the code of a contract that is already deployed.
 
-## License
+All open work is in the [issue tracker](https://github.com/stellarbrief/upgrade-preflight/issues).
 
-MIT — see [`LICENSE`](LICENSE).
+## Documentation
+
+| Read this | To |
+| --- | --- |
+| [Writing scenarios](docs/WRITING_SCENARIOS.md) | Describe your contract and calls. |
+| [Rehearsing an upgrade](docs/REHEARSE.md) | Write setup and check commands. |
+| [Using it in CI](docs/CI_USAGE.md) | Add the GitHub Action and read exit codes. |
+| [Results](docs/RESULTS.md) | See what has been measured and how. |
+| [Architecture](docs/ARCHITECTURE.md) | Understand how results are compared. |
+| [Adding a network backend](docs/ADDING_A_NETWORK_BACKEND.md) | Run somewhere other than local Docker. |
+| [Changelog](CHANGELOG.md) | See what changed. |
+
+## Contributing, security and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to set up and pick an issue, and [SECURITY.md](SECURITY.md)
+to report a vulnerability privately. This project is not affiliated with the Stellar Development
+Foundation. MIT licensed; see [LICENSE](LICENSE).

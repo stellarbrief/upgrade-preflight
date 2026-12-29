@@ -68,9 +68,9 @@ Recorded because the next person will meet them too.
 
 ## What this does not cover
 
-- Both networks came from one image with the same network settings, so protocol 29 here is the
-  newer node software speaking protocol 29, and a settings change arriving with an upgrade would
-  not show.
+- Both networks came from one image, so protocol 29 here is the newer node software speaking
+  protocol 29. Each network used the image's copy of the Testnet settings for its version, not the
+  settings read from Testnet itself.
 - Authorization is not checked. A call is simulated in recording mode, so "someone other than the
   owner cannot `mint`" cannot be written as a scenario.
 - `burn_from`, storage expiry and anything else not in the table.

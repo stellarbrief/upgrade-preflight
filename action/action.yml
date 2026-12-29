@@ -1,5 +1,5 @@
 name: 'Upgrade Preflight'
-description: 'Diffs Soroban contract behavior across two Stellar protocol versions on a local network.'
+description: 'Diffs Soroban contract behavior across two Stellar protocol versions on local networks.'
 inputs:
   from:
     description: 'Baseline protocol version'

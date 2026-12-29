@@ -8,7 +8,9 @@ Entries marked **Posted on GitHub** name the issue, and the GitHub issue is the 
 comment there, not here. This file keeps the original write-up and is not updated when an issue closes, and an
 issue opened some other way may not be listed here at all. The rest are candidates that have not been posted yet.
 
-Audited commit: `3235411`
+Audited commit: `3235411`. The "Current state" paragraphs describe that commit. Since then the tool
+has gained `rehearse`, constructor and account arguments and enforced `expected` results, so check
+the [changelog](CHANGELOG.md) and the code before relying on them.
 
 ---
 

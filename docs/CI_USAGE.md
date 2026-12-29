@@ -21,9 +21,9 @@ two report files, for uploading as artifacts; `.github/workflows/real-contract.y
 
 - `0`: overall verdict `SAME` or `COSTS_CHANGED` — nothing broke.
 - `1`: overall verdict `UNEXPECTED`, `BEHAVIOR_CHANGED` or `BROKE` — treat this as a CI failure.
-- `2`: overall verdict `ERROR` — the tool itself failed (network never came up, etc.). This is
-  NOT a statement about your contract; re-run once the underlying issue (usually Docker/image
-  availability) is fixed.
+  Also used, with no report, when the config is invalid or Docker is not available.
+- `2`: the tool itself failed. Either a scenario has the verdict `ERROR`, or a network never
+  started and there is no report. This is NOT a statement about your contract.
 
 ## Choosing the quickstart image
 
@@ -45,9 +45,9 @@ The report records the image that was used.
 ## Running it locally first
 
 ```bash
-npm install
+npm ci
 npm run build
-node dist/cli/index.js run --from 27 --to 28 --config preflight.config.yml
+node dist/cli/index.js run --from 29 --to 30 --config preflight.config.yml
 ```
 
 Docker must be running locally for this — the CLI checks `docker info` up front and exits with
