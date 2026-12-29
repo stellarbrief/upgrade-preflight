@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "fromProtocol": 29,
   "toProtocol": 30,
   "image": "stellar/quickstart:latest",
@@ -619,20 +619,20 @@
           "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAANdHJhbnNmZXJfZnJvbQAAAAAAAAE="
         ],
         "resources": {
-          "instructions": 861728,
+          "instructions": 864888,
           "diskReadBytes": 0,
           "writeBytes": 600,
           "readEntries": 5,
           "writeEntries": 3
         },
-        "minResourceFee": "86557"
+        "minResourceFee": "86558"
       },
       "resourceDeltas": [
         {
           "metric": "instructions",
           "baseline": 864888,
-          "target": 861728,
-          "percentChange": -0.36536522648019165
+          "target": 864888,
+          "percentChange": 0
         },
         {
           "metric": "diskReadBytes",
@@ -661,8 +661,8 @@
         {
           "metric": "minResourceFee",
           "baseline": 86558,
-          "target": 86557,
-          "percentChange": -0.0011552947156819706
+          "target": 86558,
+          "percentChange": 0
         }
       ],
       "costThresholdPercent": 5
@@ -992,6 +992,127 @@
       "costThresholdPercent": 5
     },
     {
+      "scenario": "bob-sends-a-mint-the-owner-signs",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "bob-sends-a-mint-the-owner-signs",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABG1pbnQAAAAQAAAAAQAAAAIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAAy",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAIAAAAPAAAABG1pbnQAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAKAAAAAAAAAAAAAAAAAAAAMg==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAEbWludAAAAAE="
+        ],
+        "resources": {
+          "instructions": 1563282,
+          "diskReadBytes": 144,
+          "writeBytes": 332,
+          "readEntries": 6,
+          "writeEntries": 3
+        },
+        "minResourceFee": "14794"
+      },
+      "target": {
+        "scenario": "bob-sends-a-mint-the-owner-signs",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABG1pbnQAAAAQAAAAAQAAAAIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAAy",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAIAAAAPAAAABG1pbnQAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAKAAAAAAAAAAAAAAAAAAAAMg==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAEbWludAAAAAE="
+        ],
+        "resources": {
+          "instructions": 1563282,
+          "diskReadBytes": 144,
+          "writeBytes": 332,
+          "readEntries": 6,
+          "writeEntries": 3
+        },
+        "minResourceFee": "14794"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 1563282,
+          "target": 1563282,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 144,
+          "target": 144,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 332,
+          "target": 332,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 6,
+          "target": 6,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 3,
+          "target": 3,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 14794,
+          "target": 14794,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "mint-without-the-owner-signature",
+      "verdict": "SAME",
+      "reason": "Scenario failed identically on both protocol versions.",
+      "baseline": {
+        "scenario": "mint-without-the-owner-signature",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Auth, InvalidAction)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABG1pbnQAAAAQAAAAAQAAAAIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAAy",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAkAAAAGAAAAEAAAAAEAAAACAAAADgAAACZVbmF1dGhvcml6ZWQgZnVuY3Rpb24gY2FsbCBmb3IgYWRkcmVzcwAAAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAkAAAAGAAAADgAAAEhlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiByZXF1aXJlX2F1dGg=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAARtaW50AAAAAgAAAAkAAAAG"
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "target": {
+        "scenario": "mint-without-the-owner-signature",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Auth, InvalidAction)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABG1pbnQAAAAQAAAAAQAAAAIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAAy",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAkAAAAGAAAAEAAAAAEAAAACAAAADgAAACZVbmF1dGhvcml6ZWQgZnVuY3Rpb24gY2FsbCBmb3IgYWRkcmVzcwAAAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAkAAAAGAAAADgAAAEhlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiByZXF1aXJlX2F1dGg=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAARtaW50AAAAAgAAAAkAAAAG"
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "resourceDeltas": [],
+      "costThresholdPercent": 5
+    },
+    {
       "scenario": "bob-cannot-pause",
       "verdict": "SAME",
       "reason": "Scenario failed identically on both protocol versions.",
@@ -1318,5 +1439,5 @@
       "costThresholdPercent": 5
     }
   ],
-  "coverageNote": "This report covers only the 18 scenario(s) defined in the config. Untested code paths are not covered."
+  "coverageNote": "This report covers only the 20 scenario(s) defined in the config. Untested code paths are not covered."
 }

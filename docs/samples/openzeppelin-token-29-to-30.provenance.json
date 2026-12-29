@@ -2,9 +2,9 @@
   "kind": "Recorded",
   "description": "Real two-network comparison of OpenZeppelin's fungible-pausable token (stellar-contracts v0.8.0) on protocol 29 and 30, run through this repository's Action.",
   "source": "GitHub Actions workflow \"Real contract check\" (.github/workflows/real-contract.yml)",
-  "runUrl": "https://github.com/stellarbrief/upgrade-preflight/actions/runs/52543079338",
-  "capturedAt": "2026-12-29T14:37:15Z",
-  "commit": "30b81a3",
+  "runUrl": "https://github.com/stellarbrief/upgrade-preflight/actions/runs/52589396290",
+  "capturedAt": "2026-12-29T18:50:39Z",
+  "commit": "e718ae1",
   "config": "examples/openzeppelin-token/preflight.config.yml",
   "contract": {
     "repository": "https://github.com/OpenZeppelin/stellar-contracts",

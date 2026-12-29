@@ -178,7 +178,7 @@ figures and what each one does not show.
 | The same indexer with a newer Stellar SDK, and its fixed version | 29 → 30 | `PASSED`, both |
 | [A small Go app](https://github.com/stellarbrief/upgrade-preflight-example) using the Action from its own repository | 29 → 30 | `PASSED`, and `BROKE` with an older Go SDK |
 | Rehearsal with our own app check using SDK 17.2.1 | 29 → 30 | `BROKE`: the check could not read a ledger |
-| [OpenZeppelin's pausable token](examples/openzeppelin-token/README.md), 18 calls | 29 → 30 | `SAME` |
+| [OpenZeppelin's pausable token](examples/openzeppelin-token/README.md), 20 calls | 29 → 30 | `SAME` |
 | Four bundled contracts, 5 calls | 29 → 30 | `SAME`, identical figures |
 | Four bundled contracts, 5 calls | 28 → 29 | `SAME`, instructions down about 1.5% |
 | Four bundled contracts, 5 calls | 27 → 28 | `COSTS_CHANGED`, instructions down 6% to 9% |

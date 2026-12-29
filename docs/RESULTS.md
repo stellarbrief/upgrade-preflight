@@ -32,8 +32,8 @@ already known to be broken, and its maintainers were not involved.
 
 ## A third-party token, 29 → 30
 
-OpenZeppelin's pausable fungible token (stellar-contracts v0.8.0), 18 calls covering transfers,
-allowances, mint, burn, pause and four refusals: `SAME` on every one.
+OpenZeppelin's pausable fungible token (stellar-contracts v0.8.0), 20 calls covering transfers,
+allowances, mint, burn, pause, the owner's signature and five refusals: `SAME` on every one.
 [Report](samples/openzeppelin-token-29-to-30.report.md) ·
 [how to repeat it, noise between runs and what is not covered](../examples/openzeppelin-token/README.md).
 
