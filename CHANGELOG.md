@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A new argument type, `contract`, passes the address of a contract in the config to a constructor
+  or a call, so contracts that work with other contracts can be tested.
 - The Markdown report shows the old and new return value and the events that differ when a call's
   behavior changed. Both reports now also include that call's resource figures, which were dropped.
 - The report no longer says "do not upgrade", which a contract developer does not decide, and it
