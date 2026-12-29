@@ -133,6 +133,32 @@ args:
 
 and the runner substitutes the actual funded account's public key at execution time.
 
+## Testing a contract that is already deployed
+
+`run` needs a `.wasm` file. If all you have is the contract's ID, the Stellar CLI downloads the code
+that is running:
+
+```bash
+stellar contract fetch --contract-id C... --network testnet --out-file contract.wasm
+```
+
+Then point `wasm` at that file. For mainnet, give your
+[RPC provider](https://developers.stellar.org/docs/data/apis/rpc/providers) with `--rpc-url`, and
+`--network-passphrase "Public Global Stellar Network ; September 2015"`.
+
+Only the code comes with it:
+
+- **Saved data does not.** The contract is deployed empty on both test networks.
+- **Constructor arguments do not.** If the contract has a `__constructor`, write its arguments in
+  `constructorArgs`. `stellar contract info interface --wasm contract.wasm` shows what it takes.
+- **Setup done after deployment does not.** Repeat calls such as `initialize` as scenarios with
+  `submit: true`, before the calls that need them.
+- A Stellar Asset Contract has no code to download.
+
+To test against a contract's real saved data, see Stellar's
+[fork testing guide](https://developers.stellar.org/docs/build/guides/testing/fork-testing). It runs
+your Rust tests against a copy of the data; it does not put that data on a network being upgraded.
+
 ## Choosing `submit: true` vs. simulation-only
 
 Simulation (`submit: false`) is cheaper and sufficient for comparing return values, events, and
