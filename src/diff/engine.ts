@@ -170,7 +170,7 @@ export function diffScenario(
       reason: `Scenario succeeded on both versions, but ${parts.join(' and ')}.`,
       baseline,
       target,
-      resourceDeltas: [],
+      resourceDeltas: computeResourceDeltas(baseline, target),
       costThresholdPercent,
     };
   }
