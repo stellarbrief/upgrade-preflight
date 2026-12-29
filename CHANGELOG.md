@@ -61,9 +61,10 @@
 - The two-network comparison is not part of automated CI, and `rehearse` runs against a real
   network only in workflows started by hand.
 - The GitHub Action has been used from one other repository, which belongs to this project.
-- Authorization is not checked, only the source account signs, and struct, vector, map and enum
-  arguments are not supported.
-- A contract that is already deployed cannot be tested with its state.
+- Authorization is checked only for scenarios with `signers`, and a contract that checks its own
+  signatures, such as a smart wallet, cannot sign.
+- Arguments that are 256-bit integers, timestamps or durations are not supported.
+- A contract that is already deployed cannot be tested with its saved data.
 - The drop in instruction counts from protocol 27 to 28 has not been traced to a cause.
 
 The [README](README.md#limitations) has the full list.
