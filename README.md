@@ -26,6 +26,12 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for exactly what each verdict
 non-obvious rules (an exactly-at-threshold cost change is `SAME`; two versions failing
 identically is `SAME`, not `BROKE`).
 
+## On a contract we did not write
+
+[OpenZeppelin's pausable token on protocol 29 and 30](examples/openzeppelin-token/README.md):
+18 scenarios, the same behaviour on both, with the recorded report, how to repeat it and what it
+does not cover.
+
 ## Rehearse an upgrade on a running network
 
 `run` compares two fresh networks. `rehearse` keeps one network, with your accounts, contracts
