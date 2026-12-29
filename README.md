@@ -233,8 +233,8 @@ What it cannot do yet:
 
 - Arguments that are 256-bit integers, timestamps or durations.
 - Signing by any account except the one that sends the transaction.
-- Testing a contract that is already deployed, with its state. Contracts are deployed fresh from a
-  `.wasm` file.
+- Testing a deployed contract with its saved data. Contracts are deployed empty from a `.wasm` file,
+  though you can [download a deployed contract's code](docs/WRITING_SCENARIOS.md#testing-a-contract-that-is-already-deployed).
 - Comparing a version with itself
   ([#20](https://github.com/stellarbrief/upgrade-preflight/issues/20)), choosing ports for `run`
   ([#36](https://github.com/stellarbrief/upgrade-preflight/issues/36)), or a timeout per scenario
