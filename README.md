@@ -2,14 +2,17 @@
 
 [![CI](https://github.com/stellarbrief/upgrade-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/stellarbrief/upgrade-preflight/actions/workflows/ci.yml)
 
-**Test your Soroban contracts, and the software around them, against a Stellar protocol upgrade
-before it reaches you.**
+**Upgrade a real Stellar network on your own machine, and find out whether your app and your
+Soroban contracts still work afterwards.**
 
-Upgrade Preflight is a command-line tool and GitHub Action. It starts real Stellar networks on
-your own machine or CI runner, at the protocol versions you choose, and reports what differs.
+Upgrade Preflight is a command-line tool and GitHub Action. `rehearse` starts a local Stellar
+network, runs your own check, upgrades that network to the next protocol while it is running, and
+runs your check again. `run` makes the same contract calls on two protocol versions and compares
+behavior and cost.
 
-[Why it exists](#why-it-exists) · [Who it is for](#who-it-is-for) · [Quickstart](#quickstart) ·
-[Results](docs/RESULTS.md) · [Limitations](#limitations) · [Documentation](#documentation)
+[Why it exists](#why-it-exists) · [What makes it different](#what-makes-it-different) ·
+[Who it is for](#who-it-is-for) · [Quickstart](#quickstart) · [Results](docs/RESULTS.md) ·
+[Limitations](#limitations) · [Documentation](#documentation)
 
 ## Why it exists
 
@@ -19,10 +22,6 @@ July and September 2026, and moved to Protocol 30 in November
 gap is short: for Protocol 30 the two votes were set twenty days apart.
 
 An upgrade can affect you in two different ways.
-
-**A contract behaves or costs differently.** The same call can use more or fewer resources, and so
-cost a different fee. In [recorded runs](docs/RESULTS.md) of small example contracts, instruction
-counts fell by 6% to 9% from protocol 27 to 28, with the same behavior.
 
 **The software around the contract stops working.** Your contract can be fine while your backend,
 indexer or script fails. Protocol 30 changed the format of the ledger header, and older SDK
@@ -34,44 +33,54 @@ reports of the error, not users of this tool.) This repository hit it too: see
 [the recorded rehearsal](docs/samples/rehearsal-29-to-30.report.md), where the contract's data is
 intact after the upgrade and the check still fails.
 
+**A contract behaves or costs differently.** The same call can use more or fewer resources, and so
+cost a different fee. In [recorded runs](docs/RESULTS.md) of small example contracts, instruction
+counts fell by 6% to 9% from protocol 27 to 28, with the same behavior.
+
 ## What it does
 
 It answers two questions, with two commands.
 
 | Command | Question | How it answers |
 | --- | --- | --- |
-| `run` | Do my contract calls behave and cost the same on the next protocol? | Starts two fresh local networks, one per version, makes the same calls on both, and compares return values, events, errors, resources and fees. |
 | `rehearse` | Does my app still work across the upgrade itself? | Starts one local network, runs your setup, then **upgrades that network while it is running** and runs your own check before and after. |
+| `run` | Do my contract calls behave and cost the same on the next protocol? | Starts two fresh local networks, one per version, makes the same calls on both, and compares return values, events, errors, resources and fees. |
 
 Both use [`stellar/quickstart`](https://github.com/stellar/quickstart): real `stellar-core`,
 Stellar RPC and Horizon, nothing mocked. The tool makes no AI or LLM calls, and needs no account,
 key or funds on any public network.
 
+## What makes it different
+
+**It runs your code, through the upgrade.** The check is your own command: your test suite, your
+indexer reading a ledger, your script calling a contract, with the SDK version you really use. The
+network it talks to already holds your contract and data when the protocol changes under it.
+
+The [recorded rehearsal](docs/samples/rehearsal-29-to-30.report.md) shows why that matters. After
+the upgrade the contract still answered correctly, so testing the contract alone would have passed.
+The check failed because the SDK version it used could not read the new ledger format.
+
+Other tools answer nearby questions, and some are the better choice:
+
+| Tool | What it tells you | What it does not do | Choose it when |
+| --- | --- | --- | --- |
+| [Protocol Canary](https://github.com/StellarCanary/Protocol-Canary) | Whether a list of prepared checks (its own, or ones you write) passes for a protocol version: Stellar data formats, RPC answers and contract simulations. | Run your app, or upgrade a network. It reads from an RPC endpoint you give it and decodes with Stellar's Rust library. | You want a quick check without Docker, or to test exact data formats. |
+| [Budget Gate](https://github.com/BudgetGate/soroban-budget-core) | Whether **your code change** made a contract call more expensive. | Start networks on two protocol versions for you. | You want a cost check on every pull request. |
+| [Test snapshots](https://developers.stellar.org/docs/build/guides/testing/differential-tests-with-test-snapshots) in the Rust SDK | Whether your contract's behavior changed in its unit tests. | Use a real network with `stellar-core` and RPC. | Always; they are fast and need no network. |
+| Testnet | How the real upgrade went. | Wait for you, or go back so you can try again. | Always, once it has upgraded. |
+| **Upgrade Preflight** | Whether **your app** survives the upgrade, and whether **the protocol change** alters what your contract calls do and cost. | See [Limitations](#limitations). | You want to try the upgrade early, repeat it, and use your own code. |
+
 ## Who it is for
 
-- **You write or maintain a Soroban contract**, and want to know before a vote whether your calls
-  still do what you expect and what they will cost. Use `run`.
 - **You run software that talks to Stellar** (a backend, indexer, wallet, bot or script), and want
   to know that it survives the upgrade. Use `rehearse`; your check can be written in any language.
+- **You write or maintain a Soroban contract**, and want to know before a vote whether your calls
+  still do what you expect and what they will cost. Use `run`.
 - **You maintain a repository** and want a repeatable check in CI. Use the
   [GitHub Action](docs/CI_USAGE.md), which runs `run`.
 
 It is not for validator operators: [upgrade-drill](https://github.com/stellarbrief/upgrade-drill)
 is for rehearsing the vote itself. It is not a security audit.
-
-## What already exists
-
-Use these too; they answer different questions.
-
-- **Your contract's unit tests and
-  [test snapshots](https://developers.stellar.org/docs/build/guides/testing/differential-tests-with-test-snapshots)**
-  catch changes in behavior inside the Rust SDK's test environment. They do not run against a
-  network with `stellar-core` and RPC at a protocol you pick.
-- **Testnet** upgrades before Mainnet and is the closest thing to the real event. It is on one
-  version at a time, and on the network's schedule rather than yours.
-- **[Protocol Canary](https://github.com/StellarCanary/Protocol-Canary)** checks XDR, RPC and
-  simulation compatibility with its own set of fixtures. Upgrade Preflight runs your contracts and
-  your commands.
 
 ## Quickstart
 
@@ -82,19 +91,34 @@ git clone https://github.com/stellarbrief/upgrade-preflight.git
 cd upgrade-preflight
 npm ci
 npm run build
-node dist/cli/index.js run --from 29 --to 30
-```
-
-This compares the four bundled example contracts on protocol 29 and 30. The first run downloads
-the network image. A network can take several minutes to start on a slow machine.
-
-To rehearse the upgrade on one running network:
-
-```bash
 node dist/cli/index.js rehearse --from 29 --to 30 \
   --setup "node examples/rehearse/setup.mjs" \
   --check "node examples/rehearse/check.mjs"
 ```
+
+This deploys an example contract, checks it, upgrades the network from protocol 29 to 30 and checks
+again. The first run downloads the network image. A network can take several minutes to start on a
+slow machine.
+
+To compare the four bundled example contracts on two protocol versions instead:
+
+```bash
+node dist/cli/index.js run --from 29 --to 30
+```
+
+### With your own app
+
+Give `rehearse` your own commands. `--setup` prepares the network once, for example by deploying
+your contract. `--check` is anything that exits `0` when your app works:
+
+```bash
+node dist/cli/index.js rehearse --from 29 --to 30 \
+  --setup "npm run deploy:local" \
+  --check "npm test"
+```
+
+Replace both with your own commands. They must connect to the local network, whose address is in `STELLAR_RPC_URL` and
+[other variables](docs/REHEARSE.md#what-your-commands-receive).
 
 ### With your own contract
 
@@ -147,11 +171,11 @@ figures and what each one does not show.
 
 | What was tested | Versions | Result |
 | --- | --- | --- |
+| Rehearsal with an app check using SDK 17.2.1 | 29 → 30 | `BROKE`: the check could not read a ledger |
 | [OpenZeppelin's pausable token](examples/openzeppelin-token/README.md), 18 calls | 29 → 30 | `SAME` |
 | Four bundled contracts, 5 calls | 29 → 30 | `SAME`, identical figures |
 | Four bundled contracts, 5 calls | 28 → 29 | `SAME`, instructions down about 1.5% |
 | Four bundled contracts, 5 calls | 27 → 28 | `COSTS_CHANGED`, instructions down 6% to 9% |
-| Rehearsal with an app check using SDK 17.2.1 | 29 → 30 | `BROKE`: the check could not read a ledger |
 
 The [playground](https://stellarbrief.github.io/playground/preflight/) shows recorded reports and
 re-classifies them in your browser at a threshold you choose, without Docker.
