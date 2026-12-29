@@ -1,0 +1,61 @@
+name: Real contract check
+
+# Builds a token from OpenZeppelin's stellar-contracts at a pinned commit and runs it through this
+# repo's own Action on two protocol versions. Manual: it starts two networks and compiles Rust.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: Baseline protocol version
+        default: '29'
+      to:
+        description: Target protocol version
+        default: '30'
+      image:
+        description: stellar/quickstart image reference
+        default: stellar/quickstart:latest
+
+permissions:
+  contents: read
+
+jobs:
+  openzeppelin-token:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenZeppelin/stellar-contracts
+          ref: ddc327eb92d63709436da3a8455f641c2d5476c5 # v0.8.0
+          path: contract-source
+          persist-credentials: false
+      # soroban-sdk 28 refuses a plain `cargo build`: the Stellar CLI has to drive it.
+      - uses: stellar/stellar-cli@91ab0ef30cfe5c01264433970f496d54fac70b7a # v30.1.0
+        with:
+          version: '30.1.0'
+      - name: Build the contract
+        working-directory: contract-source
+        run: |
+          stellar contract build --locked --package fungible-pausable-example
+          cp target/wasm32v1-none/release/fungible_pausable_example.wasm \
+            ../examples/openzeppelin-token/token.wasm
+          sha256sum ../examples/openzeppelin-token/token.wasm | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Run ${{ inputs.from }} -> ${{ inputs.to }}
+        id: preflight
+        uses: ./action
+        with:
+          from: ${{ inputs.from }}
+          to: ${{ inputs.to }}
+          config: examples/openzeppelin-token/preflight.config.yml
+          image: ${{ inputs.image }}
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: openzeppelin-token-${{ inputs.from }}-to-${{ inputs.to }}
+          path: |
+            ${{ runner.temp }}/upgrade-preflight-report.md
+            ${{ runner.temp }}/upgrade-preflight-report.json
+          if-no-files-found: error
+          retention-days: 30
