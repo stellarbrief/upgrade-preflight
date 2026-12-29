@@ -1,0 +1,26 @@
+{
+  "kind": "Recorded",
+  "description": "Real two-network comparison of OpenZeppelin's fungible-pausable token (stellar-contracts v0.8.0) on protocol 29 and 30, run through this repository's Action.",
+  "source": "GitHub Actions workflow \"Real contract check\" (.github/workflows/real-contract.yml)",
+  "runUrl": "https://github.com/stellarbrief/upgrade-preflight/actions/runs/52543079338",
+  "capturedAt": "2026-12-29T14:37:15Z",
+  "commit": "30b81a3",
+  "config": "examples/openzeppelin-token/preflight.config.yml",
+  "contract": {
+    "repository": "https://github.com/OpenZeppelin/stellar-contracts",
+    "commit": "ddc327eb92d63709436da3a8455f641c2d5476c5",
+    "package": "fungible-pausable-example",
+    "license": "MIT",
+    "builtWith": "stellar-cli 30.1.0",
+    "wasmSha256": "10ae27f02c9f2737712950fbefd2acaf5e402261d74b3480c0f93e95a664a841"
+  },
+  "image": "stellar/quickstart:latest",
+  "files": [
+    "openzeppelin-token-29-to-30.report.json",
+    "openzeppelin-token-29-to-30.report.md"
+  ],
+  "notes": [
+    "Files are the workflow artifacts copied byte for byte and renamed.",
+    "The image tag moves, so the image behind `latest` is not pinned by this record."
+  ]
+}

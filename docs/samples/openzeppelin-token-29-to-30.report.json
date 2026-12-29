@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": 2,
+  "fromProtocol": 29,
+  "toProtocol": 30,
+  "image": "stellar/quickstart:latest",
+  "overallVerdict": "SAME",
+  "scenarios": [
+    {
+      "scenario": "name",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "name",
+        "status": "ok",
+        "success": true,
+        "returnValue": "Preflight Token",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABG5hbWUAAAAB",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAEbmFtZQAAAA4AAAAPUHJlZmxpZ2h0IFRva2VuAA=="
+        ],
+        "resources": {
+          "instructions": 518226,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6364"
+      },
+      "target": {
+        "scenario": "name",
+        "status": "ok",
+        "success": true,
+        "returnValue": "Preflight Token",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABG5hbWUAAAAB",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAEbmFtZQAAAA4AAAAPUHJlZmxpZ2h0IFRva2VuAA=="
+        ],
+        "resources": {
+          "instructions": 518226,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6364"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 518226,
+          "target": 518226,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 6364,
+          "target": 6364,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "symbol",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "symbol",
+        "status": "ok",
+        "success": true,
+        "returnValue": "PFT",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABnN5bWJvbAAAAAAAAQ==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAGc3ltYm9sAAAAAAAOAAAAA1BGVAA="
+        ],
+        "resources": {
+          "instructions": 518358,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6340"
+      },
+      "target": {
+        "scenario": "symbol",
+        "status": "ok",
+        "success": true,
+        "returnValue": "PFT",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABnN5bWJvbAAAAAAAAQ==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAGc3ltYm9sAAAAAAAOAAAAA1BGVAA="
+        ],
+        "resources": {
+          "instructions": 518358,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6340"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 518358,
+          "target": 518358,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 6340,
+          "target": 6340,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "decimals",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "decimals",
+        "status": "ok",
+        "success": true,
+        "returnValue": 18,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACGRlY2ltYWxzAAAAAQ==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAIZGVjaW1hbHMAAAADAAAAEg=="
+        ],
+        "resources": {
+          "instructions": 517351,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6329"
+      },
+      "target": {
+        "scenario": "decimals",
+        "status": "ok",
+        "success": true,
+        "returnValue": 18,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACGRlY2ltYWxzAAAAAQ==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAIZGVjaW1hbHMAAAADAAAAEg=="
+        ],
+        "resources": {
+          "instructions": 517351,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 2,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6329"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 517351,
+          "target": 517351,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 6329,
+          "target": 6329,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "owner-transfers-to-alice",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "owner-transfers-to-alice",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAABOI",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAMAAAAPAAAACHRyYW5zZmVyAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAABOI",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAIdHJhbnNmZXIAAAAB"
+        ],
+        "resources": {
+          "instructions": 701763,
+          "diskReadBytes": 0,
+          "writeBytes": 296,
+          "readEntries": 4,
+          "writeEntries": 2
+        },
+        "minResourceFee": "84448"
+      },
+      "target": {
+        "scenario": "owner-transfers-to-alice",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAABOI",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAMAAAAPAAAACHRyYW5zZmVyAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAABOI",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAIdHJhbnNmZXIAAAAB"
+        ],
+        "resources": {
+          "instructions": 701763,
+          "diskReadBytes": 0,
+          "writeBytes": 296,
+          "readEntries": 4,
+          "writeEntries": 2
+        },
+        "minResourceFee": "84448"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 701763,
+          "target": 701763,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 296,
+          "target": 296,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 4,
+          "target": 4,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 84448,
+          "target": 84448,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "alice-balance",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "alice-balance",
+        "status": "ok",
+        "success": true,
+        "returnValue": "5000n",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAAB2JhbGFuY2UAAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPI=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAHYmFsYW5jZQAAAAAKAAAAAAAAAAAAAAAAAAATiA=="
+        ],
+        "resources": {
+          "instructions": 565685,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 3,
+          "writeEntries": 0
+        },
+        "minResourceFee": "62555"
+      },
+      "target": {
+        "scenario": "alice-balance",
+        "status": "ok",
+        "success": true,
+        "returnValue": "5000n",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAAB2JhbGFuY2UAAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPI=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAHYmFsYW5jZQAAAAAKAAAAAAAAAAAAAAAAAAATiA=="
+        ],
+        "resources": {
+          "instructions": 565685,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 3,
+          "writeEntries": 0
+        },
+        "minResourceFee": "62555"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 565685,
+          "target": 565685,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 3,
+          "target": 3,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 62555,
+          "target": 62555,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "alice-approves-bob",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "alice-approves-bob",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAAB2FwcHJvdmUAAAAAEAAAAAEAAAAEAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAfQAAAAAwABhqA=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAMAAAAPAAAAB2FwcHJvdmUAAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABEAAAABAAAAAgAAAA8AAAAGYW1vdW50AAAAAAAKAAAAAAAAAAAAAAAAAAAH0AAAAA8AAAARbGl2ZV91bnRpbF9sZWRnZXIAAAAAAAADAAGGoA==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAHYXBwcm92ZQAAAAAB"
+        ],
+        "resources": {
+          "instructions": 642405,
+          "diskReadBytes": 0,
+          "writeBytes": 304,
+          "readEntries": 3,
+          "writeEntries": 1
+        },
+        "minResourceFee": "25015"
+      },
+      "target": {
+        "scenario": "alice-approves-bob",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAAB2FwcHJvdmUAAAAAEAAAAAEAAAAEAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAfQAAAAAwABhqA=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAMAAAAPAAAAB2FwcHJvdmUAAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABEAAAABAAAAAgAAAA8AAAAGYW1vdW50AAAAAAAKAAAAAAAAAAAAAAAAAAAH0AAAAA8AAAARbGl2ZV91bnRpbF9sZWRnZXIAAAAAAAADAAGGoA==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAHYXBwcm92ZQAAAAAB"
+        ],
+        "resources": {
+          "instructions": 642405,
+          "diskReadBytes": 0,
+          "writeBytes": 304,
+          "readEntries": 3,
+          "writeEntries": 1
+        },
+        "minResourceFee": "25015"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 642405,
+          "target": 642405,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 304,
+          "target": 304,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 3,
+          "target": 3,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 1,
+          "target": 1,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 25015,
+          "target": 25015,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "allowance-after-approve",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "allowance-after-approve",
+        "status": "ok",
+        "success": true,
+        "returnValue": "2000n",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACWFsbG93YW5jZQAAAAAAABAAAAABAAAAAgAAABIAAAAAAAAAAFmrKNBCuQJROz7h2uo7IIVIc9qk5JejnXySALNyvnTyAAAAEgAAAAAAAAAAKoFgw/SPxm6zxAlTYJC3UgceelLJ+aA0owhL4VWh45Y=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAJYWxsb3dhbmNlAAAAAAAACgAAAAAAAAAAAAAAAAAAB9A="
+        ],
+        "resources": {
+          "instructions": 589737,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 3,
+          "writeEntries": 0
+        },
+        "minResourceFee": "7036"
+      },
+      "target": {
+        "scenario": "allowance-after-approve",
+        "status": "ok",
+        "success": true,
+        "returnValue": "2000n",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACWFsbG93YW5jZQAAAAAAABAAAAABAAAAAgAAABIAAAAAAAAAAFmrKNBCuQJROz7h2uo7IIVIc9qk5JejnXySALNyvnTyAAAAEgAAAAAAAAAAKoFgw/SPxm6zxAlTYJC3UgceelLJ+aA0owhL4VWh45Y=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAJYWxsb3dhbmNlAAAAAAAACgAAAAAAAAAAAAAAAAAAB9A="
+        ],
+        "resources": {
+          "instructions": 589737,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 3,
+          "writeEntries": 0
+        },
+        "minResourceFee": "7036"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 589737,
+          "target": 589737,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 3,
+          "target": 3,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 7036,
+          "target": 7036,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "bob-spends-the-allowance",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "bob-spends-the-allowance",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAADXRyYW5zZmVyX2Zyb20AAAAAAAAQAAAAAQAAAAQAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABIAAAAAAAAAAFmrKNBCuQJROz7h2uo7IIVIc9qk5JejnXySALNyvnTyAAAAEgAAAAAAAAAAKoFgw/SPxm6zxAlTYJC3UgceelLJ+aA0owhL4VWh45YAAAAKAAAAAAAAAAAAAAAAAAAF3A==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAMAAAAPAAAACHRyYW5zZmVyAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAXc",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAANdHJhbnNmZXJfZnJvbQAAAAAAAAE="
+        ],
+        "resources": {
+          "instructions": 864888,
+          "diskReadBytes": 0,
+          "writeBytes": 600,
+          "readEntries": 5,
+          "writeEntries": 3
+        },
+        "minResourceFee": "86558"
+      },
+      "target": {
+        "scenario": "bob-spends-the-allowance",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAADXRyYW5zZmVyX2Zyb20AAAAAAAAQAAAAAQAAAAQAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABIAAAAAAAAAAFmrKNBCuQJROz7h2uo7IIVIc9qk5JejnXySALNyvnTyAAAAEgAAAAAAAAAAKoFgw/SPxm6zxAlTYJC3UgceelLJ+aA0owhL4VWh45YAAAAKAAAAAAAAAAAAAAAAAAAF3A==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAMAAAAPAAAACHRyYW5zZmVyAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAXc",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAANdHJhbnNmZXJfZnJvbQAAAAAAAAE="
+        ],
+        "resources": {
+          "instructions": 861728,
+          "diskReadBytes": 0,
+          "writeBytes": 600,
+          "readEntries": 5,
+          "writeEntries": 3
+        },
+        "minResourceFee": "86557"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 864888,
+          "target": 861728,
+          "percentChange": -0.36536522648019165
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 600,
+          "target": 600,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 5,
+          "target": 5,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 3,
+          "target": 3,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 86558,
+          "target": 86557,
+          "percentChange": -0.0011552947156819706
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "bob-overspends-the-allowance",
+      "verdict": "SAME",
+      "reason": "Scenario failed identically on both protocol versions.",
+      "baseline": {
+        "scenario": "bob-overspends-the-allowance",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Contract, #101)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAADXRyYW5zZmVyX2Zyb20AAAAAAAAQAAAAAQAAAAQAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABIAAAAAAAAAAFmrKNBCuQJROz7h2uo7IIVIc9qk5JejnXySALNyvnTyAAAAEgAAAAAAAAAAKoFgw/SPxm6zxAlTYJC3UgceelLJ+aA0owhL4VWh45YAAAAKAAAAAAAAAAAAAAAAAAAD6A==",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAABlAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAAGU=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAABlAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAA10cmFuc2Zlcl9mcm9tAAAAAAAAAgAAAAAAAABl"
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "target": {
+        "scenario": "bob-overspends-the-allowance",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Contract, #101)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAADXRyYW5zZmVyX2Zyb20AAAAAAAAQAAAAAQAAAAQAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABIAAAAAAAAAAFmrKNBCuQJROz7h2uo7IIVIc9qk5JejnXySALNyvnTyAAAAEgAAAAAAAAAAKoFgw/SPxm6zxAlTYJC3UgceelLJ+aA0owhL4VWh45YAAAAKAAAAAAAAAAAAAAAAAAAD6A==",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAABlAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAAGU=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAABlAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAA10cmFuc2Zlcl9mcm9tAAAAAAAAAgAAAAAAAABl"
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "resourceDeltas": [],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "owner-mints-to-bob",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "owner-mints-to-bob",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABG1pbnQAAAAQAAAAAQAAAAIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAK8",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAIAAAAPAAAABG1pbnQAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAKAAAAAAAAAAAAAAAAAAACvA==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAEbWludAAAAAE="
+        ],
+        "resources": {
+          "instructions": 719610,
+          "diskReadBytes": 0,
+          "writeBytes": 256,
+          "readEntries": 4,
+          "writeEntries": 2
+        },
+        "minResourceFee": "107212"
+      },
+      "target": {
+        "scenario": "owner-mints-to-bob",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABG1pbnQAAAAQAAAAAQAAAAIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAAK8",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAIAAAAPAAAABG1pbnQAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAKAAAAAAAAAAAAAAAAAAACvA==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAEbWludAAAAAE="
+        ],
+        "resources": {
+          "instructions": 719610,
+          "diskReadBytes": 0,
+          "writeBytes": 256,
+          "readEntries": 4,
+          "writeEntries": 2
+        },
+        "minResourceFee": "107212"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 719610,
+          "target": 719610,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 256,
+          "target": 256,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 4,
+          "target": 4,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 107212,
+          "target": 107212,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "bob-burns",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "bob-burns",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABGJ1cm4AAAAQAAAAAQAAAAIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAADI",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAIAAAAPAAAABGJ1cm4AAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAKAAAAAAAAAAAAAAAAAAAAyA==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAEYnVybgAAAAE="
+        ],
+        "resources": {
+          "instructions": 710544,
+          "diskReadBytes": 0,
+          "writeBytes": 256,
+          "readEntries": 4,
+          "writeEntries": 2
+        },
+        "minResourceFee": "10242"
+      },
+      "target": {
+        "scenario": "bob-burns",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABGJ1cm4AAAAQAAAAAQAAAAIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAAAAADI",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAIAAAAPAAAABGJ1cm4AAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAABEAAAABAAAAAQAAAA8AAAAGYW1vdW50AAAAAAAKAAAAAAAAAAAAAAAAAAAAyA==",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAEYnVybgAAAAE="
+        ],
+        "resources": {
+          "instructions": 710544,
+          "diskReadBytes": 0,
+          "writeBytes": 256,
+          "readEntries": 4,
+          "writeEntries": 2
+        },
+        "minResourceFee": "10242"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 710544,
+          "target": 710544,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 256,
+          "target": 256,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 4,
+          "target": 4,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 10242,
+          "target": 10242,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "alice-sends-more-than-she-has",
+      "verdict": "SAME",
+      "reason": "Scenario failed identically on both protocol versions.",
+      "baseline": {
+        "scenario": "alice-sends-more-than-she-has",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Contract, #100)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAA7msn/",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAABkAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAAGQ=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAABkAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAAh0cmFuc2ZlcgAAAAIAAAAAAAAAZA=="
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "target": {
+        "scenario": "alice-sends-more-than-she-has",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Contract, #100)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAAWaso0EK5AlE7PuHa6jsghUhz2qTkl6OdfJIAs3K+dPIAAAASAAAAAAAAAAAqgWDD9I/GbrPECVNgkLdSBx56Usn5oDSjCEvhVaHjlgAAAAoAAAAAAAAAAAAAAAA7msn/",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAABkAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAAGQ=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAABkAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAAh0cmFuc2ZlcgAAAAIAAAAAAAAAZA=="
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "resourceDeltas": [],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "total-supply",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "total-supply",
+        "status": "ok",
+        "success": true,
+        "returnValue": "1000000000000000000000500n",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAADHRvdGFsX3N1cHBseQAAAAE=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAMdG90YWxfc3VwcGx5AAAACgAAAAAAANPCG87M7aEAAfQ="
+        ],
+        "resources": {
+          "instructions": 556147,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 3,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6546"
+      },
+      "target": {
+        "scenario": "total-supply",
+        "status": "ok",
+        "success": true,
+        "returnValue": "1000000000000000000000500n",
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAADHRvdGFsX3N1cHBseQAAAAE=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAMdG90YWxfc3VwcGx5AAAACgAAAAAAANPCG87M7aEAAfQ="
+        ],
+        "resources": {
+          "instructions": 556147,
+          "diskReadBytes": 0,
+          "writeBytes": 0,
+          "readEntries": 3,
+          "writeEntries": 0
+        },
+        "minResourceFee": "6546"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 556147,
+          "target": 556147,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 3,
+          "target": 3,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 6546,
+          "target": 6546,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "bob-cannot-pause",
+      "verdict": "SAME",
+      "reason": "Scenario failed identically on both protocol versions.",
+      "baseline": {
+        "scenario": "bob-cannot-pause",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Contract, #1)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABXBhdXNlAAAAAAAAEgAAAAAAAAAAKoFgw/SPxm6zxAlTYJC3UgceelLJ+aA0owhL4VWh45Y=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAABAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAAAE=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAABAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAAVwYXVzZQAAAAAAAAIAAAAAAAAAAQ=="
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "target": {
+        "scenario": "bob-cannot-pause",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Contract, #1)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABXBhdXNlAAAAAAAAEgAAAAAAAAAAKoFgw/SPxm6zxAlTYJC3UgceelLJ+aA0owhL4VWh45Y=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAABAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAAAE=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAABAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAAVwYXVzZQAAAAAAAAIAAAAAAAAAAQ=="
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "resourceDeltas": [],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "owner-pauses",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "owner-pauses",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABXBhdXNlAAAAAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAEAAAAPAAAABnBhdXNlZAAAAAAAEQAAAAEAAAAA",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAFcGF1c2UAAAAAAAAB"
+        ],
+        "resources": {
+          "instructions": 575805,
+          "diskReadBytes": 0,
+          "writeBytes": 328,
+          "readEntries": 2,
+          "writeEntries": 1
+        },
+        "minResourceFee": "12305"
+      },
+      "target": {
+        "scenario": "owner-pauses",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAABXBhdXNlAAAAAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAEAAAAPAAAABnBhdXNlZAAAAAAAEQAAAAEAAAAA",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAFcGF1c2UAAAAAAAAB"
+        ],
+        "resources": {
+          "instructions": 575805,
+          "diskReadBytes": 0,
+          "writeBytes": 328,
+          "readEntries": 2,
+          "writeEntries": 1
+        },
+        "minResourceFee": "12305"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 575805,
+          "target": 575805,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 328,
+          "target": 328,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 1,
+          "target": 1,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 12305,
+          "target": 12305,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "transfer-while-paused",
+      "verdict": "SAME",
+      "reason": "Scenario failed identically on both protocol versions.",
+      "baseline": {
+        "scenario": "transfer-while-paused",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Contract, #1000)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAAAAB",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAPoAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAA+g=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAPoAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAAh0cmFuc2ZlcgAAAAIAAAAAAAAD6A=="
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "target": {
+        "scenario": "transfer-while-paused",
+        "status": "ok",
+        "success": false,
+        "returnValue": null,
+        "contractError": "HostError: Error(Contract, #1000)",
+        "events": [
+          "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAAAAB",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAPoAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAA+g=",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAPoAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+          "AAAAAAAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAAh0cmFuc2ZlcgAAAAIAAAAAAAAD6A=="
+        ],
+        "resources": null,
+        "minResourceFee": null
+      },
+      "resourceDeltas": [],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "owner-unpauses",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "owner-unpauses",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAAB3VucGF1c2UAAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAEAAAAPAAAACHVucGF1c2VkAAAAEQAAAAEAAAAA",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAHdW5wYXVzZQAAAAAB"
+        ],
+        "resources": {
+          "instructions": 582009,
+          "diskReadBytes": 0,
+          "writeBytes": 328,
+          "readEntries": 2,
+          "writeEntries": 1
+        },
+        "minResourceFee": "8282"
+      },
+      "target": {
+        "scenario": "owner-unpauses",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAAB3VucGF1c2UAAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8=",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAEAAAAPAAAACHVucGF1c2VkAAAAEQAAAAEAAAAA",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAHdW5wYXVzZQAAAAAB"
+        ],
+        "resources": {
+          "instructions": 582009,
+          "diskReadBytes": 0,
+          "writeBytes": 328,
+          "readEntries": 2,
+          "writeEntries": 1
+        },
+        "minResourceFee": "8282"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 582009,
+          "target": 582009,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 328,
+          "target": 328,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 1,
+          "target": 1,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 8282,
+          "target": 8282,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    },
+    {
+      "scenario": "transfer-after-unpause",
+      "verdict": "SAME",
+      "reason": "Same behavior and resource usage within threshold.",
+      "baseline": {
+        "scenario": "transfer-after-unpause",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAAAAB",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAMAAAAPAAAACHRyYW5zZmVyAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAAAAB",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAIdHJhbnNmZXIAAAAB"
+        ],
+        "resources": {
+          "instructions": 737701,
+          "diskReadBytes": 0,
+          "writeBytes": 296,
+          "readEntries": 4,
+          "writeEntries": 2
+        },
+        "minResourceFee": "10619"
+      },
+      "target": {
+        "scenario": "transfer-after-unpause",
+        "status": "ok",
+        "success": true,
+        "returnValue": null,
+        "contractError": null,
+        "events": [
+          "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAAAAB",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAABAAAAAAAAAAMAAAAPAAAACHRyYW5zZmVyAAAAEgAAAAAAAAAA1Wqeo/r8UE3atMPNEEN/TuBRRKy65s2DW7HM9YRTal8AAAASAAAAAAAAAABZqyjQQrkCUTs+4drqOyCFSHPapOSXo518kgCzcr508gAAAAoAAAAAAAAAAAAAAAAAAAAB",
+          "AAAAAQAAAAAAAAABdH0/z46ebXn7r+LA8ql6dIGdj2Eew92QIRwJ+G38iKEAAAACAAAAAAAAAAIAAAAPAAAACWZuX3JldHVybgAAAAAAAA8AAAAIdHJhbnNmZXIAAAAB"
+        ],
+        "resources": {
+          "instructions": 737701,
+          "diskReadBytes": 0,
+          "writeBytes": 296,
+          "readEntries": 4,
+          "writeEntries": 2
+        },
+        "minResourceFee": "10619"
+      },
+      "resourceDeltas": [
+        {
+          "metric": "instructions",
+          "baseline": 737701,
+          "target": 737701,
+          "percentChange": 0
+        },
+        {
+          "metric": "diskReadBytes",
+          "baseline": 0,
+          "target": 0,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeBytes",
+          "baseline": 296,
+          "target": 296,
+          "percentChange": 0
+        },
+        {
+          "metric": "readEntries",
+          "baseline": 4,
+          "target": 4,
+          "percentChange": 0
+        },
+        {
+          "metric": "writeEntries",
+          "baseline": 2,
+          "target": 2,
+          "percentChange": 0
+        },
+        {
+          "metric": "minResourceFee",
+          "baseline": 10619,
+          "target": 10619,
+          "percentChange": 0
+        }
+      ],
+      "costThresholdPercent": 5
+    }
+  ],
+  "coverageNote": "This report covers only the 18 scenario(s) defined in the config. Untested code paths are not covered."
+}
