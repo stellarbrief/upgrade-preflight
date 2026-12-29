@@ -18,6 +18,7 @@ export interface QuickstartNetwork {
   containerName: string;
   rpcUrl: string;
   friendbotUrl: string;
+  horizonUrl: string;
   networkPassphrase: string;
   stop(): Promise<void>;
 }
@@ -53,6 +54,7 @@ export async function startQuickstart(opts: QuickstartOptions): Promise<Quicksta
 
   const rpcUrl = `http://localhost:${opts.hostPort}/rpc`;
   const friendbotUrl = `http://localhost:${opts.hostPort}/friendbot`;
+  const horizonUrl = `http://localhost:${opts.hostPort}`;
 
   try {
     await waitHealthy(rpcUrl, friendbotUrl, opts.healthTimeoutMs, opts.healthPollIntervalMs);
@@ -65,6 +67,7 @@ export async function startQuickstart(opts: QuickstartOptions): Promise<Quicksta
     containerName: opts.containerName,
     rpcUrl,
     friendbotUrl,
+    horizonUrl,
     networkPassphrase: STANDALONE_NETWORK_PASSPHRASE,
     async stop() {
       await stopQuickstart(opts.containerName);
@@ -124,7 +127,7 @@ async function checkFriendbot(friendbotUrl: string): Promise<boolean> {
   return text.includes('invalid_field');
 }
 
-function runDocker(args: string[]): Promise<string> {
+export function runDocker(args: string[]): Promise<string> {
   return new Promise((resolve, reject) => {
     const child = spawn('docker', args, { stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = '';
