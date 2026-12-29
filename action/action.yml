@@ -19,6 +19,13 @@ inputs:
     description: 'Node.js version to run the CLI with'
     required: false
     default: '22'
+outputs:
+  markdown-report:
+    description: 'Path of the Markdown report on the runner'
+    value: ${{ steps.run.outputs.markdown-report }}
+  json-report:
+    description: 'Path of the JSON report on the runner'
+    value: ${{ steps.run.outputs.json-report }}
 runs:
   using: 'composite'
   steps:
@@ -34,6 +41,7 @@ runs:
         npm ci
         npm run build
     - name: Run upgrade-preflight
+      id: run
       shell: bash
       working-directory: ${{ github.workspace }}
       env:
@@ -43,6 +51,9 @@ runs:
         # before the report is written to the job summary.
         set +e
         REPORT_PATH="$RUNNER_TEMP/upgrade-preflight-report.md"
+        JSON_PATH="$RUNNER_TEMP/upgrade-preflight-report.json"
+        echo "markdown-report=$REPORT_PATH" >> "$GITHUB_OUTPUT"
+        echo "json-report=$JSON_PATH" >> "$GITHUB_OUTPUT"
         IMAGE_ARGS=()
         if [ -n "$IMAGE" ]; then IMAGE_ARGS=(--image "$IMAGE"); fi
         node "${{ github.action_path }}/../dist/cli/index.js" run \
@@ -50,7 +61,8 @@ runs:
           --to "${{ inputs.to }}" \
           --config "${{ inputs.config }}" \
           "${IMAGE_ARGS[@]}" \
-          --markdown-out "$REPORT_PATH"
+          --markdown-out "$REPORT_PATH" \
+          --json-out "$JSON_PATH"
         EXIT_CODE=$?
         if [ -f "$REPORT_PATH" ]; then
           cat "$REPORT_PATH" >> "$GITHUB_STEP_SUMMARY"
