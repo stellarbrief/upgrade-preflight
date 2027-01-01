@@ -19,7 +19,9 @@ const program = new Command();
 
 program
   .name('upgrade-preflight')
-  .description('Diffs Soroban contract behavior across two Stellar protocol versions on local networks.')
+  .description(
+    'Tests your app and your Soroban contracts across a Stellar protocol upgrade, on local networks.'
+  )
   .version('0.1.0');
 
 program
