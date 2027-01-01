@@ -213,8 +213,9 @@ did not notice a call that failed on both versions. Each is fixed.
 
 What has **not** been checked: the two-network comparison is not part of automated CI
 ([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)), `rehearse` runs against a real
-network only in those workflows and in the example repository, and running on macOS or Windows has
-had little testing.
+network only in those workflows and in the example repository. On Windows and macOS, CI runs lint,
+type check, unit tests and build; `run` and `rehearse` themselves have only been run against Docker
+on Linux.
 
 ## Limitations
 

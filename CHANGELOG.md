@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CI now runs lint, type check, unit tests, build and `validate` on Windows and macOS too.
+- `--help` describes the tool as testing your app as well as your contracts.
 - Added a Python example for `rehearse` (`examples/rehearse-python`) and a workflow that runs it with
   `stellar-sdk` 16.1.0, 16.1.1 and 17.0.0. Documented that a rehearsal changes the protocol and not
   the server software.
