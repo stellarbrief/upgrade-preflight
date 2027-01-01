@@ -10,6 +10,9 @@ network, runs your own check, upgrades that network to the next protocol while i
 runs your check again. `run` makes the same contract calls on two protocol versions and compares
 behavior and cost.
 
+**[See it work in your browser](https://stellarbrief.github.io/playground/preflight/)**: pick a recorded
+rehearsal and read what the app printed before and after the upgrade. Nothing to install.
+
 [Why it exists](#why-it-exists) · [What makes it different](#what-makes-it-different) ·
 [Who it is for](#who-it-is-for) · [Quickstart](#quickstart) · [See it work](https://stellarbrief.github.io/playground/preflight/) · [Results](docs/RESULTS.md) ·
 [Limitations](#limitations) · [Roadmap](ROADMAP.md) · [Documentation](#documentation)
