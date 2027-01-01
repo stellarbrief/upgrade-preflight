@@ -30,6 +30,22 @@ rehearsal, run before the upgrade, would have shown the break. It was made after
 already known to be broken, and its maintainers were not involved.
 [What runs and what it does not cover](../examples/parabola-indexer/README.md).
 
+## A Python app, 29 → 30
+
+[A small app](../examples/rehearse-python/README.md) that reads events and decodes a ledger, run with
+three releases of the Python SDK in
+[run 53141108330](https://github.com/stellarbrief/upgrade-preflight/actions/runs/53141108330).
+GitHub keeps that run's report files for 30 days.
+
+| `stellar-sdk` | Protocol 29 | Protocol 30 | Verdict |
+| --- | --- | --- | --- |
+| 16.1.0 | could not read events | not reached | `ERROR` |
+| 16.1.1 | passed | `3 is not a valid StellarValueType` | `BROKE` |
+| 17.0.0 | passed | passed | `PASSED` |
+
+The app is this project's own. The 16.1.0 failure comes from the new RPC server, not from the
+protocol, which is why the rehearsal reports it as `ERROR`.
+
 ## A third-party token, 29 → 30
 
 OpenZeppelin's pausable fungible token (stellar-contracts v0.8.0), 20 calls covering transfers,

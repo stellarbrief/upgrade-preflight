@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a Python example for `rehearse` (`examples/rehearse-python`) and a workflow that runs it with
+  `stellar-sdk` 16.1.0, 16.1.1 and 17.0.0. Documented that a rehearsal changes the protocol and not
+  the server software.
 - A scenario can list its `signers`. The network then checks the signatures, so a call that is
   missing one is reported as failing, and a call that needs a second account can be submitted.
 - Arguments can be lists, maps, structs or an empty option (`vec`, `map`, `struct`, `void`), nested
