@@ -1,0 +1,83 @@
+name: Python app rehearsal
+
+# Runs a small Python app through a live 29 to 30 upgrade with three releases of the Python SDK
+# (stellar-sdk). Each must give its known result, so the job also shows which release first works.
+# See examples/rehearse-python/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: stellar/quickstart image reference
+        default: stellar/quickstart:latest
+  pull_request:
+    paths:
+      - examples/rehearse-python/**
+      - .github/workflows/python-app.yml
+
+permissions:
+  contents: read
+
+jobs:
+  python-app:
+    name: stellar-sdk ${{ matrix.sdk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Cannot read events from the current RPC server, whatever the protocol.
+          - sdk: '16.1.0'
+            verdict: ERROR
+            run: before
+            cause: GetEventsResponse
+          # Reads events, but not a protocol 30 ledger.
+          - sdk: '16.1.1'
+            verdict: BROKE
+            run: after
+            cause: 3 is not a valid StellarValueType
+          - sdk: '17.0.0'
+            verdict: PASSED
+    env:
+      IMAGE: ${{ inputs.image || 'stellar/quickstart:latest' }}
+      SDK: ${{ matrix.sdk }}
+      EXPECTED: ${{ matrix.verdict }}
+      FAILED_RUN: ${{ matrix.run }}
+      CAUSE: ${{ matrix.cause }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install "stellar-sdk==$SDK"
+      - run: docker pull "$IMAGE"
+      - name: Rehearse the upgrade
+        run: |
+          set +e
+          node dist/cli/index.js rehearse --from 29 --to 30 --image "$IMAGE" \
+            --check "python examples/rehearse-python/check.py" \
+            --markdown-out rehearsal.md --json-out rehearsal.json
+          echo "CLI exited with code $?"
+          cat rehearsal.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the verdict, and its cause
+        run: |
+          verdict=$(jq -r .verdict rehearsal.json)
+          echo "Expected $EXPECTED, got $verdict"
+          [ "$verdict" = "$EXPECTED" ]
+          if [ -n "$CAUSE" ]; then
+            jq -r ".$FAILED_RUN.outputTail" rehearsal.json | grep "$CAUSE"
+          fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-app-${{ matrix.sdk }}
+          path: |
+            rehearsal.md
+            rehearsal.json
+          retention-days: 30
