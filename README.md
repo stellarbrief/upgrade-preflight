@@ -11,7 +11,7 @@ runs your check again. `run` makes the same contract calls on two protocol versi
 behavior and cost.
 
 [Why it exists](#why-it-exists) · [What makes it different](#what-makes-it-different) ·
-[Who it is for](#who-it-is-for) · [Quickstart](#quickstart) · [Results](docs/RESULTS.md) ·
+[Who it is for](#who-it-is-for) · [Quickstart](#quickstart) · [See it work](https://stellarbrief.github.io/playground/preflight/) · [Results](docs/RESULTS.md) ·
 [Limitations](#limitations) · [Roadmap](ROADMAP.md) · [Documentation](#documentation)
 
 ## Why it exists
@@ -188,8 +188,9 @@ figures and what each one does not show.
 | Four bundled contracts, 5 calls | 28 → 29 | `SAME`, instructions down about 1.5% |
 | Four bundled contracts, 5 calls | 27 → 28 | `COSTS_CHANGED`, instructions down 6% to 9% |
 
-The [playground](https://stellarbrief.github.io/playground/preflight/) shows recorded reports and
-re-classifies them in your browser at a threshold you choose, without Docker.
+**[See it work in your browser](https://stellarbrief.github.io/playground/preflight/), without Docker.**
+Pick a recorded rehearsal, such as Parabola's indexer, and read what it printed before and after the
+upgrade. The same page re-classifies recorded comparisons at a cost threshold you choose.
 
 ## How we check the tool itself
 
