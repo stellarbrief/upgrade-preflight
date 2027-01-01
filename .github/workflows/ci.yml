@@ -21,6 +21,28 @@ jobs:
       - run: npm run test
       - run: npm run build
 
+  # Docker is not part of this job, so it covers everything that runs on the developer's machine
+  # itself: the command runner, config loading, the comparison rules and the reports.
+  platforms:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+      - run: node dist/cli/index.js validate preflight.config.yml
+
   integration:
     runs-on: ubuntu-latest
     needs: unit
