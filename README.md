@@ -181,6 +181,7 @@ figures and what each one does not show.
 | [Parabola's indexer](examples/parabola-indexer/README.md), the version before its fix | 29 → 30 | `BROKE`: it could not read a ledger |
 | The same indexer with a newer Stellar SDK, and its fixed version | 29 → 30 | `PASSED`, both |
 | [A small Go app](https://github.com/stellarbrief/upgrade-preflight-example) using the Action from its own repository | 29 → 30 | `PASSED`, and `BROKE` with an older Go SDK |
+| [A Python app](examples/rehearse-python/README.md), `stellar-sdk` 16.1.1 and 17.0.0 | 29 → 30 | `BROKE` with 16.1.1, `PASSED` with 17.0.0 |
 | Rehearsal with our own app check using SDK 17.2.1 | 29 → 30 | `BROKE`: the check could not read a ledger |
 | [OpenZeppelin's pausable token](examples/openzeppelin-token/README.md), 20 calls | 29 → 30 | `SAME` |
 | Four bundled contracts, 5 calls | 29 → 30 | `SAME`, identical figures |
@@ -196,12 +197,13 @@ re-classifies them in your browser at a threshold you choose, without Docker.
   network driver (with Docker mocked) and the rehearsal (with a fake network).
 - CI runs lint, type check, unit tests, build, and an integration test against one real network on
   every pull request.
-- Four workflows, started by hand, run the real thing on GitHub's runners:
+- Five workflows, started by hand, run the real thing on GitHub's runners:
   [two-network comparison](.github/workflows/real-diff.yml),
   [third-party token](.github/workflows/real-contract.yml),
-  [rehearsal](.github/workflows/rehearsal.yml) and
-  [third-party indexer](.github/workflows/real-app.yml). The last one fails unless the rehearsal
-  catches a break that is known to be there.
+  [rehearsal](.github/workflows/rehearsal.yml),
+  [third-party indexer](.github/workflows/real-app.yml) and
+  [Python app](.github/workflows/python-app.yml). The last two fail unless the rehearsal catches a
+  break that is known to be there.
 
 Running it for real has found problems that unit tests did not: every scenario looked changed
 because each network gives contracts different IDs; large integers crashed the comparison; and a
@@ -228,6 +230,10 @@ What a result can tell you:
   traffic. Software versions and network settings are those inside the image you use.
 - **`run` compares two fresh networks.** The older protocol is run by the newer node software, with
   the image's settings for that version.
+- **`rehearse` changes the protocol, not the software.** The same Stellar RPC and Horizon run
+  before and after. A break that a new server release causes on its own makes the check fail before
+  the upgrade, and is reported as `ERROR`, not `BROKE`
+  ([an example](examples/rehearse-python/README.md#what-it-showed)).
 - **`rehearse` keeps the old settings.** Smart contract resource limits and fee settings are applied
   when the network starts, so new ones are not rehearsed.
 - **Authorization is checked only where you ask.** Simulation approves every signature request
@@ -264,7 +270,7 @@ The [roadmap](ROADMAP.md) has the order of work and what is not planned. In shor
 - **Every upgrade:** test the new protocol, and publish the reports.
 - **Now:** make every answer trustworthy, starting with the two-network comparison in CI
   ([#9](https://github.com/stellarbrief/upgrade-preflight/issues/9)).
-- **Next:** make `rehearse` easy to use on a real project, with examples in more languages and
+- **Next:** make `rehearse` easy to use on a real project, with an example in Rust and
   more third-party contracts.
 - **Later:** test closer to the real network, with new settings, signatures and deployed contracts.
 

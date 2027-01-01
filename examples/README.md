@@ -11,12 +11,14 @@ so the diff engine has something distinct to report on:
 | `heavy-loop` | CPU instruction cost, with no ledger I/O at all. |
 | `auth` | `require_auth` / authorization resource cost. |
 
-Two more examples:
+More examples:
 
 - [`openzeppelin-token/`](openzeppelin-token/README.md): a token from OpenZeppelin's contracts,
   built from a pinned upstream commit rather than checked in.
 - [`rehearse/`](rehearse/): the setup and check commands for
   [rehearsing an upgrade](../docs/REHEARSE.md).
+- [`rehearse-python/`](rehearse-python/README.md): a Python check, run with releases of the Python
+  SDK on both sides of protocol 30.
 
 ## Building
 

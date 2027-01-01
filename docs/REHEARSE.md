@@ -33,6 +33,8 @@ counter still holds 2, then reads and decodes a ledger.
 
 [`examples/parabola-indexer`](../examples/parabola-indexer/README.md) rehearses an indexer from
 another project, at the version that stopped working on protocol 30 and at the version that fixed it.
+[`examples/rehearse-python`](../examples/rehearse-python/README.md) does the same with releases of
+the Python SDK.
 
 ## What your commands receive
 
@@ -93,6 +95,9 @@ On Windows the commands run in `cmd.exe`; elsewhere in `/bin/sh`.
 - It covers only what your check does.
 - One local network, one upgrade, one run. A check that fails now and then on its own can show
   up as `BROKE`, so run it again before acting on it.
+- Only the protocol changes. The same server software runs before and after, so a break that a new
+  Stellar RPC or Horizon release causes on its own makes the check fail before the upgrade, and the
+  verdict is `ERROR`.
 - Smart contract resource settings are applied when the network starts, so after the upgrade
   they are still the old protocol's. New limits and fee settings are not rehearsed.
 - It is not a Testnet run. Traffic, existing state and other services are not there.
