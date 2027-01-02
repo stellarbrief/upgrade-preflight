@@ -260,8 +260,7 @@ Rough edges to know about:
 - Interrupting `run` can leave its containers running
   ([#14](https://github.com/stellarbrief/upgrade-preflight/issues/14)).
 - `validate` checks the shape of a config, not that the `.wasm` files exist
-  ([#22](https://github.com/stellarbrief/upgrade-preflight/issues/22)), and an invalid hex `bytes`
-  value is changed silently ([#27](https://github.com/stellarbrief/upgrade-preflight/issues/27)).
+  ([#22](https://github.com/stellarbrief/upgrade-preflight/issues/22)).
 - `stellar/quickstart:latest` changes over time. On 2026-10-06 it stopped running protocol 27.
   Pin a tag with `--image` when you need a result you can repeat.
 
