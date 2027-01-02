@@ -295,3 +295,26 @@ describe('the bundled third-party token example', () => {
     expect(config.scenarios.every((s) => s.expected)).toBe(true);
   });
 });
+
+describe('bytes arguments', () => {
+  const withArg = (arg: unknown) => ({
+    ...validConfig,
+    scenarios: [{ ...validConfig.scenarios[0], args: [arg] }],
+  });
+
+  it.each(['', 'deadbeef', 'DEADBEEF', '00'])('accepts %j', (value) => {
+    expect(() => parseConfig(withArg({ type: 'bytes', value }))).not.toThrow();
+  });
+
+  // Each of these used to be cut short or emptied on the way to the contract, with no error.
+  it.each(['zz', 'abc', 'deadbeefzz', '0xdeadbeef', 'de ad', 'deadbeef\n'])('rejects %j and shows it', (value) => {
+    const parse = () => parseConfig(withArg({ type: 'bytes', value }));
+    expect(parse).toThrow(ConfigError);
+    expect(parse).toThrow(`bytes value ${JSON.stringify(value)} must be hex`);
+  });
+
+  it('rejects bad hex inside a list too', () => {
+    const arg = { type: 'vec', value: [{ type: 'bytes', value: 'abc' }] };
+    expect(() => parseConfig(withArg(arg))).toThrow('bytes value "abc" must be hex');
+  });
+});

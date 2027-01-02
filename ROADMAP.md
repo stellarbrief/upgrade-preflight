@@ -40,7 +40,7 @@ rehearsals.
 | Clean up when a run is interrupted ([#14](https://github.com/stellarbrief/upgrade-preflight/issues/14)) | Ctrl-C or a cancelled job leaves no containers behind. |
 | Record exactly which image ran ([#15](https://github.com/stellarbrief/upgrade-preflight/issues/15)) | A report names the image by digest, so a result can be repeated. |
 | Stop runs from hanging ([#10](https://github.com/stellarbrief/upgrade-preflight/issues/10), [#29](https://github.com/stellarbrief/upgrade-preflight/issues/29)) | A stuck call or network ends with a clear message. |
-| Catch mistakes before Docker starts ([#19](https://github.com/stellarbrief/upgrade-preflight/issues/19), [#20](https://github.com/stellarbrief/upgrade-preflight/issues/20), [#22](https://github.com/stellarbrief/upgrade-preflight/issues/22), [#25](https://github.com/stellarbrief/upgrade-preflight/issues/25) to [#28](https://github.com/stellarbrief/upgrade-preflight/issues/28)) | A wrong version, missing file or bad argument is refused at once, with the reason. |
+| Catch mistakes before Docker starts ([#19](https://github.com/stellarbrief/upgrade-preflight/issues/19), [#20](https://github.com/stellarbrief/upgrade-preflight/issues/20), [#22](https://github.com/stellarbrief/upgrade-preflight/issues/22), [#25](https://github.com/stellarbrief/upgrade-preflight/issues/25), [#26](https://github.com/stellarbrief/upgrade-preflight/issues/26), [#28](https://github.com/stellarbrief/upgrade-preflight/issues/28)) | A wrong version, missing file or bad argument is refused at once, with the reason. |
 
 ## Next: make the rehearsal easy to use on a real project
 

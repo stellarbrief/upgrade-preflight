@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- A `bytes` argument that is not valid hex is now refused when the config loads, with the value shown.
+  Before, it was cut short or emptied without a word, so the contract was called with other data than
+  the scenario said.
 - CI now runs lint, type check, unit tests, build and `validate` on Windows and macOS too.
 - `--help` describes the tool as testing your app as well as your contracts.
 - Added a Python example for `rehearse` (`examples/rehearse-python`) and a workflow that runs it with

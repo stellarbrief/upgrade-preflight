@@ -18,6 +18,19 @@ function decimalIntegerString(type: LargeIntegerType) {
   });
 }
 
+// Node's `Buffer.from(value, 'hex')` stops at the first pair it cannot read and returns what it had,
+// so a typo would call the contract with other bytes than the ones written.
+const HEX_BYTES_PATTERN = /^([0-9a-fA-F]{2})*$/;
+
+const hexString = z.string().superRefine((value, ctx) => {
+  if (!HEX_BYTES_PATTERN.test(value)) {
+    ctx.addIssue({
+      code: 'custom',
+      message: `bytes value ${JSON.stringify(value)} must be hex: pairs of 0-9 and a-f, without 0x`,
+    });
+  }
+});
+
 const ScalarArgSchemas = [
   z.strictObject({ type: z.literal('u32'), value: z.number().int().nonnegative() }),
   z.strictObject({ type: z.literal('i32'), value: z.number().int() }),
@@ -29,7 +42,7 @@ const ScalarArgSchemas = [
   z.strictObject({ type: z.literal('string'), value: z.string() }),
   z.strictObject({ type: z.literal('symbol'), value: z.string() }),
   z.strictObject({ type: z.literal('address'), value: z.string() }),
-  z.strictObject({ type: z.literal('bytes'), value: z.string() }),
+  z.strictObject({ type: z.literal('bytes'), value: hexString }),
   // Resolved at run time to the scenario's own `sourceAccount` public key — the config can't
   // know that address in advance, since a fresh keypair is generated and funded per run.
   z.strictObject({ type: z.literal('source-account') }),

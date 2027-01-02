@@ -47,7 +47,7 @@ A field that is not listed on this page is an error, so a misspelled one is not 
   `{ type, value }` (or just `{ type: source-account }`, see below). Supported types:
   `u32`, `i32`, `u64`, `i64`, `u128`, `i128` (the 64/128-bit integer types take `value` as a
   *string*, to avoid JS number precision loss), `bool`, `string`, `symbol`, `address` (a `G...`
-  or `C...` strkey), `bytes` (a hex string), `account` (`value` is a name from `accounts[]`,
+  or `C...` strkey), `bytes` (hex: pairs of `0`-`9` and `a`-`f`, without `0x`; `''` is no bytes), `account` (`value` is a name from `accounts[]`,
   passed as that account's address), `contract` (`value` is a name from `contracts[]`, passed as
   that contract's address), `vec`, `map`, `struct` and `void` (see
   [Lists, maps, structs and enums](#lists-maps-structs-and-enums)), and the special
